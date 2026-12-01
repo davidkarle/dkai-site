@@ -139,6 +139,7 @@ header.site {
   padding: 28px;
 }
 .opt-in h2 { font-size: clamp(1.45rem, 2.6vw, 1.85rem); margin-bottom: 8px; }
+.opt-in .disclosure { margin-top: 16px; }
 .form-note { color: var(--muted); font-size: 1rem; margin-bottom: 22px; }
 .field { display: block; margin-bottom: 16px; }
 .field span {
@@ -228,35 +229,13 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: var(--muted); border-to
         <h1>Kalani Island Maintenance text assistant demo</h1>
         <p class="lede">See how a text assistant could answer Kalani Island Maintenance customers by text, 24/7. This is a demonstration built by DKAI for Kalani Island Maintenance; demo messages are sent by DKAI (David Karle d/b/a DKAI), not by Kalani Island Maintenance.</p>
 
-        <div class="cta-panel">
-          <a class="btn btn-primary sms-cta" href="sms:+18082793104?&amp;body=DEMO">Text DEMO to <span class="num">(808) 279-3104</span></a>
-          <div>
-            <p class="disclosure">Texting DEMO is your consent to receive these text messages.</p>
-            <p class="disclosure">By texting DEMO, you agree to receive texts from David Karle d/b/a DKAI about product demos, scheduling, and information on DKAI's AI tools for small businesses. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. See our <a href="https://dkai.io/privacy-policy/">Privacy Policy</a> and <a href="https://dkai.io/sms-terms/">Terms of Service</a>.</p>
-            <p class="disclosure msg-types">Message types: demo conversations showing an AI text assistant for a home-maintenance business, plus replies about DKAI's services. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="https://dkai.io/privacy-policy/">Privacy Policy</a> and <a href="https://dkai.io/sms-terms/">Terms of Service</a>.</p>
-          </div>
+        <div class="opt-in">
+          <h2>Get the demo by text</h2>
+          <iframe src="https://api.leadconnectorhq.com/widget/form/PApfni8hakJ2IwfTtpWj" style="width:100%;min-height:520px;border:none;border-radius:3px" id="inline-PApfni8hakJ2IwfTtpWj" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Kalani Demo Text Opt-In" data-layout-iframe-id="inline-PApfni8hakJ2IwfTtpWj" data-form-id="PApfni8hakJ2IwfTtpWj" title="Kalani Demo Text Opt-In"></iframe>
+          <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+          <p class="disclosure">Texts are from David Karle d/b/a DKAI. Message types: demo conversations from an AI text assistant for a home-maintenance business, plus replies about DKAI's services. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. See our <a href="https://dkai.io/privacy-policy/">Privacy Policy</a> and <a href="https://dkai.io/sms-terms/">SMS Terms of Service</a>.</p>
+          <p class="disclosure">After you opt in with the form above, text DEMO to (808) 279-3104 to start the demo. Texting DEMO does not sign you up.</p>
         </div>
-
-        <form class="opt-in" id="opt-in" method="post" action="mailto:david@dkai.io?subject=Kalani%20demo%20text%20opt-in" enctype="text/plain">
-          <h2>Send your number instead</h2>
-          <p class="form-note">This opens an email to david@dkai.io. Send that email to finish opting in. Nothing is stored on this website.</p>
-          <label class="field">
-            <span>Name</span>
-            <input id="name" name="name" type="text" autocomplete="name" required>
-          </label>
-          <label class="field">
-            <span>Mobile number</span>
-            <input id="mobile" name="mobile" type="tel" autocomplete="tel" inputmode="tel" required>
-          </label>
-          <div class="consent">
-            <input id="consent" name="consent" type="checkbox" value="yes">
-            <div class="consent-copy">
-              <label for="consent"><span class="req">(optional)</span> I agree to receive text messages from David Karle d/b/a DKAI about product demos, scheduling, and information on DKAI's AI tools for small businesses. Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. See our <a href="https://dkai.io/privacy-policy/">Privacy Policy</a> and <a href="https://dkai.io/sms-terms/">Terms of Service</a>.</label>
-              <p class="msg-types">Message types: demo conversations showing an AI text assistant for a home-maintenance business, plus replies about DKAI's services. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="https://dkai.io/privacy-policy/">Privacy Policy</a> and <a href="https://dkai.io/sms-terms/">Terms of Service</a>.</p>
-            </div>
-          </div>
-          <button class="btn btn-primary" type="submit">Email my opt-in</button>
-        </form>
       </div>
     </div>
   </article>
@@ -278,22 +257,5 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: var(--muted); border-to
     </nav>
   </div>
 </footer>
-<script>
-(function () {
-  var form = document.getElementById("opt-in");
-  form.addEventListener("submit", function (event) {
-    if (!form.checkValidity()) return;
-    event.preventDefault();
-    var name = form.elements.name.value.trim();
-    var mobile = form.elements.mobile.value.trim();
-    var body = [
-      "Name: " + name,
-      "Mobile number: " + mobile,
-      "SMS consent: " + (form.elements.consent.checked ? "yes" : "no")
-    ].join("\n");
-    window.location.href = "mailto:david@dkai.io?subject=" + encodeURIComponent("Kalani demo text opt-in") + "&body=" + encodeURIComponent(body);
-  });
-})();
-</script>
 </body>
 </html>
