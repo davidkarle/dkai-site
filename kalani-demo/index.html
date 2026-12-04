@@ -141,6 +141,15 @@ header.site {
 .opt-in h2 { font-size: clamp(1.45rem, 2.6vw, 1.85rem); margin-bottom: 8px; }
 .opt-in .disclosure { margin-top: 16px; }
 .form-note { color: var(--muted); font-size: 1rem; margin-bottom: 22px; }
+.try-steps {
+  margin: 12px 0 10px;
+  padding-left: 1.35em;
+}
+.try-steps li + li { margin-top: 4px; }
+.try-steps .num { white-space: nowrap; }
+.try-steps a { color: var(--clay-dark); font-weight: 600; text-underline-offset: 3px; }
+.try-steps a:hover { color: var(--clay); }
+.try-note { margin: 0 0 22px; }
 .field { display: block; margin-bottom: 16px; }
 .field span {
   display: block;
@@ -231,10 +240,15 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: var(--muted); border-to
 
         <div class="opt-in">
           <h2>Get the demo by text</h2>
+          <ol class="try-steps">
+            <li>Fill out the form below.</li>
+            <li>Call <a class="num" href="tel:+18082793104">(808) 279-3104</a> and let it ring out (about 20 seconds).</li>
+            <li>Reply to the text you get.</li>
+          </ol>
+          <p class="try-note">Texting DEMO later only restarts the chat if you already opted in. It does not opt you in.</p>
           <iframe src="https://api.leadconnectorhq.com/widget/form/PApfni8hakJ2IwfTtpWj" style="width:100%;min-height:520px;border:none;border-radius:3px" id="inline-PApfni8hakJ2IwfTtpWj" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="Kalani Demo Text Opt-In" data-layout-iframe-id="inline-PApfni8hakJ2IwfTtpWj" data-form-id="PApfni8hakJ2IwfTtpWj" title="Kalani Demo Text Opt-In"></iframe>
           <script src="https://link.msgsndr.com/js/form_embed.js"></script>
           <p class="disclosure">Texts are from David Karle d/b/a DKAI. Message types: demo conversations from an AI text assistant for a home-maintenance business, plus replies about DKAI's services. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. See our <a href="https://dkai.io/privacy-policy/">Privacy Policy</a> and <a href="https://dkai.io/sms-terms/">SMS Terms of Service</a>.</p>
-          <p class="disclosure">After you opt in with the form above, text DEMO to (808) 279-3104 to start the demo. Texting DEMO does not sign you up.</p>
         </div>
       </div>
     </div>
