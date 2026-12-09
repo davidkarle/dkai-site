@@ -1,0 +1,24 @@
+# DKAI
+
+Static site for [dkai.io](https://dkai.io/). GitHub Pages publishes the files in this repo.
+
+## Demo pages
+
+An unlisted page for one prospect lives at `/demo/<business-slug>/`. The included page, `/demo/sample-cleaning-co/`, is fake on purpose. Leave that folder as the pattern, and put each real prospect in a new folder.
+
+These pages are not linked from the site navigation, and the site has no sitemap. Each demo page has a `noindex, nofollow` robots meta tag. The site has no `robots.txt`. Do not add a `Disallow` for `/demo/`, because a crawler that is blocked never sees the noindex tag.
+
+This repository is public. A prospect's business name and review quote in `prospect.json` can be read by anyone who can see the repo, even though the page is unlisted.
+
+### Add a prospect
+
+1. Copy `demo/sample-cleaning-co` to `demo/<business-slug>`. Use lowercase letters, numbers, and hyphens in the folder name.
+2. Edit `demo/<business-slug>/prospect.json` only. Leave `index.html` as it is.
+3. Set `sample` to `false`. Replace the business name, town, island, phone, and services.
+4. Paste the public review into `painProof.quote` with the wording unchanged. Set `attribution` to a first name or an initial only, and set `date`. Do not add a last name. Point `sourceUrl` at the public page the quote came from.
+5. Write `pain` as one plain sentence about what that review shows. The page prints this apart from the quote.
+6. Leave `videoUrl` as an empty string to hide the video. To show one, paste a video URL and set `videoNiche` to `cleaners`, `hvac`, or `plumbers`.
+7. Do not add a link to the new page from the homepage, the nav, or a sitemap.
+8. Preview from the repo root with `python3 -m http.server 8000`, then open `http://127.0.0.1:8000/demo/<business-slug>/`.
+
+The booking button uses the same calendar link as the rest of the site.
