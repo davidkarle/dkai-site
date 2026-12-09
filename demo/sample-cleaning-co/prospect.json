@@ -1,0 +1,23 @@
+{
+  "_comment": "Copy this whole folder to demo/<your-slug>/ and edit the fields below. Leave index.html unchanged. painProof.quote is shown exactly as written. attribution is a first name or an initial only, plus date. Do not add a last name. Leave videoUrl empty to hide the video. videoNiche may be cleaners, hvac, plumbers, or empty. Set sample to false for a real prospect. This repo is public, so these fields are visible in the repository.",
+  "businessName": "Sample Cleaning Co.",
+  "town": "Sample Harbor",
+  "island": "Sample Island",
+  "phone": "(555) 555-0199",
+  "services": [
+    "House cleaning",
+    "Move-out cleaning",
+    "Office cleaning"
+  ],
+  "pain": "Someone called, nobody called back, and they booked another cleaner.",
+  "painProof": {
+    "quote": "SAMPLE PLACEHOLDER, NOT A REAL REVIEW: I called twice and they didn't call me back, so I booked another cleaner.",
+    "attribution": "Jamie T.",
+    "date": "January 1, 2000",
+    "sourceUrl": "https://example.com/sample-cleaning-co-review",
+    "sourceLabel": "Sample source link"
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "sample": true
+}
