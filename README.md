@@ -6,7 +6,7 @@ Static site for [dkai.io](https://dkai.io/). GitHub Pages publishes the files in
 
 An unlisted page for one prospect lives at `/demo/<business-slug>/`. The included page, `/demo/sample-cleaning-co/`, is fake on purpose. Leave that folder as the pattern, and put each real prospect in a new folder.
 
-These pages are not linked from the site navigation, and the site has no sitemap. Each demo page has a `noindex, nofollow` robots meta tag. The site has no `robots.txt`. Do not add a `Disallow` for `/demo/`, because a crawler that is blocked never sees the noindex tag.
+These pages are not linked from the site navigation or listed in `sitemap.xml`. Each demo page has a `noindex, nofollow` robots meta tag. `robots.txt` allows everything and only points to the sitemap. Do not add a `Disallow` for `/demo/`, because a crawler that is blocked never sees the noindex tag.
 
 This repository is public. A prospect's business name and review quote in `prospect.json` can be read by anyone who can see the repo, even though the page is unlisted.
 
