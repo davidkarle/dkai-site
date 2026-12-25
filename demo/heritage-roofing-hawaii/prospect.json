@@ -24,9 +24,9 @@
     "Local kama'aina roofing company",
     "5% website visitor discount for homeowners and property managers"
   ],
-  "pain": "The contact page lists phone, fax, and email only, with no online quote or inspection intake form and no 24/7 website chat for property managers and homeowners.",
+  "pain": "The contact page lists phone, fax, and email and asks visitors to wait for a callback, with no 24/7 website chat or instant quote or inspection intake for property managers and homeowners.",
   "liveGap": {
-    "summary": "Contact page has phone, fax, and email only, with no online quote or inspection intake form and no 24/7 website chat for property managers and homeowners.",
+    "summary": "Contact page lists phone, fax, and email, and asks visitors to fill a form so the team can contact them. There is no 24/7 website chat and no instant quote or inspection intake for property managers and homeowners.",
     "sourceUrl": "https://heritageroofinghawaii.com/contact-us",
     "sourceLabel": "Heritage Roofing contact page"
   },

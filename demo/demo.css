@@ -222,8 +222,9 @@ header.site {
   flex-direction: column;
   gap: 10px;
   min-height: 180px;
-  max-height: 320px;
-  overflow: auto;
+  max-height: 360px;
+  overflow-x: hidden;
+  overflow-y: auto;
   padding: 8px 0 16px;
 }
 .chat-bubble {
@@ -234,7 +235,7 @@ header.site {
 }
 .chat-bot { background: var(--mint); align-self: flex-start; }
 .chat-user { background: var(--peach); align-self: flex-end; }
-.chat-form, .sms-reply { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.chat-form, .sms-reply { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; position: relative; z-index: 1; background: var(--card); }
 .chat-form input, .sms-reply input, .intake-field input, .intake-field select, .intake-field textarea {
   flex: 1 1 220px;
   font: inherit;
@@ -399,6 +400,7 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: var(--muted); }
   .cta-box { padding: 40px 24px; border-radius: 30px; }
   .cta-row .btn, .contact-card .btn, .chat-form .btn, .missed-demo .btn, .intake-form .btn { width: 100%; text-align: center; }
   .hero::before { width: 320px; height: 320px; right: -160px; top: -120px; }
+  .chat-demo, .missed-demo, .intake-form { padding-bottom: 148px; }
   .day { transform: none; max-width: none; }
   .quote-card { padding: 24px 20px 22px; border-radius: 22px; }
   .sample-banner p { text-align: left; }
