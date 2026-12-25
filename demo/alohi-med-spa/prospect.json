@@ -1,0 +1,83 @@
+{
+  "_comment": "Real prospect page. Facts below are limited to the verified brief for this demo. No ratings, review counts, testimonials, or treatment names beyond the listed offerings. sample is false. Leave videoUrl empty.",
+  "businessName": "Alohi Med Spa",
+  "town": "Kailua and Honolulu",
+  "island": "Oahu",
+  "phone": "(808) 309-9285",
+  "website": "https://www.alohimedspa.com/",
+  "hours": "Open 7 days a week, 7:00 AM - 7:00 PM (Hawaii Time)",
+  "serviceArea": "Kailua, Honolulu, Kaneohe, and Waimanalo, Oahu",
+  "locations": [
+    "767 Kailua Rd STE 104, Kailua, HI 96734",
+    "987 Queen St, Honolulu, HI"
+  ],
+  "services": [
+    "Med spa beauty treatments",
+    "Wellness treatments",
+    "Free consultations"
+  ],
+  "details": [
+    "Two Oahu locations in Kailua and Honolulu",
+    "Serving Kailua, Honolulu, Kaneohe, and Waimanalo",
+    "Open 7 days a week, 7:00 AM - 7:00 PM Hawaii Time",
+    "Free consultations"
+  ],
+  "pain": "The contact page says the team will get back within 24 hours to schedule a consultation, with no 24/7 website chat or instant consultation booking.",
+  "liveGap": {
+    "summary": "Contact page tells visitors \"We'll get back to you within 24 hours to schedule your consultation\" with no 24/7 website chat or instant consultation booking.",
+    "sourceUrl": "https://www.alohimedspa.com/contact",
+    "sourceLabel": "Alohi Med Spa contact page"
+  },
+  "faqs": [
+    {
+      "question": "What do you offer?",
+      "answer": "Alohi Med Spa offers med spa beauty and wellness treatments, with free consultations across two Oahu locations.",
+      "keywords": ["service", "services", "treatment", "beauty", "wellness", "med spa", "offer"]
+    },
+    {
+      "question": "Are consultations free?",
+      "answer": "Yes. Consultations are free.",
+      "keywords": ["consult", "consultation", "free", "first visit"]
+    },
+    {
+      "question": "Where are you located?",
+      "answer": "There are two locations: 767 Kailua Rd STE 104, Kailua, HI 96734, and 987 Queen St, Honolulu, HI. Alohi serves Kailua, Honolulu, Kaneohe, and Waimanalo on Oahu.",
+      "keywords": ["where", "location", "kailua", "honolulu", "kaneohe", "waimanalo", "oahu", "address"]
+    },
+    {
+      "question": "When are you open?",
+      "answer": "Alohi Med Spa is open 7 days a week, 7:00 AM - 7:00 PM Hawaii Time.",
+      "keywords": ["hours", "open", "time", "when", "schedule"]
+    },
+    {
+      "question": "How can I reach you?",
+      "answer": "Call (808) 309-9285 or visit https://www.alohimedspa.com/. This demo can also take an instant consultation request.",
+      "keywords": ["phone", "call", "contact", "number", "website", "reach"]
+    },
+    {
+      "question": "Can I book a consultation right now?",
+      "answer": "This demo shows 24/7 website chat and instant consultation booking. Call (808) 309-9285 for the business line.",
+      "keywords": ["book", "booking", "appointment", "24", "chat", "now"]
+    }
+  ],
+  "intake": {
+    "heading": "Instant consultation intake preview",
+    "intro": "Preview how a visitor could request a free consultation on the website at any hour. This form stays on this demo page. It does not send a message to Alohi Med Spa.",
+    "needLabel": "What would you like to book?",
+    "needOptions": [
+      "Free consultation",
+      "Beauty treatment consultation",
+      "Wellness treatment consultation",
+      "Kailua location",
+      "Honolulu location"
+    ],
+    "success": "Preview only. In a live setup, this consultation request would be captured right away, without waiting for a reply within 24 hours."
+  },
+  "missedCall": {
+    "textBack": "Sorry we missed your call to Alohi Med Spa. Reply if you want a free consultation in Kailua or Honolulu. We are open 7 days a week, 7:00 AM - 7:00 PM Hawaii Time.",
+    "followUp": "Thanks. A live setup would pass this to the Alohi team. This preview does not send a text or book a visit."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "sample": false
+}

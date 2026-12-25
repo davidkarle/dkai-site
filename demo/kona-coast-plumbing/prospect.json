@@ -1,0 +1,97 @@
+{
+  "_comment": "Real prospect page. Facts below are limited to the verified brief for this demo. No ratings, review counts, or testimonials. sample is false. Leave videoUrl empty.",
+  "businessName": "Kona Coast Plumbing",
+  "town": "Kailua-Kona",
+  "island": "Big Island",
+  "phone": "808-694-9062",
+  "website": "https://konacoastplumbing.com/",
+  "owner": "Leon Aoki, 3rd-generation local plumber, continuing his father Dale Aoki's legacy",
+  "serviceArea": "Kailua-Kona and West Hawaii, from Ocean View to Waimea, Big Island, HI",
+  "services": [
+    "Residential plumbing",
+    "Leak repairs",
+    "Water heaters",
+    "LP propane gas lines",
+    "Full remodels"
+  ],
+  "details": [
+    "100% free estimates from Ocean View to Waimea",
+    "Upfront flat-rate pricing",
+    "1-year installation warranty",
+    "5% military and senior discount"
+  ],
+  "pain": "The website has no 24/7 chat or instant appointment intake for after-hours leaks and water heater emergencies.",
+  "liveGap": {
+    "summary": "No 24/7 website chat or instant appointment intake for after-hours leaks and water heater emergencies.",
+    "sourceUrl": "https://konacoastplumbing.com/",
+    "sourceLabel": "Kona Coast Plumbing website"
+  },
+  "faqs": [
+    {
+      "question": "What plumbing work do you do?",
+      "answer": "Kona Coast Plumbing handles residential plumbing, leak repairs, water heaters, LP propane gas lines, and full remodels.",
+      "keywords": ["service", "services", "plumbing", "leak", "water heater", "propane", "gas", "remodel", "what do you"]
+    },
+    {
+      "question": "Where do you work?",
+      "answer": "The service area is Kailua-Kona and West Hawaii, from Ocean View to Waimea on the Big Island.",
+      "keywords": ["where", "area", "kona", "waimea", "ocean view", "big island", "west hawaii", "serve"]
+    },
+    {
+      "question": "Who owns the company?",
+      "answer": "Leon Aoki owns Kona Coast Plumbing. He is a 3rd-generation local plumber continuing his father Dale Aoki's legacy.",
+      "keywords": ["leon", "aoki", "owner", "dale", "who"]
+    },
+    {
+      "question": "Do you charge for estimates?",
+      "answer": "Estimates are 100% free from Ocean View to Waimea.",
+      "keywords": ["estimate", "estimates", "free", "quote", "cost to look"]
+    },
+    {
+      "question": "How do you price jobs?",
+      "answer": "Pricing is upfront and flat-rate.",
+      "keywords": ["price", "pricing", "flat", "rate", "cost", "how much"]
+    },
+    {
+      "question": "Is there a warranty?",
+      "answer": "Installations carry a 1-year warranty.",
+      "keywords": ["warranty", "guarantee"]
+    },
+    {
+      "question": "Do you offer a discount?",
+      "answer": "Yes. There is a 5% military and senior discount.",
+      "keywords": ["discount", "military", "senior"]
+    },
+    {
+      "question": "How can I reach you?",
+      "answer": "Call 808-694-9062 or visit https://konacoastplumbing.com/. This demo can also take an instant quote request for a leak or water heater emergency.",
+      "keywords": ["phone", "call", "contact", "number", "website", "reach"]
+    },
+    {
+      "question": "What if I have a leak or water heater emergency after hours?",
+      "answer": "This demo shows a 24/7 chat and instant appointment intake for after-hours leaks and water heater emergencies. Call 808-694-9062 for the business line.",
+      "keywords": ["after hours", "emergency", "night", "weekend", "urgent", "appointment"]
+    }
+  ],
+  "intake": {
+    "heading": "Instant quote intake preview",
+    "intro": "Preview how an after-hours leak or water heater request could be captured on the website. This form stays on this demo page. It does not send a message to Kona Coast Plumbing.",
+    "needLabel": "What do you need?",
+    "needOptions": [
+      "Leak repair",
+      "Water heater",
+      "Residential plumbing",
+      "LP propane gas lines",
+      "Full remodel",
+      "Free estimate"
+    ],
+    "success": "Preview only. In a live setup, this request would reach Kona Coast Plumbing right away, including after hours."
+  },
+  "missedCall": {
+    "textBack": "Sorry we missed your call to Kona Coast Plumbing. Reply with what you need: a leak repair, water heater, LP propane gas line, remodel, or a free estimate from Ocean View to Waimea.",
+    "followUp": "Thanks. A live setup would pass this to Leon Aoki's team. This preview does not send a text or book a job."
+  },
+  "videoUrl": "",
+  "videoNiche": "plumbers",
+  "sample": false
+}
