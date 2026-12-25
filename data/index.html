@@ -144,13 +144,13 @@ header.site {
 .nav-contact a { color: var(--ink); font-weight: 600; text-decoration: none; }
 .nav-contact a:hover { color: var(--clay-dark); }
 .header-note {
-  margin: 0;
+  margin: 0 auto;
   padding-bottom: 10px;
   font-size: .86rem;
   color: var(--muted);
 }
 
-.hero { padding: 48px 0 80px; position: relative; overflow: hidden; scroll-margin-top: 128px; }
+.hero { padding: 28px 0 72px; position: relative; overflow: hidden; scroll-margin-top: 128px; }
 .hero::before, .hero::after {
   content: ""; position: absolute; border-radius: 50%; z-index: 0;
 }
@@ -160,7 +160,7 @@ header.site {
 .hero h1 { font-size: clamp(2.15rem, 4.8vw, 3.35rem); margin-bottom: 20px; }
 .hero h1 em { font-style: italic; color: var(--clay); }
 .hero .lede { font-size: clamp(1.12rem, 1.9vw, 1.3rem); color: var(--muted); max-width: 34em; }
-.cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
 .cta-block { margin-top: 8px; }
 .email-note {
   margin-top: 14px;
@@ -363,6 +363,9 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: var(--muted); }
   .hero::before { width: 320px; height: 320px; right: -160px; top: -100px; }
   .day { transform: none; }
   .nav .btn-small { padding: 10px 16px; }
+  .foot-contact { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .foot-contact a { padding: 2px 0; }
+  .foot { align-items: flex-start; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -399,7 +402,7 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: var(--muted); }
     <div>
       <span class="eyebrow">For established companies</span>
       <h1>AI labs are paying companies <em>$100K–$3M+</em> to license the work records they already have.</h1>
-      <p class="lede">Labs and enterprise data buyers want historical internal records of how real work gets done: Slack and Teams threads, CRM history, support tickets, SOPs, and project and accounting workflows. You keep ownership. Sensitive data is excluded and anonymized. Zero files are shared until you see a priced offer and your lawyer reviews it.</p>
+      <p class="lede">Labs and enterprise buyers want the historical records of how work actually gets done: Slack and Teams, CRM history, support tickets, SOPs, and project and accounting workflows. You keep ownership. Sensitive data is excluded and anonymized. Zero files are shared until you see a priced offer and your lawyer reviews it.</p>
       <div class="cta-block">
         <div class="cta-row">
           <a class="btn btn-primary" href="https://company.micro1.ai/register/?referralCode=e3f6f976-efda-40e7-bc0d-1e95c2dc39e5&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="noopener">Register with a company email</a>
