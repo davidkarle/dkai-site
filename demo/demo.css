@@ -137,6 +137,8 @@ header.site {
 .lede { font-size: clamp(1.12rem, 1.9vw, 1.28rem); color: var(--muted); max-width: 34em; }
 .phone-line { margin-top: 18px; font-weight: 700; }
 .phone-line a { color: var(--clay-dark); text-underline-offset: 3px; }
+.site-line, .fact-line { margin-top: 10px; color: var(--muted); max-width: 38em; }
+.site-line a { color: var(--clay-dark); font-weight: 700; text-underline-offset: 3px; }
 .disclosure { margin-top: 14px; color: var(--muted); max-width: 38em; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 
@@ -176,7 +178,97 @@ header.site {
   padding: 88px 0 96px;
 }
 .sheet .block + .block { margin-top: 72px; }
-#review, #setup, #video, #contact { scroll-margin-top: 84px; }
+#review, #gap, #facts, #setup, #chat, #missed-call, #intake, #video, #contact { scroll-margin-top: 84px; }
+
+.fact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  max-width: 800px;
+}
+.fact-list li {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 14px 18px;
+  font-weight: 500;
+}
+.gap-card { border-left-color: var(--clay); }
+
+.demo-note { color: var(--muted); margin-bottom: 16px; }
+.chat-demo, .missed-demo, .intake-form {
+  max-width: 800px;
+  background: var(--card);
+  border-radius: 28px;
+  padding: 24px;
+  box-shadow: 0 18px 40px rgba(20, 33, 61, .08);
+}
+.chat-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.chip {
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--sand);
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.chip:hover { background: var(--peach); }
+.chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 180px;
+  max-height: 360px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 8px 0 16px;
+}
+.chat-bubble {
+  max-width: 85%;
+  padding: 12px 14px;
+  border-radius: 18px;
+  font-size: 1rem;
+}
+.chat-bot { background: var(--mint); align-self: flex-start; }
+.chat-user { background: var(--peach); align-self: flex-end; }
+.chat-form, .sms-reply { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; position: relative; z-index: 1; background: var(--card); }
+.chat-form input, .sms-reply input, .intake-field input, .intake-field select, .intake-field textarea {
+  flex: 1 1 220px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.phone-preview {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 28px;
+  padding: 22px 20px;
+  max-width: 360px;
+  margin-bottom: 16px;
+}
+.phone-status { color: #c9d4ee; font-size: .9rem; font-weight: 700; }
+.phone-from { font-family: var(--display); font-size: 1.4rem; margin-top: 8px; }
+.phone-number { margin: 4px 0 16px; }
+.sms-bubble {
+  background: #fff;
+  color: var(--ink);
+  border-radius: 18px;
+  padding: 12px 14px;
+}
+.sms-reply { margin-top: 16px; align-items: center; }
+.sms-reply label { font-weight: 700; }
+.intake-form { display: grid; gap: 14px; }
+.intake-field { display: grid; gap: 6px; font-weight: 700; }
+.intake-field span { font-size: .98rem; }
+.intake-result { color: var(--ink); font-weight: 600; }
 
 .quote-card {
   max-width: 800px;
@@ -306,8 +398,9 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: var(--muted); }
   body { font-size: 17px; }
   .sheet { border-radius: 32px; }
   .cta-box { padding: 40px 24px; border-radius: 30px; }
-  .cta-row .btn, .contact-card .btn { width: 100%; text-align: center; }
+  .cta-row .btn, .contact-card .btn, .chat-form .btn, .missed-demo .btn, .intake-form .btn { width: 100%; text-align: center; }
   .hero::before { width: 320px; height: 320px; right: -160px; top: -120px; }
+  .chat-demo, .missed-demo, .intake-form { padding-bottom: 148px; }
   .day { transform: none; max-width: none; }
   .quote-card { padding: 24px 20px 22px; border-radius: 22px; }
   .sample-banner p { text-align: left; }
