@@ -22,3 +22,7 @@ This repository is public. A prospect's business name and review quote in `prosp
 8. Preview from the repo root with `python3 -m http.server 8000`, then open `http://127.0.0.1:8000/demo/<business-slug>/`.
 
 The booking button uses the same calendar link as the rest of the site.
+
+## Data licensing page
+
+`/data/` is a public, indexable page about licensing historical company operational records. It is not linked from the homepage. Keep `index.html` unchanged when editing this page.

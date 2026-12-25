@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>License your company's operational data | DKAI</title>
+<meta name="description" content="AI labs and enterprise data buyers are paying established companies $100K–$3M+ to license historical operational records. You keep ownership, sensitive data is excluded, and no files are shared until you see a priced offer.">
+<link rel="canonical" href="https://dkai.io/data/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dkai.io/data/">
+<meta property="og:title" content="License your company's operational data | DKAI">
+<meta property="og:description" content="AI labs and enterprise buyers are paying established companies to license historical Slack, CRM, support, and workflow records. You keep ownership. Nothing confidential is shared until you see a priced offer.">
+<meta property="og:site_name" content="DKAI">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="License your company's operational data | DKAI">
+<meta name="twitter:description" content="Established companies can license historical operational records to AI labs and enterprise buyers. You keep ownership, and no files are shared until you see a priced offer.">
+<meta name="theme-color" content="#f8faff">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "License your company's operational data",
+  "url": "https://dkai.io/data/",
+  "description": "Independent referral page from David Karle / DKAI for companies considering a license of historical operational data to AI labs and enterprise data buyers.",
+  "isPartOf": { "@type": "WebSite", "name": "DKAI", "url": "https://dkai.io/" },
+  "about": "Enterprise AI training-data licensing referrals",
+  "publisher": {
+    "@type": "ProfessionalService",
+    "name": "DKAI",
+    "url": "https://dkai.io/",
+    "email": "david@dkai.io",
+    "telephone": "+1-808-807-8838",
+    "founder": { "@type": "Person", "name": "David Karle" }
+  }
+}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f8faff;
+  --sand: #edf2fd;
+  --card: #ffffff;
+  --ink: #14213d;
+  --muted: #56617a;
+  --clay: #2456e6;
+  --clay-dark: #1a44c2;
+  --peach: #dfe8ff;
+  --green: #14213d;
+  --mint: #e2e8f6;
+  --sun: #ffc93c;
+  --butter: #fff3cf;
+  --line: #dbe3f3;
+  --radius: 24px;
+  --wrap: 1100px;
+  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --body: "DM Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--cream);
+}
+svg { max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+p { margin: 0; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+section { padding: 96px 0; scroll-margin-top: 128px; }
+.skip {
+  position: absolute; left: -9999px; top: 0;
+  background: var(--green); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 600; z-index: 100;
+}
+.skip:focus { left: 12px; top: 12px; }
+:focus-visible { outline: 3px solid var(--clay); outline-offset: 3px; border-radius: 8px; }
+
+.btn {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 1.02rem;
+  text-decoration: none;
+  padding: 15px 30px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: var(--clay); color: #fff; box-shadow: 0 8px 20px rgba(36, 86, 230, .28); }
+.btn-primary:hover { background: var(--clay-dark); }
+.btn-soft { background: transparent; border-color: var(--ink); color: var(--ink); }
+.btn-soft:hover { background: var(--ink); color: var(--cream); }
+.btn-small { padding: 10px 22px; font-size: .95rem; box-shadow: none; }
+
+.eyebrow {
+  display: inline-block;
+  font-weight: 700;
+  font-size: .9rem;
+  color: var(--green);
+  background: var(--mint);
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+.section-head { max-width: 740px; margin-bottom: 52px; }
+.section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+.section-head h2 { font-size: clamp(2rem, 4.4vw, 3rem); }
+.section-head p { margin-top: 18px; font-size: 1.15rem; color: var(--muted); }
+
+header.site {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(248, 250, 255, .92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; padding-block: 10px; }
+.logo {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  flex: none;
+}
+.logo span { color: var(--clay); }
+.nav-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; justify-content: flex-end; }
+.nav-links a:not(.btn) { color: var(--muted); text-decoration: none; font-size: 1rem; font-weight: 500; }
+.nav-links a:not(.btn):hover { color: var(--ink); }
+.nav-contact { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .92rem; color: var(--muted); }
+.nav-contact a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.nav-contact a:hover { color: var(--clay-dark); }
+.header-note {
+  margin: 0 auto;
+  padding-bottom: 10px;
+  font-size: .86rem;
+  color: var(--muted);
+}
+
+.hero { padding: 28px 0 72px; position: relative; overflow: hidden; scroll-margin-top: 128px; }
+.hero::before, .hero::after {
+  content: ""; position: absolute; border-radius: 50%; z-index: 0;
+}
+.hero::before { width: 520px; height: 520px; background: var(--peach); right: -140px; top: -120px; }
+.hero::after { width: 260px; height: 260px; background: var(--butter); left: -110px; bottom: -110px; }
+.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: 60px; align-items: center; }
+.hero h1 { font-size: clamp(2.15rem, 4.8vw, 3.35rem); margin-bottom: 20px; }
+.hero h1 em { font-style: italic; color: var(--clay); }
+.hero .lede { font-size: clamp(1.12rem, 1.9vw, 1.3rem); color: var(--muted); max-width: 34em; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+.cta-block { margin-top: 8px; }
+.email-note {
+  margin-top: 14px;
+  font-size: .97rem;
+  color: var(--ink);
+  max-width: 36em;
+}
+.email-note strong { font-weight: 700; }
+.hero-note { margin-top: 18px; font-size: .97rem; color: var(--muted); }
+.hero-call { margin-top: 10px; font-size: .97rem; color: var(--muted); }
+.hero-call a { color: var(--ink); font-weight: 700; }
+.range-note { margin-top: 16px; font-size: .92rem; color: var(--muted); max-width: 38em; }
+
+.day {
+  background: var(--card);
+  border-radius: 28px;
+  padding: 28px 26px 24px;
+  box-shadow: 0 24px 60px rgba(20, 33, 61,.14);
+  max-width: 390px;
+  margin-left: auto;
+  transform: rotate(1.5deg);
+}
+.day-title { font-family: var(--display); font-weight: 600; font-size: 1.25rem; margin-bottom: 4px; }
+.day-sub { font-size: .92rem; color: var(--muted); margin-bottom: 18px; }
+.day ul { list-style: none; margin: 0; padding: 0; }
+.day li {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 14px; border-radius: 16px; margin-bottom: 8px;
+  font-size: .98rem; line-height: 1.35; font-weight: 500;
+}
+.day li:nth-child(4n+1) { background: var(--peach); }
+.day li:nth-child(4n+2) { background: var(--mint); }
+.day li:nth-child(4n+3) { background: var(--butter); }
+.day li:nth-child(4n+4) { background: var(--sand); }
+.tick {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--green);
+  display: grid; place-items: center;
+}
+.tick::after {
+  content: ""; width: 10px; height: 5px; margin-top: -2px;
+  border-left: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: rotate(-45deg);
+}
+.day-foot { margin-top: 14px; font-size: .88rem; color: var(--muted); text-align: center; }
+
+.why { background: var(--sand); border-radius: 48px 48px 0 0; }
+.stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 8px; }
+.stat {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 28px 26px;
+}
+.stat strong {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.stat p { color: var(--muted); font-size: 1rem; }
+.stat span { display: block; margin-top: 10px; font-size: .88rem; color: var(--muted); }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 30px 28px 32px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(20, 33, 61,.1); }
+.icon {
+  width: 56px; height: 56px; border-radius: 18px;
+  display: grid; place-items: center; margin-bottom: 20px;
+}
+.icon svg { width: 28px; height: 28px; fill: none; stroke: var(--ink); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.card:nth-child(3n+1) .icon { background: var(--peach); }
+.card:nth-child(3n+2) .icon { background: var(--mint); }
+.card:nth-child(3n+3) .icon { background: var(--butter); }
+.card h3 { font-size: 1.4rem; margin-bottom: 10px; }
+.card p { color: var(--muted); font-size: 1rem; }
+.fit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.fit {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px 26px;
+}
+.fit h3 { font-size: 1.35rem; margin-bottom: 12px; }
+.fit ul { margin: 0; padding: 0; list-style: none; }
+.fit li { padding-left: 20px; position: relative; margin-top: 10px; color: var(--muted); }
+.fit li::before { content: ""; position: absolute; left: 2px; top: .68em; width: 7px; height: 7px; border-radius: 50%; background: var(--clay); }
+.fit li strong { color: var(--ink); }
+.industries {
+  margin-top: 22px; background: var(--butter); border-radius: var(--radius);
+  padding: 22px 28px; font-size: 1.05rem;
+}
+
+.how { background: var(--sand); }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; list-style: none; padding: 0; margin: 0; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps li::before {
+  content: counter(step);
+  display: grid; place-items: center;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--clay); color: #fff;
+  font-family: var(--display); font-weight: 700; font-size: 1.4rem;
+  margin-bottom: 18px;
+}
+.steps h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.steps p { color: var(--muted); font-size: .98rem; }
+
+.promise-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.promise-grid h2 { font-size: clamp(2rem, 4.4vw, 3rem); }
+.promise-grid .intro { margin-top: 18px; font-size: 1.15rem; color: var(--muted); }
+.promises { list-style: none; margin: 0; padding: 0; }
+.promises li {
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+  padding: 20px 22px 20px 62px; position: relative; margin-bottom: 12px;
+}
+.promises li .tick { position: absolute; left: 20px; top: 22px; }
+.promises strong { display: block; font-size: 1.08rem; }
+.promises span.txt { color: var(--muted); font-size: .98rem; }
+
+.faq { background: var(--sand); border-radius: 48px; margin: 0 16px; }
+.faq-list { max-width: 800px; margin: 0 auto; }
+details { background: var(--card); border-radius: 20px; margin-bottom: 12px; }
+summary {
+  cursor: pointer; list-style: none;
+  padding: 20px 60px 20px 24px; position: relative;
+  font-weight: 700; font-size: 1.1rem;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "+"; position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
+  width: 30px; height: 30px; border-radius: 50%; background: var(--peach); color: var(--clay-dark);
+  display: grid; place-items: center; font-size: 1.3rem; font-weight: 600; line-height: 1;
+}
+details[open] summary::after { content: "\2212"; }
+details p { padding: 0 24px 22px; color: var(--muted); }
+.disclose {
+  max-width: 800px; margin: 28px auto 0;
+  background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+  padding: 24px 26px; color: var(--muted); font-size: .98rem;
+}
+.disclose p + p { margin-top: 12px; }
+.disclose strong { color: var(--ink); }
+
+.cta-box {
+  background: var(--clay); color: #fff; border-radius: 40px;
+  padding: 64px 56px; display: grid; grid-template-columns: 1.3fr 1fr; gap: 44px; align-items: center;
+  position: relative; overflow: hidden;
+}
+.cta-box::before { content: ""; position: absolute; width: 300px; height: 300px; border-radius: 50%; background: rgba(255,255,255,.1); left: -90px; bottom: -150px; }
+.cta-box > * { position: relative; }
+.cta-box h2 { font-size: clamp(2.1rem, 5vw, 3.3rem); }
+.cta-box .big { margin-top: 16px; font-size: 1.2rem; color: #e1e9ff; max-width: 28em; }
+.cta-box .email-note { color: #e1e9ff; }
+.cta-box .email-note strong { color: #fff; }
+.contact-card { background: var(--cream); color: var(--ink); border-radius: 28px; padding: 30px 28px; }
+.contact-card h3 { font-size: 1.4rem; margin-bottom: 8px; }
+.contact-card p { font-size: 1rem; color: var(--muted); margin-bottom: 20px; }
+.contact-card .btn { width: 100%; text-align: center; background: var(--green); color: #fff; }
+.contact-card .btn:hover { background: #0c1528; }
+.contact-card .alt { margin: 14px 0 0; font-size: .95rem; text-align: center; }
+.contact-card .email-note { color: var(--ink); font-size: .92rem; }
+
+footer { padding: 36px 0 44px; font-size: .95rem; color: var(--muted); }
+.foot { display: flex; flex-wrap: wrap; gap: 12px 30px; justify-content: space-between; align-items: center; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; }
+.foot-links a, .foot-contact a { display: inline-block; padding: 8px 0; }
+.foot-links a[aria-current="page"] { color: var(--ink); font-weight: 700; }
+.foot-contact { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; font-size: .86rem; line-height: 1.45; }
+.foot-contact a { white-space: nowrap; }
+.foot-note { flex: 1 0 100%; margin: 0; font-size: .86rem; line-height: 1.5; max-width: 70em; }
+
+@media (max-width: 1100px) {
+  .steps { grid-template-columns: repeat(3, 1fr); gap: 28px 18px; }
+}
+@media (max-width: 960px) {
+  section { padding: 68px 0; }
+  .hero { padding: 36px 0 64px; }
+  .hero-grid, .promise-grid, .cta-box, .stat-row, .fit-grid { grid-template-columns: 1fr; }
+  .hero-grid { gap: 44px; }
+  .day { margin: 0 auto; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); gap: 34px 22px; }
+  .promise-grid { gap: 32px; }
+  .cta-box { padding: 48px 36px; }
+  .nav-links a:not(.btn) { display: none; }
+  .nav-contact { display: none; }
+  .header-note { padding-bottom: 12px; }
+}
+@media (max-width: 620px) {
+  body { font-size: 17px; }
+  .cards, .steps { grid-template-columns: 1fr; }
+  .why { border-radius: 32px 32px 0 0; }
+  .faq { border-radius: 32px; margin: 0 8px; }
+  .cta-box { padding: 40px 24px; border-radius: 30px; }
+  .cta-row .btn { width: 100%; text-align: center; }
+  .hero::before { width: 320px; height: 320px; right: -160px; top: -100px; }
+  .day { transform: none; }
+  .nav .btn-small { padding: 10px 16px; }
+  .foot-contact { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .foot-contact a { padding: 2px 0; }
+  .foot { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .card { transition: none; }
+  .btn:hover, .card:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="/data/" aria-label="DKAI data licensing">dk<span>ai</span></a>
+    <nav class="nav-links" aria-label="On this page">
+      <a href="#why">Why labs pay</a>
+      <a href="#qualify">Who qualifies</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">Questions</a>
+      <span class="nav-contact">
+        <a href="mailto:david@dkai.io">david@dkai.io</a>
+        <a href="tel:+18088078838">(808) 807-8838</a>
+      </span>
+      <a class="btn btn-primary btn-small" href="https://company.micro1.ai/register/?referralCode=e3f6f976-efda-40e7-bc0d-1e95c2dc39e5&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="noopener">Register</a>
+    </nav>
+  </div>
+  <p class="wrap header-note">Companies must register using a <strong>company-domain email address</strong> (not a personal Gmail) for referral attribution.</p>
+</header>
+
+<main id="main">
+
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">For established companies</span>
+      <h1>AI labs are paying companies <em>$100K–$3M+</em> to license the work records they already have.</h1>
+      <p class="lede">Labs and enterprise buyers want the historical records of how work actually gets done: Slack and Teams, CRM history, support tickets, SOPs, and project and accounting workflows. You keep ownership. Sensitive data is excluded and anonymized. Zero files are shared until you see a priced offer and your lawyer reviews it.</p>
+      <div class="cta-block">
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://company.micro1.ai/register/?referralCode=e3f6f976-efda-40e7-bc0d-1e95c2dc39e5&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="noopener">Register with a company email</a>
+          <a class="btn btn-soft" href="mailto:david@dkai.io?subject=Quick%20check%20before%20I%20register%20for%20a%20data%20license">Email David first</a>
+        </div>
+        <p class="email-note">Companies must register using a <strong>company-domain email address</strong> (not a personal Gmail) for referral attribution.</p>
+      </div>
+      <p class="hero-call">Want a 5–10 minute sanity check before you apply? Email <a href="mailto:david@dkai.io">david@dkai.io</a> or call or text <a href="tel:+18088078838">(808) 807-8838</a>.</p>
+      <p class="range-note">$100K–$3M+ reflects micro1’s published program figures. Any offer depends on micro1’s evaluation. Nothing here is a guarantee.</p>
+    </div>
+    <div class="day" role="img" aria-label="What stays true if you look into a data license: you keep ownership, sensitive records can be excluded, no files are shared until a priced offer, and a lawyer can review the contract first.">
+      <p class="day-title">What stays in your hands</p>
+      <p class="day-sub">Until you decide, nothing confidential leaves</p>
+      <ul>
+        <li><span class="tick"></span>You keep ownership of the records</li>
+        <li><span class="tick"></span>Sensitive data is excluded and anonymized</li>
+        <li><span class="tick"></span>No files shared until a priced offer</li>
+        <li><span class="tick"></span>Your lawyer reviews the contract first</li>
+      </ul>
+      <p class="day-foot">A short form is enough to find out if you qualify.</p>
+    </div>
+  </div>
+</div>
+
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Why AI labs are paying for this</span>
+      <h2>The public web is tapped out. Real work lives inside companies.</h2>
+      <p>AI models have already read most of the public internet. What they still need is how a ticket actually gets fixed, how a deal actually closes, and how operations actually run from one system to the next. That connected history sits in Slack, Teams, CRMs, help desks, and the files around them.</p>
+    </div>
+    <div class="stat-row">
+      <div class="stat">
+        <strong>$1B</strong>
+        <p>micro1’s published commitment to buy and license enterprise operational data over the next 12 months.</p>
+        <span>micro1, October 2026</span>
+      </div>
+      <div class="stat">
+        <strong>$100K–$3M+</strong>
+        <p>micro1’s published range for qualified company data partnerships, depending on quality, uniqueness, and value.</p>
+        <span>Published figures, not a promised offer</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="qualify">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Who qualifies</span>
+      <h2>Established companies with years of shared work history.</h2>
+      <p>The strongest fits have been running long enough to leave a real trail in the software the team already uses.</p>
+    </div>
+    <div class="fit-grid">
+      <div class="fit">
+        <h3>Active companies</h3>
+        <ul>
+          <li><strong>30+ full-time employees</strong></li>
+          <li><strong>2+ years of history</strong> in the systems the team uses</li>
+          <li>Mostly <strong>English operational records</strong>. US and Western markets are prioritized.</li>
+          <li>Active use of shared business software such as Slack, Teams, HubSpot, Salesforce, Jira, Zendesk, or Google Workspace</li>
+        </ul>
+      </div>
+      <div class="fit">
+        <h3>Closed or winding-down companies</h3>
+        <ul>
+          <li><strong>30+ full-time employees at peak</strong></li>
+          <li>Substantial archived Slack, Teams, or other operational records</li>
+          <li>The same preference for English records and connected work history</li>
+          <li>Useful when accounts would otherwise expire and the archive would be lost</li>
+        </ul>
+      </div>
+    </div>
+    <p class="industries"><strong>Strong fits include</strong> real estate and CRE operators, construction, engineering, logistics, accounting, agencies, SaaS, manufacturing, and B2B services.</p>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">What data sells</span>
+      <h2>Connected workflows beat a folder of loose documents.</h2>
+      <p>A ticket that links to the chat where someone explained the fix is worth more than a pile of files nobody can follow. Buyers want the path from start to finish.</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="M8 7V5h8v2M8 12h8"/></svg></div>
+        <h3>Operations &amp; logistics</h3>
+        <p>Dispatch, fulfillment, inventory, field work, and the SOPs that show how a job actually moves.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9M12 19V5M19 19v-7"/></svg></div>
+        <h3>Finance &amp; accounting</h3>
+        <p>Reconciliations, approvals, reporting, month-end work, and the notes around how numbers get closed.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V7l8-3 8 3v12l-8 3z"/><path d="M12 4v18"/></svg></div>
+        <h3>Sales &amp; CRM</h3>
+        <p>The path from first lead to closed deal, plus playbooks, call notes, and the CRM history around them.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg></div>
+        <h3>Customer support</h3>
+        <p>Ticket histories, QA reviews, help docs, and how issues actually got solved.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg></div>
+        <h3>Engineering &amp; project records</h3>
+        <p>Project histories, bug tracking, specs, revisions, and the decisions that sat around the work.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v12H5z"/><path d="M8 10h8M8 14h5"/></svg></div>
+        <h3>SOPs &amp; internal comms</h3>
+        <p>Slack and Teams threads, operating procedures, and the internal conversation that ties the other systems together.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap promise-grid">
+    <div>
+      <span class="eyebrow">Privacy</span>
+      <h2>The three biggest concerns, answered up front.</h2>
+      <p class="intro">Most owners stop at the same three questions. Here they are, in plain language, before you fill out a form.</p>
+    </div>
+    <ul class="promises">
+      <li><span class="tick"></span><strong>It’s a license, not a sale</strong><span class="txt">You keep ownership of the records. A license lets a buyer use a copy for agreed purposes. It does not hand over the company archive.</span></li>
+      <li><span class="tick"></span><strong>Sensitive info is excluded and anonymized</strong><span class="txt">The buyer handles anonymization of names, emails, and other identifiers. You choose what to exclude, such as HR, health or HIPAA records, or legally privileged and NDA-restricted files.</span></li>
+      <li><span class="tick"></span><strong>Zero files shared upfront</strong><span class="txt">Until you receive a priced offer and legal signs off, you only describe which systems you use and how many years of history you have.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How it works</span>
+      <h2>Five steps. No files until there is an offer and a signed contract.</h2>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Register through the referral link</h3>
+        <p>About 2 minutes. Use a company-domain email. Nothing confidential.</p>
+      </li>
+      <li>
+        <h3>Intro call and data manifest</h3>
+        <p>You describe the apps and years of history. Still no files shared.</p>
+      </li>
+      <li>
+        <h3>Receive a priced offer</h3>
+        <p>Typically 1–2 days after the intro, if micro1 decides the records are a fit.</p>
+      </li>
+      <li>
+        <h3>Legal review and licensing contract</h3>
+        <p>Your lawyer reviews the terms before anything is signed or transferred.</p>
+      </li>
+      <li>
+        <h3>Secure transfer and payout</h3>
+        <p>After the data is accepted, payment is wired under the contract.</p>
+      </li>
+    </ol>
+    <div class="cta-block" style="margin-top: 40px;">
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://company.micro1.ai/register/?referralCode=e3f6f976-efda-40e7-bc0d-1e95c2dc39e5&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="noopener">Start with the referral link</a>
+        <a class="btn btn-soft" href="#contact">Talk to David first</a>
+      </div>
+      <p class="email-note">Companies must register using a <strong>company-domain email address</strong> (not a personal Gmail) for referral attribution.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head center">
+      <span class="eyebrow">Questions and disclosures</span>
+      <h2>What owners ask before they apply.</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Who is David Karle / DKAI in this?</summary>
+        <p>David Karle / DKAI is an independent referral partner. He is not an employee, agent, or official representative of micro1. This page is a plain-English introduction and a referral link, not a micro1 website.</p>
+      </details>
+      <details>
+        <summary>What does DKAI get out of this?</summary>
+        <p>When a company registers through the link and completes an approved data partnership, micro1 pays an independent referral fee directly. That fee is not deducted from the company’s payout. Ask micro1 to confirm the current terms in writing if you want certainty.</p>
+      </details>
+      <details>
+        <summary>Is $100K–$3M+ a guaranteed offer?</summary>
+        <p>No. $100K–$3M+ reflects micro1’s published program figures. Any offer depends on micro1’s evaluation of the records, and some companies will not receive an offer at all.</p>
+      </details>
+      <details>
+        <summary>Do I lose ownership of the data?</summary>
+        <p>No. This is a license. You keep ownership, you choose what to exclude, and the contract covers how the buyer may use the licensed copy.</p>
+      </details>
+      <details>
+        <summary>Do I have to anonymize the files myself?</summary>
+        <p>No. The buyer handles anonymization of names, emails, and identifiers. You still choose categories to leave out, such as HR, health or HIPAA records, or legally privileged and NDA-restricted material.</p>
+      </details>
+      <details>
+        <summary>When do files actually leave the company?</summary>
+        <p>Not at registration, and not on the intro call. You describe systems and years of history first. Files move only after a priced offer, legal review, and a signed licensing contract.</p>
+      </details>
+      <details>
+        <summary>Why does the email address matter?</summary>
+        <p>Referral attribution depends on the company registering with a company-domain email address. A personal Gmail or other personal inbox can break that attribution.</p>
+      </details>
+      <details>
+        <summary>Is this legal, tax, or financial advice?</summary>
+        <p>No. Nothing on this page is legal, tax, or financial advice. Have counsel review customer contracts and NDAs, and have your CPA review the tax treatment, before you sign anything.</p>
+      </details>
+    </div>
+    <div class="disclose">
+      <p><strong>Independent referral partner.</strong> David Karle / DKAI is an independent referral partner, not an employee, agent, or official representative of micro1.</p>
+      <p><strong>Finder’s fee.</strong> When a company registers through the link and completes an approved data partnership, micro1 pays an independent referral fee directly. The fee is not deducted from the company’s payout.</p>
+      <p><strong>No guaranteed offer.</strong> $100K–$3M+ reflects micro1’s published program figures and depends on micro1’s evaluation. This page does not guarantee any offer or dollar figure.</p>
+      <p><strong>Not advice.</strong> Nothing on this page is legal, tax, or financial advice. Owners should have counsel review customer contracts and NDAs, and should have their CPA review tax treatment.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="cta-box">
+      <div>
+        <h2>Find out if the records are worth a look.</h2>
+        <p class="big">Register with a company email, or take 5–10 minutes with David first. Either way, no files leave the company until there is a priced offer and your lawyer has reviewed it.</p>
+        <div class="cta-row">
+          <a class="btn" style="background:#fff;color:var(--ink);" href="https://company.micro1.ai/register/?referralCode=e3f6f976-efda-40e7-bc0d-1e95c2dc39e5&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="noopener">Register with a company email</a>
+        </div>
+        <p class="email-note">Companies must register using a <strong>company-domain email address</strong> (not a personal Gmail) for referral attribution.</p>
+      </div>
+      <div class="contact-card">
+        <h3>Sanity check first</h3>
+        <p>A short call or email is enough to see whether this is even worth applying for. No cost, and no files.</p>
+        <a class="btn" href="mailto:david@dkai.io?subject=Quick%20check%20before%20I%20register%20for%20a%20data%20license">Email david@dkai.io</a>
+        <p class="alt">Or call or text <a href="tel:+18088078838">(808) 807-8838</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p class="foot-contact">
+      <span>David Karle d/b/a DKAI</span>
+      <a href="mailto:david@dkai.io">david@dkai.io</a>
+      <a href="tel:+18088078838">(808) 807-8838</a>
+      <span>Independent referral partner for enterprise data licensing</span>
+    </p>
+    <p class="foot-note">David Karle / DKAI is an independent referral partner, not an employee, agent, or official representative of micro1. Nothing on this page is legal, tax, or financial advice.</p>
+    <span>&copy; 2026 DKAI. Company data licensing referrals.</span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="https://dkai.io/">DKAI home</a>
+      <a href="https://dkai.io/privacy-policy/">Privacy Policy</a>
+      <a href="https://dkai.io/sms-terms/">SMS Terms</a>
+      <a href="#top">Back to top</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
