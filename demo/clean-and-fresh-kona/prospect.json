@@ -1,0 +1,131 @@
+{
+  "_comment": "Real prospect page. Facts below are limited to the verified brief for this demo. No ratings, review counts, or testimonials. sample is false. Leave videoUrl empty.",
+  "businessName": "Clean and Fresh Kona",
+  "town": "Kailua-Kona",
+  "island": "Big Island",
+  "phone": "(808) 640-5549",
+  "website": "https://www.cleanandfreshkona.com/",
+  "serviceArea": "Kailua-Kona, Waikoloa, Waimea, and surrounding communities across Hawaii Island",
+  "services": [
+    "Recurring residential cleaning",
+    "Deep cleaning",
+    "Vacation rental cleaning",
+    "Move-in and move-out cleaning",
+    "Post-construction cleaning",
+    "Office cleaning",
+    "Window cleaning"
+  ],
+  "details": [
+    "Recurring cleaning plans weekly, bi-weekly, or monthly",
+    "Vacation rental cleaning with linen refresh and supply restocking",
+    "Property support for short-term rentals"
+  ],
+  "pain": "The contact page lists a phone number and email but has no quote form or chat, and says inquiries are answered within 24 hours.",
+  "liveGap": {
+    "summary": "The contact page has no contact form and no chat. It lists (808) 640-5549 and an email address, and says \"We respond to all inquiries within 24 hour.\"",
+    "sourceUrl": "https://www.cleanandfreshkona.com/contact",
+    "sourceLabel": "Clean and Fresh Kona contact page"
+  },
+  "faqs": [
+    {
+      "question": "What cleaning services do you offer?",
+      "answer": "Clean and Fresh Kona offers recurring residential cleaning, deep cleaning, vacation rental cleaning, move-in and move-out cleaning, post-construction cleaning, office cleaning, and window cleaning.",
+      "keywords": [
+        "service",
+        "services",
+        "cleaning",
+        "deep",
+        "vacation",
+        "move",
+        "office",
+        "window",
+        "what do you"
+      ]
+    },
+    {
+      "question": "Where do you work?",
+      "answer": "Clean and Fresh Kona serves Kailua-Kona, Waikoloa, Waimea, and surrounding communities across Hawaii Island.",
+      "keywords": [
+        "where",
+        "area",
+        "kona",
+        "waikoloa",
+        "waimea",
+        "big island",
+        "hawaii island",
+        "serve"
+      ]
+    },
+    {
+      "question": "How often can you clean?",
+      "answer": "Recurring cleaning plans can be weekly, bi-weekly, or monthly.",
+      "keywords": [
+        "often",
+        "weekly",
+        "bi-weekly",
+        "monthly",
+        "recurring",
+        "plan",
+        "schedule"
+      ]
+    },
+    {
+      "question": "Do you clean vacation rentals?",
+      "answer": "Yes. Vacation rental cleaning prepares the property for each guest, including refreshing linens and replenishing supplies.",
+      "keywords": [
+        "vacation",
+        "rental",
+        "airbnb",
+        "short-term",
+        "str",
+        "turnover",
+        "guest"
+      ]
+    },
+    {
+      "question": "How can I get an estimate?",
+      "answer": "Call or text (808) 640-5549 or email Info@CleanandFreshKona.com. This demo can also take an instant estimate request.",
+      "keywords": [
+        "estimate",
+        "quote",
+        "price",
+        "cost",
+        "how much"
+      ]
+    },
+    {
+      "question": "How can I reach you?",
+      "answer": "Call or text (808) 640-5549 or email Info@CleanandFreshKona.com.",
+      "keywords": [
+        "phone",
+        "call",
+        "contact",
+        "email",
+        "number",
+        "reach"
+      ]
+    }
+  ],
+  "intake": {
+    "heading": "Instant estimate intake preview",
+    "intro": "Preview how a cleaning estimate request could be captured on the website. This form stays on this demo page. It does not send a message to Clean and Fresh Kona.",
+    "needLabel": "What do you need?",
+    "needOptions": [
+      "Recurring residential cleaning",
+      "Deep cleaning",
+      "Vacation rental cleaning",
+      "Move-in or move-out cleaning",
+      "Post-construction cleaning",
+      "Office cleaning",
+      "Window cleaning"
+    ],
+    "success": "Preview only. In a live setup, this request would reach Clean and Fresh Kona right away, including after hours."
+  },
+  "missedCall": {
+    "textBack": "Sorry we missed your call to Clean and Fresh Kona. Reply with what you need: recurring cleaning, a deep clean, vacation rental cleaning, move-in or move-out cleaning, or window cleaning.",
+    "followUp": "Thanks. A live setup would pass this to the Clean and Fresh Kona team. This preview does not send a text or book a job."
+  },
+  "videoUrl": "",
+  "videoNiche": "cleaners",
+  "sample": false
+}

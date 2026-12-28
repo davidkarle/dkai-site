@@ -1,0 +1,127 @@
+{
+  "_comment": "Real prospect page. Facts below are limited to the verified brief for this demo. No ratings, review counts, or testimonials. sample is false. Leave videoUrl empty.",
+  "businessName": "Kai Lani Pools",
+  "town": "Kailua",
+  "island": "Oahu",
+  "phone": "(808) 397-1099",
+  "website": "https://www.kailanipools.com/",
+  "owner": "Nick Youngleson",
+  "serviceArea": "Honolulu, Kailua, Kapolei and neighborhoods across Oahu, including Hawaii Kai, Kahala, Kaneohe, and Ewa Beach",
+  "services": [
+    "Pool cleaning and service",
+    "Spa and hot tub cleaning and service",
+    "Commercial pool cleaning and repair",
+    "Pool and spa repairs",
+    "Emergency green pool cleanup"
+  ],
+  "details": [
+    "Free estimates on all service accounts",
+    "Certified by the NSPF as a Pool and Spa Operator",
+    "Certified repair and warranty station for Jacuzzi, Bullfrog Spas, and Master Spas",
+    "Proudly locally owned"
+  ],
+  "pain": "The website asks visitors to call or email for a pool service or repair estimate, with no quote form or 24/7 chat.",
+  "liveGap": {
+    "summary": "The contact page has no quote form and no chat. Quote requests go through email links or a phone call.",
+    "sourceUrl": "https://www.kailanipools.com/contact",
+    "sourceLabel": "Kai Lani Pools contact page"
+  },
+  "faqs": [
+    {
+      "question": "What pool services do you offer?",
+      "answer": "Kai Lani Pools offers pool, spa, and hot tub cleaning and service, commercial pool cleaning and repair, pool and spa repairs, and emergency green pool cleanup.",
+      "keywords": [
+        "service",
+        "services",
+        "cleaning",
+        "spa",
+        "hot tub",
+        "commercial",
+        "repair",
+        "green",
+        "what do you"
+      ]
+    },
+    {
+      "question": "Where do you work?",
+      "answer": "Service areas include Honolulu, Kailua, Kapolei, East Honolulu, Hawaii Kai, Portlock, Kahala, Nuuanu, Kaneohe, Waimanalo, Makaha, and Ewa Beach. For emergency pool equipment repair or green to clean service, Kai Lani Pools serves all of Oahu.",
+      "keywords": [
+        "where",
+        "area",
+        "kailua",
+        "honolulu",
+        "kapolei",
+        "oahu",
+        "emergency",
+        "serve"
+      ]
+    },
+    {
+      "question": "Do you charge for estimates?",
+      "answer": "Kai Lani Pools offers free estimates on all service accounts.",
+      "keywords": [
+        "estimate",
+        "estimates",
+        "free",
+        "quote",
+        "cost"
+      ]
+    },
+    {
+      "question": "Are you certified?",
+      "answer": "Yes. Kai Lani Pools is certified by the NSPF as a Pool and Spa Operator and holds the licenses and insurance required by the state of Hawaii.",
+      "keywords": [
+        "certified",
+        "nspf",
+        "licensed",
+        "insured",
+        "license"
+      ]
+    },
+    {
+      "question": "Do you repair hot tubs?",
+      "answer": "Kai Lani Pools is a certified repair and warranty station for Jacuzzi Hot Tubs, Bullfrog Spas, and Master Spas.",
+      "keywords": [
+        "jacuzzi",
+        "bullfrog",
+        "master spas",
+        "hot tub",
+        "warranty",
+        "repair"
+      ]
+    },
+    {
+      "question": "How can I reach you?",
+      "answer": "Call (808) 397-1099 or email kailanipools@gmail.com. This demo can also take an instant quote request.",
+      "keywords": [
+        "phone",
+        "call",
+        "contact",
+        "email",
+        "number",
+        "reach"
+      ]
+    }
+  ],
+  "intake": {
+    "heading": "Instant quote intake preview",
+    "intro": "Preview how a pool service or repair estimate request could be captured on the website. This form stays on this demo page. It does not send a message to Kai Lani Pools.",
+    "needLabel": "What do you need?",
+    "needOptions": [
+      "Pool cleaning and service",
+      "Spa or hot tub service",
+      "Pool or spa repair",
+      "Emergency green pool cleanup",
+      "Commercial pool service",
+      "Free estimate"
+    ],
+    "success": "Preview only. In a live setup, this request would reach Kai Lani Pools right away, including after hours."
+  },
+  "missedCall": {
+    "textBack": "Sorry we missed your call to Kai Lani Pools. Reply with what you need: pool service, spa or hot tub service, a repair, emergency green pool cleanup, or a free estimate.",
+    "followUp": "Thanks. A live setup would pass this to the Kai Lani Pools team. This preview does not send a text or book a job."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "sample": false
+}
