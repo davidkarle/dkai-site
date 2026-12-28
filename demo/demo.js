@@ -123,7 +123,7 @@ function validateProspect(data) {
   var town = reqExact(data.town, "town is empty.", errors);
   var island = reqExact(data.island, "island is empty.", errors);
   var phone = reqExact(data.phone, "phone is empty.", errors);
-  var pain = reqExact(data.pain, "pain is empty. Add one plain sentence about what the review shows.", errors);
+  var pain = reqExact(data.pain, "pain is empty. Add one plain sentence about the gap this page is built around.", errors);
 
   var services = [];
   if (!Array.isArray(data.services) || data.services.length === 0) {
@@ -144,9 +144,20 @@ function validateProspect(data) {
   var date = "";
   var sourceUrl = "";
   var sourceLabel = "";
-  if (!proof || typeof proof !== "object" || Array.isArray(proof)) {
-    errors.push("painProof must include quote, attribution, date, sourceUrl, and sourceLabel.");
-  } else {
+  var liveGap = null;
+  if (data.liveGap && typeof data.liveGap === "object" && !Array.isArray(data.liveGap)) {
+    var gapSummary = reqExact(data.liveGap.summary, "liveGap.summary is empty.", errors);
+    var gapLabel = reqExact(data.liveGap.sourceLabel, "liveGap.sourceLabel is empty.", errors);
+    var gapUrl = "";
+    if (typeof data.liveGap.sourceUrl !== "string" || !safeHttpUrl(data.liveGap.sourceUrl.trim())) {
+      errors.push("liveGap.sourceUrl must be an http or https link to the public page.");
+    } else {
+      gapUrl = safeHttpUrl(data.liveGap.sourceUrl.trim());
+    }
+    liveGap = { summary: gapSummary, sourceUrl: gapUrl, sourceLabel: gapLabel };
+  }
+
+  if (proof && typeof proof === "object" && !Array.isArray(proof)) {
     quote = reqExact(proof.quote, "painProof.quote is empty. Paste the review exactly as it appears at the source.", errors);
     attribution = reqExact(proof.attribution, "painProof.attribution is empty. Use a first name or an initial only.", errors);
     date = reqExact(proof.date, "painProof.date is empty.", errors);
@@ -156,6 +167,86 @@ function validateProspect(data) {
     } else {
       sourceUrl = safeHttpUrl(proof.sourceUrl.trim());
     }
+  } else if (!liveGap) {
+    errors.push("Add painProof with a public review, or liveGap with the website gap this page is built around.");
+  }
+
+  function optionalText(value) {
+    return typeof value === "string" ? value.trim() : "";
+  }
+
+  function stringList(value, label) {
+    var items = [];
+    if (value == null) return items;
+    if (!Array.isArray(value)) {
+      errors.push(label + " must be a list of sentences.");
+      return items;
+    }
+    value.forEach(function (item, index) {
+      if (typeof item !== "string" || item.trim().length === 0) {
+        errors.push(label + " item " + (index + 1) + " is empty.");
+      } else {
+        items.push(item);
+      }
+    });
+    return items;
+  }
+
+  var website = "";
+  if (data.website == null || data.website === "") {
+    website = "";
+  } else if (typeof data.website !== "string" || !safeHttpUrl(data.website.trim())) {
+    errors.push("website must be an http or https link, or an empty string.");
+  } else {
+    website = safeHttpUrl(data.website.trim());
+  }
+
+  var faqs = [];
+  if (data.faqs != null) {
+    if (!Array.isArray(data.faqs) || data.faqs.length === 0) {
+      errors.push("faqs must list at least one question and answer.");
+    } else {
+      data.faqs.forEach(function (item, index) {
+        if (!item || typeof item !== "object" || Array.isArray(item)) {
+          errors.push("FAQ " + (index + 1) + " must include question and answer.");
+          return;
+        }
+        var question = reqExact(item.question, "FAQ " + (index + 1) + " question is empty.", errors);
+        var answer = reqExact(item.answer, "FAQ " + (index + 1) + " answer is empty.", errors);
+        var keywords = [];
+        if (item.keywords != null) {
+          if (!Array.isArray(item.keywords)) {
+            errors.push("FAQ " + (index + 1) + " keywords must be a list.");
+          } else {
+            item.keywords.forEach(function (word) {
+              if (typeof word === "string" && word.trim()) keywords.push(word.trim().toLowerCase());
+            });
+          }
+        }
+        faqs.push({ question: question, answer: answer, keywords: keywords });
+      });
+    }
+  }
+
+  var intake = null;
+  if (data.intake && typeof data.intake === "object" && !Array.isArray(data.intake)) {
+    var needOptions = stringList(data.intake.needOptions, "intake.needOptions");
+    if (needOptions.length === 0) errors.push("intake.needOptions must list at least one choice.");
+    intake = {
+      heading: reqExact(data.intake.heading, "intake.heading is empty.", errors),
+      intro: reqExact(data.intake.intro, "intake.intro is empty.", errors),
+      needLabel: reqExact(data.intake.needLabel, "intake.needLabel is empty.", errors),
+      needOptions: needOptions,
+      success: reqExact(data.intake.success, "intake.success is empty.", errors)
+    };
+  }
+
+  var missedCall = null;
+  if (data.missedCall && typeof data.missedCall === "object" && !Array.isArray(data.missedCall)) {
+    missedCall = {
+      textBack: reqExact(data.missedCall.textBack, "missedCall.textBack is empty.", errors),
+      followUp: reqExact(data.missedCall.followUp, "missedCall.followUp is empty.", errors)
+    };
   }
 
   var sample = false;
@@ -196,6 +287,16 @@ function validateProspect(data) {
       date: date,
       sourceUrl: sourceUrl,
       sourceLabel: sourceLabel,
+      liveGap: liveGap,
+      website: website,
+      owner: optionalText(data.owner),
+      hours: optionalText(data.hours),
+      serviceArea: optionalText(data.serviceArea),
+      locations: stringList(data.locations, "locations"),
+      details: stringList(data.details, "details"),
+      faqs: faqs,
+      intake: intake,
+      missedCall: missedCall,
       sample: sample,
       videoUrl: videoUrl,
       videoNiche: niche
@@ -272,6 +373,148 @@ function phoneNode(phone) {
   return el("a", { id: "phone", href: href, text: phone });
 }
 
+function matchFaq(faqs, text) {
+  var haystack = String(text || "").toLowerCase();
+  if (!haystack.trim()) return null;
+  var best = null;
+  var bestScore = 0;
+  faqs.forEach(function (faq) {
+    var score = 0;
+    faq.keywords.forEach(function (word) {
+      if (word && haystack.indexOf(word) !== -1) score += word.length > 4 ? 2 : 1;
+    });
+    if (haystack.indexOf(faq.question.toLowerCase()) !== -1) score += 4;
+    if (score > bestScore) {
+      bestScore = score;
+      best = faq;
+    }
+  });
+  return bestScore > 0 ? best : null;
+}
+
+function chatBubble(kind, text) {
+  return el("p", { class: "chat-bubble chat-" + kind, text: text });
+}
+
+function buildChatDemo(prospect) {
+  var log = el("div", { class: "chat-log", id: "chat-log", role: "log", "aria-live": "polite" });
+  var greeting = "Aloha. This is a 24/7 website chat demo for " + prospect.businessName + ". Ask about " + joinList(prospect.services) + ", or tap a question below.";
+  log.append(chatBubble("bot", greeting));
+
+  function reply(text) {
+    log.append(chatBubble("user", text));
+    var faq = matchFaq(prospect.faqs, text);
+    var answer = faq
+      ? faq.answer
+      : "I can answer from the services and FAQs on this page. For anything else, call " + prospect.phone + ". This demo does not quote prices or book a real appointment.";
+    log.append(chatBubble("bot", answer));
+    log.scrollTop = log.scrollHeight;
+  }
+
+  var chips = el("div", { class: "chat-chips" });
+  prospect.faqs.slice(0, 6).forEach(function (faq) {
+    var chip = el("button", { class: "chip", type: "button", text: faq.question });
+    chip.addEventListener("click", function () { reply(faq.question); });
+    chips.append(chip);
+  });
+
+  var input = el("input", {
+    id: "chat-input",
+    type: "text",
+    maxlength: "240",
+    autocomplete: "off",
+    placeholder: "Ask about services, area, or hours"
+  });
+  var form = el("form", { class: "chat-form" }, [
+    el("label", { class: "sr-only", for: "chat-input", text: "Ask the demo chatbot" }),
+    input,
+    el("button", { class: "btn btn-primary btn-small", type: "submit", text: "Send" })
+  ]);
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var text = input.value.trim();
+    if (!text) return;
+    reply(text);
+    input.value = "";
+    input.focus();
+  });
+
+  return el("div", { class: "chat-demo" }, [
+    el("p", { class: "demo-note", text: "Interactive preview. Answers use only the verified services and FAQs on this page." }),
+    chips,
+    log,
+    form
+  ]);
+}
+
+function buildMissedCallDemo(prospect) {
+  var phone = el("div", { class: "phone-preview" }, [
+    el("p", { class: "phone-status", text: "Missed call preview" }),
+    el("p", { class: "phone-from", text: prospect.businessName }),
+    el("p", { class: "phone-number", text: prospect.phone }),
+    el("p", { class: "sms-bubble", id: "sms-preview", text: "Tap Preview missed-call text to see the text-back a caller would get." })
+  ]);
+  var replyBox = el("div", { class: "sms-reply", hidden: true }, [
+    el("label", { for: "sms-reply-input", text: "Reply with what you need" }),
+    el("input", { id: "sms-reply-input", type: "text", maxlength: "180", placeholder: prospect.services[0] || "What you need" }),
+    el("button", { class: "btn btn-soft btn-small", type: "button", id: "sms-reply-send", text: "Send preview reply" })
+  ]);
+  var start = el("button", { class: "btn btn-primary", type: "button", text: "Preview missed-call text" });
+  start.addEventListener("click", function () {
+    document.getElementById("sms-preview").textContent = prospect.missedCall.textBack;
+    replyBox.hidden = false;
+  });
+  replyBox.querySelector("#sms-reply-send").addEventListener("click", function () {
+    var typed = document.getElementById("sms-reply-input").value.trim();
+    document.getElementById("sms-preview").textContent = typed
+      ? prospect.missedCall.followUp + " You wrote: " + typed
+      : prospect.missedCall.followUp;
+  });
+  return el("div", { class: "missed-demo" }, [
+    el("p", { class: "demo-note", text: "Preview only. This page does not place a call or send a real text." }),
+    phone,
+    start,
+    replyBox
+  ]);
+}
+
+function field(label, id, input) {
+  return el("label", { class: "intake-field", for: id }, [
+    el("span", { text: label }),
+    input
+  ]);
+}
+
+function buildIntakeDemo(prospect) {
+  var name = el("input", { id: "intake-name", type: "text", maxlength: "80", autocomplete: "name" });
+  var phone = el("input", { id: "intake-phone", type: "tel", maxlength: "30", autocomplete: "tel" });
+  var need = el("select", { id: "intake-need" });
+  prospect.intake.needOptions.forEach(function (option) {
+    need.append(el("option", { value: option, text: option }));
+  });
+  var notes = el("textarea", { id: "intake-notes", rows: "3", maxlength: "400" });
+  var result = el("p", { class: "intake-result", id: "intake-result", hidden: true });
+  var form = el("form", { class: "intake-form" }, [
+    field("Name", "intake-name", name),
+    field("Phone", "intake-phone", phone),
+    field(prospect.intake.needLabel, "intake-need", need),
+    field("Details", "intake-notes", notes),
+    el("button", { class: "btn btn-primary", type: "submit", text: "Preview this request" }),
+    result
+  ]);
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (!name.value.trim() || !phone.value.trim()) {
+      result.hidden = false;
+      result.textContent = "Add a name and phone number to preview the intake. Nothing is sent from this page.";
+      return;
+    }
+    result.hidden = false;
+    result.textContent = prospect.intake.success + " Preview details: " + name.value.trim() + ", " + phone.value.trim() + ", " + need.value + (notes.value.trim() ? ", " + notes.value.trim() : "") + ".";
+  });
+  return form;
+}
+
 function showError(messages) {
   var main = document.getElementById("main");
   var list = el("ul", { class: "errors" });
@@ -294,7 +537,9 @@ function render(prospect) {
   var place = prospect.town + ", " + prospect.island;
   var slug = currentSlug();
   var pageUrl = "https://dkai.io/demo/" + encodeURIComponent(slug) + "/";
-  var description = "What DKAI would set up for " + name + " in " + place + ": missed-call text-back, a 24/7 chatbot, and review requests.";
+  var description = prospect.liveGap
+    ? "What DKAI would set up for " + name + " in " + place + ": missed-call text-back, a 24/7 chatbot, and instant quote intake."
+    : "What DKAI would set up for " + name + " in " + place + ": missed-call text-back, a 24/7 chatbot, and review requests.";
   if (prospect.sample) description = "Sample page only. " + description;
 
   document.title = (prospect.sample ? "Sample: " : "") + name + " | DKAI";
@@ -314,12 +559,23 @@ function render(prospect) {
       el("h1", { id: "business-name", text: name }),
       el("div", { class: "hero-grid" }, [
         el("div", {}, [
-          el("p", { class: "lede", text: "Here is what I would set up: missed-call text-back, a 24/7 chatbot, and review requests." }),
+          el("p", { class: "lede", text: prospect.liveGap
+            ? "Here is what I would set up: missed-call text-back, a 24/7 chatbot, and instant quote intake."
+            : "Here is what I would set up: missed-call text-back, a 24/7 chatbot, and review requests." }),
           el("p", { class: "phone-line" }, [document.createTextNode("Phone "), phoneNode(prospect.phone)]),
+          prospect.website
+            ? el("p", { class: "site-line" }, [
+                document.createTextNode("Website "),
+                el("a", { href: prospect.website, target: "_blank", rel: "noopener noreferrer", text: prospect.website.replace(/^https?:\/\//, "").replace(/\/$/, "") })
+              ])
+            : null,
+          prospect.owner ? el("p", { class: "fact-line", text: prospect.owner }) : null,
+          prospect.serviceArea ? el("p", { class: "fact-line", text: prospect.serviceArea }) : null,
+          prospect.hours ? el("p", { class: "fact-line", text: prospect.hours }) : null,
           el("p", { class: "disclosure", text: "Prepared by David Karle (DKAI). This is not the business's own website." }),
           el("div", { class: "cta-row" }, [
             el("a", { class: "btn btn-primary", id: "book-hero", href: BOOKING_URL, target: "_blank", rel: "noopener", text: "Book a 15-minute call" }),
-            el("a", { class: "btn btn-soft", href: "#review", text: "See the review" })
+            el("a", { class: "btn btn-soft", href: prospect.quote ? "#review" : "#gap", text: prospect.quote ? "See the review" : "See the website gap" })
           ])
         ]),
         el("div", { class: "day" }, [
@@ -330,7 +586,7 @@ function render(prospect) {
     ])
   ]);
 
-  var quoteFigure = el("figure", { class: "quote-card" }, [
+  var quoteFigure = prospect.quote ? el("figure", { class: "quote-card" }, [
     el("blockquote", {}, [
       el("p", { class: "quote", id: "quote-text", text: prospect.quote })
     ]),
@@ -352,7 +608,38 @@ function render(prospect) {
         ? el("p", { class: "sample-note", id: "sample-note", text: "Sample placeholder. This is not a real review, and the name above is not a real customer." })
         : null
     ])
-  ]);
+  ]) : null;
+
+  var gapCard = prospect.liveGap ? el("figure", { class: "quote-card gap-card" }, [
+    el("blockquote", {}, [
+      el("p", { class: "quote", id: "gap-text", text: prospect.liveGap.summary })
+    ]),
+    el("figcaption", {}, [
+      el("p", { class: "source" }, [
+        el("a", {
+          id: "gap-link",
+          href: prospect.liveGap.sourceUrl,
+          target: "_blank",
+          rel: "nofollow noopener noreferrer",
+          text: prospect.liveGap.sourceLabel
+        })
+      ])
+    ])
+  ]) : null;
+
+  var factItems = [];
+  prospect.locations.forEach(function (location) { factItems.push(location); });
+  prospect.details.forEach(function (detail) { factItems.push(detail); });
+  var factsBlock = factItems.length ? el("div", { class: "block", id: "facts" }, [
+    el("div", { class: "section-head" }, [
+      el("span", { class: "eyebrow", text: "Verified details" }),
+      el("h2", { text: "What this page is grounded in" }),
+      el("p", { text: "Only the business facts prepared for this demo. No ratings, review counts, or testimonials." })
+    ]),
+    el("ul", { class: "fact-list" }, factItems.map(function (item) {
+      return el("li", { text: item });
+    }))
+  ]) : null;
 
   var cards = el("div", { class: "cards" }, [
     el("article", { class: "card" }, [
@@ -373,12 +660,19 @@ function render(prospect) {
       labeled("What it does. ", "A chatbot for questions at any hour. It is trained on the services listed here (" + servicePhrase + "), on " + place + ", and on the FAQs you provide."),
       labeled("How this fixes that pain. ", "For that pain, people can ask about " + servicePhrase + " around " + prospect.town + " when you are not free to answer. It uses what you provide. It does not quote prices or make promises for you.")
     ]),
-    el("article", { class: "card" }, [
-      icon(["M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.9z"]),
-      el("h3", { text: "Review requests" }),
-      labeled("What it does. ", "After a job is finished, the customer is asked to leave a Google review."),
-      labeled("How this fixes that pain. ", "For that pain, the quote above stays word for word. After a finished job, other customers are asked to leave a Google review of their own.")
-    ])
+    prospect.intake
+      ? el("article", { class: "card" }, [
+          icon(["M4 6h16v12H4z", "M8 10h8M8 14h5"]),
+          el("h3", { text: "Instant quote intake" }),
+          labeled("What it does. ", "A website form takes the job details right away, including after hours, and hands the request to " + name + "."),
+          labeled("How this fixes that pain. ", "For that pain, a visitor can send what they need without waiting for a callback window.")
+        ])
+      : el("article", { class: "card" }, [
+          icon(["M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.9z"]),
+          el("h3", { text: "Review requests" }),
+          labeled("What it does. ", "After a job is finished, the customer is asked to leave a Google review."),
+          labeled("How this fixes that pain. ", "For that pain, the quote above stays word for word. After a finished job, other customers are asked to leave a Google review of their own.")
+        ])
   ]);
 
   var video = null;
@@ -417,31 +711,74 @@ function render(prospect) {
     ]);
   }
 
-  var sheet = el("div", { class: "sheet" }, [
-    el("div", { class: "wrap" }, [
-      el("div", { class: "block", id: "review" }, [
+  var proofBlock = quoteFigure
+    ? el("div", { class: "block", id: "review" }, [
         el("div", { class: "section-head" }, [
           el("span", { class: "eyebrow", text: "One public review" }),
           el("h2", { text: "The review, word for word" }),
           el("p", { text: "Printed exactly as provided. This is not a summary." })
         ]),
         quoteFigure
-      ]),
-      el("div", { class: "block", id: "setup" }, [
+      ])
+    : el("div", { class: "block", id: "gap" }, [
         el("div", { class: "section-head" }, [
-          el("span", { class: "eyebrow", text: "What I would set up" }),
-          el("h2", { text: "Three things I would set up" }),
-          el("p", { text: "Built around the pain below." })
+          el("span", { class: "eyebrow", text: "Live website gap" }),
+          el("h2", { text: "The gap this demo is built around" }),
+          el("p", { text: "Taken from the public website. This page does not invent reviews or ratings." })
         ]),
-        el("div", { class: "pain-callout" }, [
-          el("h3", { text: "The pain" }),
-          el("p", { class: "pain-note", text: "A plain-words read of the review above. Not the review itself." }),
-          el("p", { class: "pain-text", id: "pain-text", text: prospect.pain })
-        ]),
-        cards
+        gapCard
+      ]);
+
+  var demoBlocks = [];
+  if (prospect.faqs.length) {
+    demoBlocks.push(el("div", { class: "block", id: "chat" }, [
+      el("div", { class: "section-head" }, [
+        el("span", { class: "eyebrow", text: "24/7 website chat" }),
+        el("h2", { text: "Try the chatbot demo" }),
+        el("p", { text: "Ask about " + name + " services and FAQs at any hour." })
       ]),
-      video
-    ])
+      buildChatDemo(prospect)
+    ]));
+  }
+  if (prospect.missedCall) {
+    demoBlocks.push(el("div", { class: "block", id: "missed-call" }, [
+      el("div", { class: "section-head" }, [
+        el("span", { class: "eyebrow", text: "Missed-call text-back" }),
+        el("h2", { text: "Preview the text a caller would get" }),
+        el("p", { text: "When a call to " + name + " is not answered, the caller can reply with what they need." })
+      ]),
+      buildMissedCallDemo(prospect)
+    ]));
+  }
+  if (prospect.intake) {
+    demoBlocks.push(el("div", { class: "block", id: "intake" }, [
+      el("div", { class: "section-head" }, [
+        el("span", { class: "eyebrow", text: "Instant intake" }),
+        el("h2", { text: prospect.intake.heading }),
+        el("p", { text: prospect.intake.intro })
+      ]),
+      buildIntakeDemo(prospect)
+    ]));
+  }
+
+  var sheetChildren = [factsBlock, proofBlock, el("div", { class: "block", id: "setup" }, [
+    el("div", { class: "section-head" }, [
+      el("span", { class: "eyebrow", text: "What I would set up" }),
+      el("h2", { text: "Three things I would set up" }),
+      el("p", { text: "Built around the pain below." })
+    ]),
+    el("div", { class: "pain-callout" }, [
+      el("h3", { text: "The pain" }),
+      el("p", { class: "pain-note", text: prospect.quote
+        ? "A plain-words read of the review above. Not the review itself."
+        : "A plain-words read of the website gap above." }),
+      el("p", { class: "pain-text", id: "pain-text", text: prospect.pain })
+    ]),
+    cards
+  ])].concat(demoBlocks, [video]);
+
+  var sheet = el("div", { class: "sheet" }, [
+    el("div", { class: "wrap" }, sheetChildren)
   ]);
 
   var mailto = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("15-minute call about " + name);
@@ -450,7 +787,9 @@ function render(prospect) {
       el("div", { class: "cta-box" }, [
         el("div", {}, [
           el("h2", { text: "Book a 15-minute call with David." }),
-          el("p", { class: "big", text: "I will walk through the review and the three things I would set up for " + endSentence(name) })
+          el("p", { class: "big", text: prospect.quote
+            ? "I will walk through the review and the three things I would set up for " + endSentence(name)
+            : "I will walk through the website gap and the three things I would set up for " + endSentence(name) })
         ]),
         el("div", { class: "contact-card" }, [
           el("h3", { text: "Book a 15-minute call" }),

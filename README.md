@@ -15,11 +15,12 @@ This repository is public. A prospect's business name and review quote in `prosp
 1. Copy `demo/sample-cleaning-co` to `demo/<business-slug>`. Use lowercase letters, numbers, and hyphens in the folder name.
 2. Edit `demo/<business-slug>/prospect.json` only. Leave `index.html` as it is.
 3. Set `sample` to `false`. Replace the business name, town, island, phone, and services.
-4. Paste the public review into `painProof.quote` with the wording unchanged. Set `attribution` to a first name or an initial only, and set `date`. Do not add a last name. Point `sourceUrl` at the public page the quote came from.
-5. Write `pain` as one plain sentence about what that review shows. The page prints this apart from the quote.
-6. Leave `videoUrl` as an empty string to hide the video. To show one, paste a video URL and set `videoNiche` to `cleaners`, `hvac`, or `plumbers`.
-7. Do not add a link to the new page from the homepage, the nav, or a sitemap.
-8. Preview from the repo root with `python3 -m http.server 8000`, then open `http://127.0.0.1:8000/demo/<business-slug>/`.
+4. Paste the public review into `painProof.quote` with the wording unchanged. Set `attribution` to a first name or an initial only, and set `date`. Do not add a last name. Point `sourceUrl` at the public page the quote came from. If there is no public review, omit `painProof` and add `liveGap` with `summary`, `sourceUrl`, and `sourceLabel` for the website gap. Do not invent a review, rating, or testimonial.
+5. Write `pain` as one plain sentence about what that review or website gap shows. The page prints this apart from the quote or gap.
+6. Optional: add `website`, `owner`, `hours`, `serviceArea`, `locations`, `details`, `faqs`, `intake`, and `missedCall` when the page should show a 24/7 chatbot demo, missed-call text-back preview, and instant quote intake. Keep those fields limited to verified business facts.
+7. Leave `videoUrl` as an empty string to hide the video. To show one, paste a video URL and set `videoNiche` to `cleaners`, `hvac`, or `plumbers`.
+8. Do not add a link to the new page from the homepage, the nav, or a sitemap.
+9. Preview from the repo root with `python3 -m http.server 8000`, then open `http://127.0.0.1:8000/demo/<business-slug>/`.
 
 The booking button uses the same calendar link as the rest of the site.
 

@@ -1,0 +1,88 @@
+{
+  "_comment": "Real prospect page. Facts below are limited to the verified brief for this demo. No ratings, review counts, or testimonials. sample is false. Leave videoUrl empty.",
+  "businessName": "Heritage Hawaii Commercial Roofing",
+  "town": "Kailua-Kona",
+  "island": "Big Island",
+  "phone": "(808) 348-4932",
+  "website": "https://heritageroofinghawaii.com/",
+  "serviceArea": "Big Island, HI. Offices at 75-5919 Ali'i Dr., Kailua-Kona, HI 96740 and 68-113 Kaniku Drive, Waimea / Kailua-Kona, HI 96743.",
+  "locations": [
+    "75-5919 Ali'i Dr., Kailua-Kona, HI 96740",
+    "68-113 Kaniku Drive, Waimea / Kailua-Kona, HI 96743"
+  ],
+  "services": [
+    "Commercial roofing",
+    "Residential roofing",
+    "Industrial roofing",
+    "New roofs",
+    "Re-roofs",
+    "Cool roofs",
+    "Leak repairs"
+  ],
+  "details": [
+    "Commercial, residential, and industrial roofing contractor",
+    "Local kama'aina roofing company",
+    "5% website visitor discount for homeowners and property managers"
+  ],
+  "pain": "The contact page lists phone, fax, and email and asks visitors to wait for a callback, with no 24/7 website chat or instant quote or inspection intake for property managers and homeowners.",
+  "liveGap": {
+    "summary": "Contact page lists phone, fax, and email, and asks visitors to fill a form so the team can contact them. There is no 24/7 website chat and no instant quote or inspection intake for property managers and homeowners.",
+    "sourceUrl": "https://heritageroofinghawaii.com/contact-us",
+    "sourceLabel": "Heritage Roofing contact page"
+  },
+  "faqs": [
+    {
+      "question": "What roofing work do you do?",
+      "answer": "Heritage Hawaii Commercial Roofing is a commercial, residential, and industrial roofing contractor. Work includes new roofs, re-roofs, cool roofs, and leak repairs.",
+      "keywords": ["service", "services", "roof", "roofing", "commercial", "residential", "industrial", "re-roof", "reroof", "cool roof", "leak", "new roof"]
+    },
+    {
+      "question": "Where are your offices?",
+      "answer": "Offices are at 75-5919 Ali'i Dr., Kailua-Kona, HI 96740 and 68-113 Kaniku Drive, Waimea / Kailua-Kona, HI 96743, on the Big Island.",
+      "keywords": ["where", "office", "address", "kona", "waimea", "location", "big island"]
+    },
+    {
+      "question": "Are you a local company?",
+      "answer": "Yes. Heritage is a local kama'aina roofing company.",
+      "keywords": ["local", "kamaaina", "kama'aina", "hawaii"]
+    },
+    {
+      "question": "Is there a website visitor discount?",
+      "answer": "Yes. Homeowners and property managers can receive a 5% website visitor discount.",
+      "keywords": ["discount", "5%", "homeowner", "property manager", "offer"]
+    },
+    {
+      "question": "How can I reach you?",
+      "answer": "Call (808) 348-4932 or visit https://heritageroofinghawaii.com/. This demo can also take an instant quote or inspection request.",
+      "keywords": ["phone", "call", "contact", "number", "website", "reach"]
+    },
+    {
+      "question": "Can a property manager or homeowner request a quote here?",
+      "answer": "This demo shows instant quote and inspection intake plus 24/7 website chat. Call (808) 348-4932 for the business line.",
+      "keywords": ["quote", "inspection", "estimate", "property manager", "homeowner", "form"]
+    }
+  ],
+  "intake": {
+    "heading": "Instant quote and inspection intake preview",
+    "intro": "Preview how a homeowner or property manager could request a quote or inspection on the website. This form stays on this demo page. It does not send a message to Heritage Hawaii Commercial Roofing.",
+    "needLabel": "What do you need?",
+    "needOptions": [
+      "New roof",
+      "Re-roof",
+      "Cool roof",
+      "Leak repair",
+      "Inspection",
+      "Commercial roofing",
+      "Residential roofing",
+      "Industrial roofing"
+    ],
+    "success": "Preview only. In a live setup, this quote or inspection request would reach Heritage Hawaii Commercial Roofing right away."
+  },
+  "missedCall": {
+    "textBack": "Sorry we missed your call to Heritage Hawaii Commercial Roofing. Reply with what you need: a new roof, re-roof, cool roof, leak repair, or an inspection. Homeowners and property managers can ask about the 5% website visitor discount.",
+    "followUp": "Thanks. A live setup would pass this to the Heritage team. This preview does not send a text or book a job."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "sample": false
+}
