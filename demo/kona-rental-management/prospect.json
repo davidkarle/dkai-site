@@ -1,0 +1,121 @@
+{
+  "_comment": "Real prospect page. Facts below are limited to the verified brief for this demo. No ratings, review counts, or testimonials. sample is false. Leave videoUrl empty.",
+  "businessName": "Kona Rental Management",
+  "town": "Keaau",
+  "island": "Big Island",
+  "phone": "808-437-7737",
+  "website": "https://www.konarentalmanagement.com/",
+  "serviceArea": "Long term rentals across the Big Island, mostly in the Hilo, Puna, and Kona districts",
+  "services": [
+    "Long term rental property management",
+    "Commercial property management",
+    "Tenant screening",
+    "Rental advertising",
+    "Monthly owner statements"
+  ],
+  "details": [
+    "Provided by Hawaii Equity Management LLC (RB-23767)",
+    "Management fee is 10% of collected rents, with no other fees",
+    "Owners receive a monthly check or direct deposit and a monthly accounting statement",
+    "Owners may cancel at any time with no cancellation fee"
+  ],
+  "pain": "Owners who want to ask about management can only call or email, because the website has no inquiry form or chat.",
+  "liveGap": {
+    "summary": "The homepage has no contact form and no chat. The contact block lists only the phone number 808-437-7737 and an email address, and offices are by appointment only.",
+    "sourceUrl": "https://www.konarentalmanagement.com/",
+    "sourceLabel": "Kona Rental Management website"
+  },
+  "faqs": [
+    {
+      "question": "What is your management fee?",
+      "answer": "The management fee is 10% of collected rents. There are no other fees.",
+      "keywords": [
+        "fee",
+        "fees",
+        "cost",
+        "price",
+        "percent",
+        "charge",
+        "how much"
+      ]
+    },
+    {
+      "question": "What do you manage?",
+      "answer": "Kona Rental Management manages long term rentals on the Big Island, including special situations, existing leases, and Section 8. It also offers commercial property management.",
+      "keywords": [
+        "manage",
+        "long term",
+        "section 8",
+        "commercial",
+        "services",
+        "what do you"
+      ]
+    },
+    {
+      "question": "Where do you manage properties?",
+      "answer": "Properties are managed all across the Big Island, mostly in the Hilo, Puna, and Kona districts.",
+      "keywords": [
+        "where",
+        "area",
+        "hilo",
+        "puna",
+        "kona",
+        "big island",
+        "kau"
+      ]
+    },
+    {
+      "question": "How do owners get paid?",
+      "answer": "Owners receive a monthly check or direct deposit, and a monthly accounting statement.",
+      "keywords": [
+        "paid",
+        "payment",
+        "check",
+        "deposit",
+        "statement",
+        "monthly"
+      ]
+    },
+    {
+      "question": "Can I cancel?",
+      "answer": "Yes. Owners may cancel at any time with no cancellation fee.",
+      "keywords": [
+        "cancel",
+        "contract",
+        "cancellation"
+      ]
+    },
+    {
+      "question": "How can I reach you?",
+      "answer": "Call 808-437-7737 or email HawaiiEquityManagement@gmail.com. This demo can also take an owner inquiry and request for a property meeting.",
+      "keywords": [
+        "phone",
+        "call",
+        "contact",
+        "email",
+        "reach",
+        "appointment"
+      ]
+    }
+  ],
+  "intake": {
+    "heading": "Owner inquiry intake preview",
+    "intro": "Preview how an owner's property management inquiry could be captured on the website. This form stays on this demo page. It does not send a message to Kona Rental Management.",
+    "needLabel": "What can we help with?",
+    "needOptions": [
+      "Long term rental management",
+      "Commercial property management",
+      "Management fee question",
+      "Schedule a property meeting",
+      "Something else"
+    ],
+    "success": "Preview only. In a live setup, this inquiry would reach Kona Rental Management right away, including after hours."
+  },
+  "missedCall": {
+    "textBack": "Sorry we missed your call to Kona Rental Management. Reply with what you need: long term rental management, commercial property management, a fee question, or a property meeting.",
+    "followUp": "Thanks. A live setup would pass this to the Kona Rental Management team. This preview does not send a text or book a meeting."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "sample": false
+}
