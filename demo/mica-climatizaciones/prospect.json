@@ -1,0 +1,93 @@
+{
+  "_comment": "Real Spanish prospect page. Facts limited to the CSV brief and micaclimatizaciones.es. No ratings, review counts, or testimonials. sample is false.",
+  "lang": "es",
+  "businessName": "MICA Climatizaciones",
+  "town": "Almería",
+  "island": "Andalucía",
+  "phone": "950 80 11 29",
+  "extraPhones": ["637 06 93 02"],
+  "email": "administracion@micaclimatizaciones.es",
+  "website": "https://micaclimatizaciones.es/",
+  "googleProfile": "https://maps.google.com/maps?cid=8277968411676304976",
+  "accent": "#dd3d2e",
+  "hours": "Horario publicado: mañanas de 9:00 a 14:00 y tardes de 17:00 a 20:00.",
+  "serviceArea": "Almería. En la web indican trabajos de climatización en la provincia de Almería.",
+  "locations": [
+    "C/ Calar Alto, 2, 04004 Almería"
+  ],
+  "services": [
+    "Climatización de viviendas",
+    "Aire acondicionado para comercios y negocios",
+    "Aire acondicionado industrial",
+    "Mantenimiento",
+    "Reparaciones",
+    "Calefacción y agua caliente"
+  ],
+  "details": [
+    "MICA Climatizaciones Almería S.L.L.",
+    "Instalación, mantenimiento, venta y reparación de sistemas de climatización",
+    "Calderas de condensación, aire acondicionado, suelo radiante, aerotermia, geotermia, calderas de gasoil y energía solar",
+    "Climatizan viviendas, superficies comerciales e industrias",
+    "Visita a la obra sin coste ni compromiso, según su página de empresa"
+  ],
+  "pain": "La página de contacto pide presupuesto por teléfono, correo o un formulario, y no ofrece chat en la web ni reserva de cita en línea.",
+  "liveGap": {
+    "summary": "La página de contacto incluye un formulario con nombre, correo, asunto y mensaje, además de los teléfonos 950 801129 y 637 069302. No hay chat en la web ni reserva de cita o visita en línea.",
+    "sourceUrl": "https://micaclimatizaciones.es/contacto-climatizacion-almeria/",
+    "sourceLabel": "Página de contacto de MICA Climatizaciones"
+  },
+  "faqs": [
+    {
+      "question": "¿Qué servicios ofrecen?",
+      "answer": "MICA Climatizaciones trabaja en instalación, mantenimiento, venta y reparación de sistemas de climatización. En la web figuran climatización de viviendas, aire acondicionado para comercios y negocios, aire acondicionado industrial, mantenimiento, reparaciones, y calefacción y agua caliente.",
+      "keywords": ["servicio", "servicios", "climatizacion", "climatización", "aire", "mantenimiento", "reparacion", "reparación", "calefaccion", "calefacción", "que hacen", "qué hacen"]
+    },
+    {
+      "question": "¿Dónde están?",
+      "answer": "La dirección publicada es C/ Calar Alto, 2, 04004 Almería. En la web indican trabajos de climatización en la provincia de Almería.",
+      "keywords": ["donde", "dónde", "direccion", "dirección", "almeria", "almería", "calar", "provincia", "zona"]
+    },
+    {
+      "question": "¿Cuál es el horario?",
+      "answer": "El horario publicado es de mañanas, de 9:00 a 14:00, y de tardes, de 17:00 a 20:00.",
+      "keywords": ["horario", "hora", "abierto", "mañana", "tarde", "cuando", "cuándo"]
+    },
+    {
+      "question": "¿Hacen aire acondicionado para viviendas?",
+      "answer": "Sí. Instalan equipos domésticos tipo split mural, cassette, suelo techo y sistemas centralizados por conductos, con y sin control de zonas.",
+      "keywords": ["vivienda", "casa", "split", "cassette", "conductos", "domestico", "doméstico", "particular"]
+    },
+    {
+      "question": "¿Reparan averías?",
+      "answer": "Sí. La web indica que atienden averías inesperadas para restablecer el servicio. Esta demostración no confirma plazos ni precios.",
+      "keywords": ["averia", "avería", "averias", "averías", "reparacion", "reparación", "reparaciones", "no enfria", "no enfría", "estropeado"]
+    },
+    {
+      "question": "¿Cómo puedo contactar?",
+      "answer": "Puede llamar al 950 80 11 29 o al 637 06 93 02, o escribir a administracion@micaclimatizaciones.es. Esta demostración también recoge una solicitud de presupuesto.",
+      "keywords": ["telefono", "teléfono", "llamar", "contacto", "correo", "email", "presupuesto"]
+    }
+  ],
+  "intake": {
+    "heading": "Solicitud de presupuesto o visita",
+    "intro": "Así podría quedar una solicitud de presupuesto o visita en la web, también fuera del horario publicado. Este formulario se queda en esta página de demostración. No envía ningún mensaje a MICA Climatizaciones.",
+    "needLabel": "¿Qué necesita?",
+    "needOptions": [
+      "Climatización de vivienda",
+      "Aire acondicionado para comercio o negocio",
+      "Aire acondicionado industrial",
+      "Mantenimiento",
+      "Reparación",
+      "Calefacción o agua caliente",
+      "Presupuesto sin compromiso"
+    ],
+    "success": "Solo es una vista previa. Desde esta página no se envía nada. En una web real, esta solicitud llegaría a MICA Climatizaciones al momento, también fuera de horario."
+  },
+  "reviews": {
+    "heading": "Pedir reseñas en Google después de cada trabajo",
+    "body": "Esta demostración no incluye reseñas, valoraciones ni testimonios. En una web real, cuando termina un trabajo se puede enviar al cliente un enlace para que deje su propia opinión en Google."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "sample": false
+}

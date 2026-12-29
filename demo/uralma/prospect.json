@@ -1,0 +1,83 @@
+{
+  "_comment": "Real Spanish prospect page. Facts limited to the CSV brief and uralma.es. Street address from the CSV was not confirmed on the live site, so it is omitted. No ratings, review counts, or testimonials. sample is false.",
+  "lang": "es",
+  "businessName": "Uralma",
+  "town": "Huércal de Almería",
+  "island": "Almería",
+  "phone": "747 41 94 30",
+  "email": "info@uralma.es",
+  "website": "https://www.uralma.es/",
+  "googleProfile": "https://maps.google.com/maps?cid=5018999279625504504",
+  "owner": "Titular publicado en el aviso legal: Daniel Urbina Sánchez",
+  "serviceArea": "Huércal de Almería, Almería",
+  "services": [
+    "Electricidad",
+    "Climatización y aire acondicionado",
+    "Fontanería"
+  ],
+  "details": [
+    "Montaje, diagnóstico y reparación en electricidad, climatización y fontanería",
+    "Montaje y actualización de redes eléctricas para viviendas y locales",
+    "Montaje y puesta en marcha de equipos de frío y calor",
+    "Adecuación, montaje y reparación de redes de agua",
+    "Contacto publicado: teléfono y WhatsApp en el 747 41 94 30, y correo info@uralma.es"
+  ],
+  "pain": "El contacto depende sobre todo del teléfono y de WhatsApp. Hay un formulario de Google para pedir presupuesto, pero no hay chat en la web que atienda a cualquier hora.",
+  "liveGap": {
+    "summary": "La página de contacto publica WhatsApp y el teléfono +34 747419430, y el correo info@uralma.es. La página Pide presupuesto incrusta un formulario de Google. No hay chat en la web.",
+    "sourceUrl": "https://www.uralma.es/contacto",
+    "sourceLabel": "Página de contacto de Uralma"
+  },
+  "faqs": [
+    {
+      "question": "¿Qué servicios ofrecen?",
+      "answer": "Uralma trabaja en electricidad, climatización y fontanería: montaje eléctrico y averías, instalación de equipos de frío y calor, y montaje o reparación de redes de agua.",
+      "keywords": ["servicio", "servicios", "electricidad", "climatizacion", "climatización", "fontaneria", "fontanería", "aire", "agua", "que hacen", "qué hacen"]
+    },
+    {
+      "question": "¿Dónde están?",
+      "answer": "El aviso legal sitúa el domicilio en Huércal de Almería, Almería.",
+      "keywords": ["donde", "dónde", "huercal", "huércal", "almeria", "almería", "zona", "direccion", "dirección"]
+    },
+    {
+      "question": "¿Hacen instalaciones eléctricas?",
+      "answer": "Sí. Realizan el montaje y la actualización de redes eléctricas para viviendas y locales, y la localización y reparación de averías. Cuando la obra lo requiere, indican que entregan la instalación legalizada con su boletín.",
+      "keywords": ["electricidad", "electrico", "eléctrico", "cuadro", "averia", "avería", "boletin", "boletín", "luz"]
+    },
+    {
+      "question": "¿Instalan aire acondicionado?",
+      "answer": "Sí. Ejecutan el montaje y la puesta en marcha de equipos de frío y calor.",
+      "keywords": ["aire", "climatizacion", "climatización", "frio", "frío", "calor", "instalacion", "instalación"]
+    },
+    {
+      "question": "¿Hacen fontanería?",
+      "answer": "Sí. Realizan la adecuación, el montaje y la reparación de redes de agua.",
+      "keywords": ["fontaneria", "fontanería", "agua", "tuberia", "tubería", "fuga", "reparacion", "reparación"]
+    },
+    {
+      "question": "¿Cómo puedo contactar?",
+      "answer": "Puede llamar o escribir por WhatsApp al 747 41 94 30, o enviar un correo a info@uralma.es. Esta demostración también recoge una solicitud de presupuesto.",
+      "keywords": ["telefono", "teléfono", "llamar", "whatsapp", "contacto", "correo", "email", "presupuesto"]
+    }
+  ],
+  "intake": {
+    "heading": "Solicitud de presupuesto o visita",
+    "intro": "Así podría quedar una solicitud de presupuesto o visita en la web, también cuando no pueden atender el teléfono. Este formulario se queda en esta página de demostración. No envía ningún mensaje a Uralma.",
+    "needLabel": "¿Qué necesita?",
+    "needOptions": [
+      "Electricidad",
+      "Climatización o aire acondicionado",
+      "Fontanería",
+      "Avería",
+      "Presupuesto o visita"
+    ],
+    "success": "Solo es una vista previa. Desde esta página no se envía nada. En una web real, esta solicitud llegaría a Uralma al momento, también fuera de horario."
+  },
+  "reviews": {
+    "heading": "Pedir reseñas en Google después de cada trabajo",
+    "body": "Esta demostración no incluye reseñas, valoraciones ni testimonios. En una web real, cuando termina un trabajo se puede enviar al cliente un enlace para que deje su propia opinión en Google."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "sample": false
+}

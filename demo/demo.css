@@ -135,9 +135,9 @@ header.site {
   text-wrap: balance;
 }
 .lede { font-size: clamp(1.12rem, 1.9vw, 1.28rem); color: var(--muted); max-width: 34em; }
-.phone-line { margin-top: 18px; font-weight: 700; }
+.phone-line { margin-top: 18px; font-weight: 700; overflow-wrap: anywhere; }
 .phone-line a { color: var(--clay-dark); text-underline-offset: 3px; }
-.site-line, .fact-line { margin-top: 10px; color: var(--muted); max-width: 38em; }
+.site-line, .fact-line { margin-top: 10px; color: var(--muted); max-width: 38em; overflow-wrap: anywhere; }
 .site-line a { color: var(--clay-dark); font-weight: 700; text-underline-offset: 3px; }
 .disclosure { margin-top: 14px; color: var(--muted); max-width: 38em; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
@@ -178,7 +178,7 @@ header.site {
   padding: 88px 0 96px;
 }
 .sheet .block + .block { margin-top: 72px; }
-#review, #gap, #facts, #setup, #chat, #missed-call, #intake, #video, #contact { scroll-margin-top: 84px; }
+#review, #gap, #facts, #setup, #chat, #missed-call, #intake, #video, #contact, #reviews, #call { scroll-margin-top: 84px; }
 
 .fact-list {
   list-style: none;
@@ -245,6 +245,11 @@ header.site {
   border: 1.5px solid var(--line);
   border-radius: 14px;
   padding: 12px 14px;
+  max-width: 100%;
+  min-width: 0;
+}
+.intake-field input, .intake-field select, .intake-field textarea {
+  width: 100%;
 }
 .phone-preview {
   background: var(--ink);
@@ -306,6 +311,9 @@ header.site {
 .pain-text { font-size: 1.12rem; }
 
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.cards-4 { grid-template-columns: repeat(2, 1fr); }
+.reviews-link { margin-top: 8px; }
+.call-bar { display: none; }
 .card {
   background: var(--card);
   border-radius: var(--radius);
@@ -388,7 +396,7 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: var(--muted); }
   .hero-grid, .cta-box { grid-template-columns: 1fr; }
   .hero-grid { gap: 36px; }
   .day { margin: 0 auto; }
-  .cards { grid-template-columns: 1fr; }
+  .cards, .cards-4 { grid-template-columns: 1fr; }
   .nav-links a:not(.btn) { display: none; }
   .sheet { padding: 64px 0 72px; margin: 0 8px; }
   .cta-box { padding: 48px 36px; }
@@ -404,6 +412,25 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: var(--muted); }
   .day { transform: none; max-width: none; }
   .quote-card { padding: 24px 20px 22px; border-radius: 22px; }
   .sample-banner p { text-align: left; }
+  body.lang-es { padding-bottom: 168px; }
+  body.lang-es .chat-demo, body.lang-es .intake-form { padding-bottom: 168px; }
+  body.lang-es .call-bar {
+    display: block;
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 84px;
+    z-index: 60;
+    text-align: center;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fff;
+    background: var(--clay);
+    border-radius: 999px;
+    padding: 14px 18px;
+    box-shadow: 0 10px 24px rgba(20, 33, 61, .22);
+    max-width: calc(100vw - 24px);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

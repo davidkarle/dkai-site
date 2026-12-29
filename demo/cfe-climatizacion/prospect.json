@@ -1,0 +1,92 @@
+{
+  "_comment": "Real Spanish prospect page. Facts limited to the CSV brief and cfeclimatizacion.es. No ratings, review counts, or testimonials. sample is false.",
+  "lang": "es",
+  "businessName": "CFE Climatización",
+  "town": "Almería",
+  "island": "Andalucía",
+  "phone": "950 30 17 95",
+  "email": "cfe@cfeclimatizacion.es",
+  "website": "https://cfeclimatizacion.es/",
+  "googleProfile": "https://maps.google.com/maps?cid=13804587168029830067",
+  "accent": "#65bc7b",
+  "serviceArea": "Almería",
+  "locations": [
+    "Calle Carbón 51, Nave 28 (Polígono sector 20), 04009 Almería"
+  ],
+  "services": [
+    "Climatización",
+    "Calefacción y ventilación",
+    "Energía solar térmica",
+    "Tratamiento de aguas",
+    "Mantenimiento de instalaciones",
+    "Calidad del aire interior"
+  ],
+  "details": [
+    "Nombre comercial CFE Climatización. Denominación social: CLIM. FONT. Y ENERGÍA ALMERÍA S.L.",
+    "Diseño, instalación y mantenimiento de climatización, calefacción y ventilación",
+    "Servicio técnico oficial de Mitsubishi Heavy en todos sus productos, según su web",
+    "También citan Salvador Escoda para máquinas de aire y equipos solares, y Panasonic para instalaciones propias",
+    "Energía solar térmica, con gestión de ayudas de la Junta de Andalucía según su web",
+    "Tratamiento de aguas: depuración, potabilización y descalcificación"
+  ],
+  "pain": "La web tiene teléfono, correo y un formulario de contacto, pero no ofrece chat ni reserva de cita o visita en línea.",
+  "liveGap": {
+    "summary": "La página de inicio incluye un formulario de contacto con nombre, correo, asunto y mensaje, y publica el teléfono 950 301 795 y el correo cfe@cfeclimatizacion.es. No hay chat en la web ni reserva de cita o visita en línea.",
+    "sourceUrl": "https://cfeclimatizacion.es/",
+    "sourceLabel": "Web de CFE Climatización"
+  },
+  "faqs": [
+    {
+      "question": "¿Qué servicios ofrecen?",
+      "answer": "CFE Climatización se dedica al diseño, la instalación y el mantenimiento de climatización, calefacción y ventilación. También instalan sistemas de agua caliente por energía solar térmica y ofrecen tratamiento de aguas.",
+      "keywords": ["servicio", "servicios", "climatizacion", "climatización", "calefaccion", "calefacción", "ventilacion", "ventilación", "solar", "agua", "que hacen", "qué hacen"]
+    },
+    {
+      "question": "¿Dónde están?",
+      "answer": "La dirección publicada en la web es Calle Carbón 51, Nave 28 (Polígono sector 20), 04009 Almería.",
+      "keywords": ["donde", "dónde", "direccion", "dirección", "almeria", "almería", "carbon", "carbón", "nave", "poligono", "polígono"]
+    },
+    {
+      "question": "¿Trabajan con Mitsubishi Heavy?",
+      "answer": "La web indica que son servicio técnico oficial de Mitsubishi Heavy en todos sus productos.",
+      "keywords": ["mitsubishi", "heavy", "oficial", "servicio tecnico", "servicio técnico", "marca"]
+    },
+    {
+      "question": "¿Instalan energía solar térmica?",
+      "answer": "Sí. La web indica que colaboran con la Junta de Andalucía y gestionan las ayudas, y que ofrecen facilidades de pago para este tipo de instalaciones.",
+      "keywords": ["solar", "termica", "térmica", "ayuda", "ayudas", "junta", "agua caliente"]
+    },
+    {
+      "question": "¿Hacen tratamiento de aguas?",
+      "answer": "Sí. Disponen de sistemas de depuración, potabilización y descalcificación mediante ósmosis inversa y descalcificador.",
+      "keywords": ["agua", "aguas", "osmosis", "ósmosis", "descalcificador", "depuracion", "depuración"]
+    },
+    {
+      "question": "¿Cómo puedo contactar?",
+      "answer": "Puede llamar al 950 30 17 95 o escribir a cfe@cfeclimatizacion.es. Esta demostración también recoge una solicitud de presupuesto o visita.",
+      "keywords": ["telefono", "teléfono", "llamar", "contacto", "correo", "email", "presupuesto"]
+    }
+  ],
+  "intake": {
+    "heading": "Solicitud de presupuesto o visita",
+    "intro": "Así podría quedar una solicitud de presupuesto o visita en la web, a cualquier hora. Este formulario se queda en esta página de demostración. No envía ningún mensaje a CFE Climatización.",
+    "needLabel": "¿Qué necesita?",
+    "needOptions": [
+      "Climatización",
+      "Calefacción o ventilación",
+      "Energía solar térmica",
+      "Tratamiento de aguas",
+      "Mantenimiento",
+      "Calidad del aire interior",
+      "Presupuesto o visita"
+    ],
+    "success": "Solo es una vista previa. Desde esta página no se envía nada. En una web real, esta solicitud llegaría a CFE Climatización al momento, también fuera de horario."
+  },
+  "reviews": {
+    "heading": "Pedir reseñas en Google después de cada trabajo",
+    "body": "Esta demostración no incluye reseñas, valoraciones ni testimonios. En una web real, cuando termina un trabajo se puede enviar al cliente un enlace para que deje su propia opinión en Google."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "sample": false
+}

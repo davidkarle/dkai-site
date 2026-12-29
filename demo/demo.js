@@ -11,6 +11,206 @@ var NICHES = {
   hvac: "HVAC demo",
   plumbers: "Plumbing demo"
 };
+var currentLang = "en";
+var STRINGS = {
+  en: {
+    htmlLang: "en",
+    skip: "Skip to content",
+    logoLabel: "DKAI home",
+    navLabel: "Main",
+    navServices: "What I set up",
+    navHow: "How it works",
+    navFaq: "Questions",
+    navBook: "Book a free chat",
+    loading: "Loading this page.",
+    noscript: "This page needs JavaScript to fill in the business details from prospect.json.",
+    footerBlurb: "AI tools set up and looked after for small local businesses.",
+    footerNav: "Footer",
+    privacy: "Privacy Policy",
+    terms: "Terms of Service",
+    backTop: "Back to top",
+    and: " and ",
+    listSep: ", ",
+    listLast: " and ",
+    chatGreeting: "Aloha. This is a 24/7 website chat demo for {name}. Ask about {services}, or tap a question below.",
+    chatFallback: "I can answer from the services and FAQs on this page. For anything else, call {phone}. This demo does not quote prices or book a real appointment.",
+    chatPlaceholder: "Ask about services, area, or hours",
+    chatAsk: "Ask the demo chatbot",
+    chatSend: "Send",
+    chatNote: "Interactive preview. Answers use only the verified services and FAQs on this page.",
+    missedStatus: "Missed call preview",
+    missedIdle: "Tap Preview missed-call text to see the text-back a caller would get.",
+    missedReplyLabel: "Reply with what you need",
+    missedReplyFallback: "What you need",
+    missedReplySend: "Send preview reply",
+    missedStart: "Preview missed-call text",
+    missedNote: "Preview only. This page does not place a call or send a real text.",
+    missedWrote: " You wrote: ",
+    intakeName: "Name",
+    intakePhone: "Phone",
+    intakeDetails: "Details",
+    intakeSubmit: "Preview this request",
+    intakeNeedContact: "Add a name and phone number to preview the intake. Nothing is sent from this page.",
+    intakePreviewDetails: " Preview details: ",
+    errorTitle: "This demo page needs a small fix",
+    errorLede: "Edit prospect.json in this folder, then reload.",
+    fileProtocol: "Open this page from a local web server. From the repo root, run python3 -m http.server 8000 and visit /demo/<slug>/.",
+    loadFail: "Could not load prospect.json ({status}). Check the file in this folder.",
+    badJson: "prospect.json is not valid JSON.",
+    loadGeneric: "Could not load this page."
+  },
+  es: {
+    htmlLang: "es",
+    skip: "Saltar al contenido",
+    logoLabel: "Inicio de DKAI",
+    navLabel: "Principal",
+    navServices: "Qué preparo",
+    navHow: "Cómo funciona",
+    navFaq: "Preguntas",
+    navBook: "Reservar una llamada",
+    loading: "Cargando esta página.",
+    noscript: "Esta página necesita JavaScript para mostrar los datos del negocio desde prospect.json.",
+    footerBlurb: "Herramientas digitales preparadas y cuidadas para pequeños negocios locales.",
+    footerNav: "Pie de página",
+    privacy: "Política de privacidad",
+    terms: "Términos del servicio",
+    backTop: "Volver arriba",
+    and: " y ",
+    listSep: ", ",
+    listLast: " y ",
+    chatGreeting: "Hola. Esta es una demostración de chat web, disponible a cualquier hora, para {name}. Pregunte por {services}, o pulse una pregunta.",
+    chatFallback: "Puedo responder con los servicios y las preguntas frecuentes de esta página. Para cualquier otra consulta, llame al {phone}. Esta demostración no da precios ni reserva una cita real.",
+    chatPlaceholder: "Pregunte por servicios, zona u horario",
+    chatAsk: "Preguntar al chat de demostración",
+    chatSend: "Enviar",
+    chatNote: "Vista previa interactiva. Las respuestas usan solo los servicios y las preguntas verificadas de esta página.",
+    missedStatus: "Vista previa de llamada perdida",
+    missedIdle: "Pulse Ver el SMS de llamada perdida para ver el mensaje que recibiría quien llama.",
+    missedReplyLabel: "Responda con lo que necesita",
+    missedReplyFallback: "Lo que necesita",
+    missedReplySend: "Enviar respuesta de prueba",
+    missedStart: "Ver el SMS de llamada perdida",
+    missedNote: "Solo es una vista previa. Esta página no realiza llamadas ni envía un SMS real.",
+    missedWrote: " Ha escrito: ",
+    intakeName: "Nombre",
+    intakePhone: "Teléfono",
+    intakeDetails: "Detalles",
+    intakeSubmit: "Ver esta solicitud",
+    intakeNeedContact: "Indique un nombre y un teléfono para ver la solicitud. Desde esta página no se envía nada.",
+    intakePreviewDetails: " Datos de la vista previa: ",
+    errorTitle: "Esta página de demostración necesita un pequeño ajuste",
+    errorLede: "Edite prospect.json en esta carpeta y vuelva a cargar.",
+    fileProtocol: "Abra esta página desde un servidor web local. Desde la raíz del repositorio, ejecute python3 -m http.server 8000 y visite /demo/<slug>/.",
+    loadFail: "No se pudo cargar prospect.json ({status}). Revise el archivo de esta carpeta.",
+    badJson: "prospect.json no es un JSON válido.",
+    loadGeneric: "No se pudo cargar esta página.",
+    phoneLabel: "Teléfono",
+    websiteLabel: "Web",
+    emailLabel: "Correo",
+    callNow: "Llamar ahora",
+    requestQuote: "Pedir presupuesto",
+    seeChat: "Probar el chat",
+    disclosure: "Página preparada por David Karle (DKAI). No es la web propia del negocio.",
+    servicesTitle: "Servicios",
+    factsEyebrow: "Datos verificados",
+    factsTitle: "En qué se basa esta página",
+    factsIntro: "Solo datos del negocio preparados para esta demostración. Sin valoraciones, recuentos de reseñas ni testimonios.",
+    gapEyebrow: "Hueco en la web actual",
+    gapTitle: "El punto de partida de esta demostración",
+    gapIntro: "Tomado de la web pública. Esta página no inventa reseñas ni valoraciones.",
+    setupEyebrow: "Qué prepararía",
+    setupTitle: "Una web pensada para que le contacten",
+    setupIntro: "Chat a cualquier hora, solicitud de presupuesto o cita, llamada directa y petición de reseñas en Google.",
+    painTitle: "La situación actual",
+    painNote: "Lectura en lenguaje llano del hueco de la web. No es una reseña.",
+    cardChatTitle: "Chat en la web, a cualquier hora",
+    cardChatDoes: "Qué hace. ",
+    cardChatDoesText: "Un chat en la web responde preguntas sobre {services} cuando el negocio no puede atender el teléfono.",
+    cardChatPain: "Para esta situación. ",
+    cardChatPainText: "Quien visita la web puede preguntar sin esperar a que alguien descuelgue. El chat usa solo lo que el negocio facilita. No da precios ni promete plazos.",
+    cardFormTitle: "Solicitud de presupuesto o cita",
+    cardFormDoes: "Qué hace. ",
+    cardFormDoesText: "Un formulario recoge el trabajo, el teléfono y los detalles, también fuera de horario, y se lo pasa a {name}.",
+    cardFormPain: "Para esta situación. ",
+    cardFormPainText: "El visitante puede dejar lo que necesita sin depender solo de una llamada.",
+    cardCallTitle: "Llamada con un toque",
+    cardCallDoes: "Qué hace. ",
+    cardCallDoesText: "El teléfono {phone} queda visible y se puede marcar desde el móvil.",
+    cardCallPain: "Para esta situación. ",
+    cardCallPainText: "Si la persona prefiere hablar, llama en un toque. El chat y el formulario cubren el resto de visitas.",
+    cardReviewsTitle: "Petición de reseñas en Google",
+    cardReviewsDoes: "Qué hace. ",
+    cardReviewsDoesText: "Cuando termina un trabajo, se pide al cliente que deje su propia opinión en Google.",
+    cardReviewsPain: "Para esta situación. ",
+    cardReviewsPainText: "Esta página no muestra reseñas inventadas. El objetivo es pedir opiniones reales después de cada trabajo.",
+    chatEyebrow: "Chat en la web",
+    chatTitle: "Pruebe el chat de demostración",
+    chatIntro: "Pregunte por los servicios y las preguntas frecuentes de {name} a cualquier hora.",
+    intakeEyebrow: "Presupuesto o cita",
+    reviewsEyebrow: "Reseñas en Google",
+    reviewsTitle: "Pedir opiniones reales, sin textos inventados",
+    reviewsBody: "Esta demostración no incluye reseñas, valoraciones ni testimonios. En una web real, después de terminar un trabajo se puede enviar al cliente un enlace para que deje su propia opinión en Google.",
+    reviewsLink: "Ver la ficha de Google",
+    callEyebrow: "Llamada directa",
+    callTitle: "Llame a {name}",
+    callIntro: "Si prefiere hablar, use el teléfono publicado del negocio.",
+    bookTitle: "Reserve una llamada de 15 minutos con David.",
+    bookBody: "Le explicaré el hueco de la web y lo que prepararía para {name}.",
+    bookCardTitle: "Reserve una llamada de 15 minutos",
+    bookCardBody: "Elija la hora que le venga bien y queda anotada en mi calendario. Sin coste y sin compromiso.",
+    bookButton: "Reserve una llamada de 15 minutos",
+    bookEmail: "¿Prefiere escribir? ",
+    mailSubject: "Llamada de 15 minutos sobre {name}",
+    sampleBanner: "Página de muestra. El negocio, el teléfono y los textos de esta página son de ejemplo.",
+    metaDescription: "Lo que DKAI prepararía para {name} en {place}: chat en la web a cualquier hora, solicitud de presupuesto o cita, llamada directa y petición de reseñas en Google.",
+    metaSample: "Página de muestra. ",
+    titleSuffix: " | DKAI",
+    titleSample: "Muestra: "
+  }
+};
+
+function t(key) {
+  var pack = STRINGS[currentLang] || STRINGS.en;
+  if (pack[key] != null) return pack[key];
+  return STRINGS.en[key] || "";
+}
+
+function fill(template, values) {
+  return String(template || "").replace(/\{(\w+)\}/g, function (_, name) {
+    return values[name] == null ? "" : String(values[name]);
+  });
+}
+
+function applyChrome() {
+  document.documentElement.lang = t("htmlLang");
+  var skip = document.querySelector("a.skip");
+  if (skip) skip.textContent = t("skip");
+  var logo = document.querySelector("a.logo");
+  if (logo) logo.setAttribute("aria-label", t("logoLabel"));
+  var nav = document.querySelector("nav.nav-links");
+  if (nav) {
+    nav.setAttribute("aria-label", t("navLabel"));
+    var links = nav.querySelectorAll("a");
+    if (links[0]) links[0].textContent = t("navServices");
+    if (links[1]) links[1].textContent = t("navHow");
+    if (links[2]) links[2].textContent = t("navFaq");
+    if (links[3]) links[3].textContent = t("navBook");
+  }
+  var loading = document.getElementById("demo-status");
+  if (loading) loading.textContent = t("loading");
+  var noscript = document.querySelector("p.noscript");
+  if (noscript) noscript.textContent = t("noscript");
+  var foot = document.querySelector("footer .foot > span");
+  if (foot) foot.innerHTML = "&copy; 2026 DKAI. " + t("footerBlurb");
+  var footNav = document.querySelector("nav.foot-links");
+  if (footNav) {
+    footNav.setAttribute("aria-label", t("footerNav"));
+    var footLinks = footNav.querySelectorAll("a");
+    if (footLinks[0]) footLinks[0].textContent = t("privacy");
+    if (footLinks[1]) footLinks[1].textContent = t("terms");
+    if (footLinks[2]) footLinks[2].textContent = t("backTop");
+  }
+}
 
 function el(tag, attrs, children) {
   var node = document.createElement(tag);
@@ -57,8 +257,8 @@ function icon(paths) {
 
 function joinList(items) {
   if (items.length <= 1) return items[0] || "";
-  if (items.length === 2) return items[0] + " and " + items[1];
-  return items.slice(0, -1).join(", ") + " and " + items[items.length - 1];
+  if (items.length === 2) return items[0] + t("and") + items[1];
+  return items.slice(0, -1).join(t("listSep")) + t("listLast") + items[items.length - 1];
 }
 
 function endSentence(text) {
@@ -83,6 +283,8 @@ function telHref(phone) {
   if (hasPlus) return "tel:+" + digits;
   if (digits.length === 10) return "tel:+1" + digits;
   if (digits.length === 11 && digits.charAt(0) === "1") return "tel:+" + digits;
+  if (digits.length === 9) return "tel:+34" + digits;
+  if (digits.length === 11 && digits.indexOf("34") === 0) return "tel:+" + digits;
   return "tel:" + digits;
 }
 
@@ -117,6 +319,15 @@ function validateProspect(data) {
   var errors = [];
   if (!data || typeof data !== "object" || Array.isArray(data)) {
     return { errors: ["prospect.json must be an object."] };
+  }
+
+  var lang = "en";
+  if (data.lang == null || data.lang === "") {
+    lang = "en";
+  } else if (data.lang === "en" || data.lang === "es") {
+    lang = data.lang;
+  } else {
+    errors.push("lang must be en, es, or omitted.");
   }
 
   var businessName = reqExact(data.businessName, "businessName is empty.", errors);
@@ -255,6 +466,34 @@ function validateProspect(data) {
     else sample = data.sample;
   }
 
+  var extraPhones = stringList(data.extraPhones, "extraPhones");
+  var email = optionalText(data.email);
+  var googleProfile = "";
+  if (data.googleProfile == null || data.googleProfile === "") {
+    googleProfile = "";
+  } else if (typeof data.googleProfile !== "string" || !safeHttpUrl(data.googleProfile.trim())) {
+    errors.push("googleProfile must be an http or https link, or an empty string.");
+  } else {
+    googleProfile = safeHttpUrl(data.googleProfile.trim());
+  }
+
+  var accent = "";
+  if (data.accent == null || data.accent === "") {
+    accent = "";
+  } else if (typeof data.accent !== "string" || !/^#[0-9A-Fa-f]{6}$/.test(data.accent.trim())) {
+    errors.push("accent must be a 6-digit hex color such as #2456e6, or an empty string.");
+  } else {
+    accent = data.accent.trim();
+  }
+
+  var reviews = null;
+  if (data.reviews && typeof data.reviews === "object" && !Array.isArray(data.reviews)) {
+    reviews = {
+      heading: optionalText(data.reviews.heading),
+      body: optionalText(data.reviews.body)
+    };
+  }
+
   var videoUrl = "";
   if (data.videoUrl == null || data.videoUrl === "") {
     videoUrl = "";
@@ -276,10 +515,16 @@ function validateProspect(data) {
   return {
     errors: errors,
     value: {
+      lang: lang,
       businessName: businessName,
       town: town,
       island: island,
       phone: phone,
+      extraPhones: extraPhones,
+      email: email,
+      googleProfile: googleProfile,
+      accent: accent,
+      reviews: reviews,
       services: services,
       pain: pain,
       quote: quote,
@@ -398,7 +643,7 @@ function chatBubble(kind, text) {
 
 function buildChatDemo(prospect) {
   var log = el("div", { class: "chat-log", id: "chat-log", role: "log", "aria-live": "polite" });
-  var greeting = "Aloha. This is a 24/7 website chat demo for " + prospect.businessName + ". Ask about " + joinList(prospect.services) + ", or tap a question below.";
+  var greeting = fill(t("chatGreeting"), { name: prospect.businessName, services: joinList(prospect.services) });
   log.append(chatBubble("bot", greeting));
 
   function reply(text) {
@@ -406,7 +651,7 @@ function buildChatDemo(prospect) {
     var faq = matchFaq(prospect.faqs, text);
     var answer = faq
       ? faq.answer
-      : "I can answer from the services and FAQs on this page. For anything else, call " + prospect.phone + ". This demo does not quote prices or book a real appointment.";
+      : fill(t("chatFallback"), { phone: prospect.phone });
     log.append(chatBubble("bot", answer));
     log.scrollTop = log.scrollHeight;
   }
@@ -423,12 +668,12 @@ function buildChatDemo(prospect) {
     type: "text",
     maxlength: "240",
     autocomplete: "off",
-    placeholder: "Ask about services, area, or hours"
+    placeholder: t("chatPlaceholder")
   });
   var form = el("form", { class: "chat-form" }, [
-    el("label", { class: "sr-only", for: "chat-input", text: "Ask the demo chatbot" }),
+    el("label", { class: "sr-only", for: "chat-input", text: t("chatAsk") }),
     input,
-    el("button", { class: "btn btn-primary btn-small", type: "submit", text: "Send" })
+    el("button", { class: "btn btn-primary btn-small", type: "submit", text: t("chatSend") })
   ]);
   form.addEventListener("submit", function (event) {
     event.preventDefault();
@@ -440,7 +685,7 @@ function buildChatDemo(prospect) {
   });
 
   return el("div", { class: "chat-demo" }, [
-    el("p", { class: "demo-note", text: "Interactive preview. Answers use only the verified services and FAQs on this page." }),
+    el("p", { class: "demo-note", text: t("chatNote") }),
     chips,
     log,
     form
@@ -449,17 +694,17 @@ function buildChatDemo(prospect) {
 
 function buildMissedCallDemo(prospect) {
   var phone = el("div", { class: "phone-preview" }, [
-    el("p", { class: "phone-status", text: "Missed call preview" }),
+    el("p", { class: "phone-status", text: t("missedStatus") }),
     el("p", { class: "phone-from", text: prospect.businessName }),
     el("p", { class: "phone-number", text: prospect.phone }),
-    el("p", { class: "sms-bubble", id: "sms-preview", text: "Tap Preview missed-call text to see the text-back a caller would get." })
+    el("p", { class: "sms-bubble", id: "sms-preview", text: t("missedIdle") })
   ]);
   var replyBox = el("div", { class: "sms-reply", hidden: true }, [
-    el("label", { for: "sms-reply-input", text: "Reply with what you need" }),
-    el("input", { id: "sms-reply-input", type: "text", maxlength: "180", placeholder: prospect.services[0] || "What you need" }),
-    el("button", { class: "btn btn-soft btn-small", type: "button", id: "sms-reply-send", text: "Send preview reply" })
+    el("label", { for: "sms-reply-input", text: t("missedReplyLabel") }),
+    el("input", { id: "sms-reply-input", type: "text", maxlength: "180", placeholder: prospect.services[0] || t("missedReplyFallback") }),
+    el("button", { class: "btn btn-soft btn-small", type: "button", id: "sms-reply-send", text: t("missedReplySend") })
   ]);
-  var start = el("button", { class: "btn btn-primary", type: "button", text: "Preview missed-call text" });
+  var start = el("button", { class: "btn btn-primary", type: "button", text: t("missedStart") });
   start.addEventListener("click", function () {
     document.getElementById("sms-preview").textContent = prospect.missedCall.textBack;
     replyBox.hidden = false;
@@ -467,11 +712,11 @@ function buildMissedCallDemo(prospect) {
   replyBox.querySelector("#sms-reply-send").addEventListener("click", function () {
     var typed = document.getElementById("sms-reply-input").value.trim();
     document.getElementById("sms-preview").textContent = typed
-      ? prospect.missedCall.followUp + " You wrote: " + typed
+      ? prospect.missedCall.followUp + t("missedWrote") + typed
       : prospect.missedCall.followUp;
   });
   return el("div", { class: "missed-demo" }, [
-    el("p", { class: "demo-note", text: "Preview only. This page does not place a call or send a real text." }),
+    el("p", { class: "demo-note", text: t("missedNote") }),
     phone,
     start,
     replyBox
@@ -495,22 +740,22 @@ function buildIntakeDemo(prospect) {
   var notes = el("textarea", { id: "intake-notes", rows: "3", maxlength: "400" });
   var result = el("p", { class: "intake-result", id: "intake-result", hidden: true });
   var form = el("form", { class: "intake-form" }, [
-    field("Name", "intake-name", name),
-    field("Phone", "intake-phone", phone),
+    field(t("intakeName"), "intake-name", name),
+    field(t("intakePhone"), "intake-phone", phone),
     field(prospect.intake.needLabel, "intake-need", need),
-    field("Details", "intake-notes", notes),
-    el("button", { class: "btn btn-primary", type: "submit", text: "Preview this request" }),
+    field(t("intakeDetails"), "intake-notes", notes),
+    el("button", { class: "btn btn-primary", type: "submit", text: t("intakeSubmit") }),
     result
   ]);
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     if (!name.value.trim() || !phone.value.trim()) {
       result.hidden = false;
-      result.textContent = "Add a name and phone number to preview the intake. Nothing is sent from this page.";
+      result.textContent = t("intakeNeedContact");
       return;
     }
     result.hidden = false;
-    result.textContent = prospect.intake.success + " Preview details: " + name.value.trim() + ", " + phone.value.trim() + ", " + need.value + (notes.value.trim() ? ", " + notes.value.trim() : "") + ".";
+    result.textContent = prospect.intake.success + t("intakePreviewDetails") + name.value.trim() + ", " + phone.value.trim() + ", " + need.value + (notes.value.trim() ? ", " + notes.value.trim() : "") + ".";
   });
   return form;
 }
@@ -523,14 +768,287 @@ function showError(messages) {
   });
   main.replaceChildren(
     el("div", { class: "wrap error-hero" }, [
-      el("h1", { text: "This demo page needs a small fix" }),
-      el("p", { class: "lede", text: "Edit prospect.json in this folder, then reload." }),
+      el("h1", { text: t("errorTitle") }),
+      el("p", { class: "lede", text: t("errorLede") }),
       list
     ])
   );
 }
 
+function applyAccent(accent) {
+  if (!accent) return;
+  document.documentElement.style.setProperty("--clay", accent);
+  document.documentElement.style.setProperty("--clay-dark", accent);
+}
+
+function phoneNodes(prospect) {
+  var nodes = [phoneNode(prospect.phone)];
+  (prospect.extraPhones || []).forEach(function (phone, index) {
+    nodes.push(document.createTextNode(" · "));
+    var href = telHref(phone);
+    if (href) nodes.push(el("a", { href: href, text: phone }));
+    else nodes.push(el("span", { text: phone }));
+  });
+  return nodes;
+}
+
+function renderSpanish(prospect) {
+  var name = prospect.businessName;
+  var services = prospect.services;
+  var servicePhrase = joinList(services);
+  var place = prospect.town + ", " + prospect.island;
+  var slug = currentSlug();
+  var pageUrl = "https://dkai.io/demo/" + encodeURIComponent(slug) + "/";
+  var description = fill(t("metaDescription"), { name: name, place: place });
+  if (prospect.sample) description = t("metaSample") + description;
+  var callHref = telHref(prospect.phone);
+
+  document.title = (prospect.sample ? t("titleSample") : "") + name + t("titleSuffix");
+  setMeta("name", "description", description);
+  setMeta("property", "og:title", document.title);
+  setMeta("property", "og:description", description);
+  setMeta("property", "og:url", pageUrl);
+  setCanonical(pageUrl);
+  applyAccent(prospect.accent);
+
+  var serviceItems = services.map(function (service) {
+    return el("li", {}, [el("span", { class: "tick", "aria-hidden": "true" }), document.createTextNode(service)]);
+  });
+
+  var heroCtas = [];
+  if (callHref) {
+    heroCtas.push(el("a", { class: "btn btn-primary", id: "call-hero", href: callHref, text: t("callNow") + " · " + prospect.phone }));
+  }
+  if (prospect.intake) {
+    heroCtas.push(el("a", { class: "btn btn-soft", href: "#intake", text: t("requestQuote") }));
+  }
+  if (prospect.faqs.length) {
+    heroCtas.push(el("a", { class: "btn btn-soft", href: "#chat", text: t("seeChat") }));
+  }
+
+  var hero = el("div", { class: "hero" }, [
+    el("div", { class: "wrap" }, [
+      el("span", { class: "eyebrow", id: "place", text: place }),
+      el("h1", { id: "business-name", text: name }),
+      el("div", { class: "hero-grid" }, [
+        el("div", {}, [
+          el("p", { class: "lede", text: prospect.pain }),
+          el("p", { class: "phone-line" }, [document.createTextNode(t("phoneLabel") + " ")].concat(phoneNodes(prospect))),
+          prospect.website
+            ? el("p", { class: "site-line" }, [
+                document.createTextNode(t("websiteLabel") + " "),
+                el("a", { href: prospect.website, target: "_blank", rel: "noopener noreferrer", text: prospect.website.replace(/^https?:\/\//, "").replace(/\/$/, "") })
+              ])
+            : null,
+          prospect.email
+            ? el("p", { class: "site-line" }, [
+                document.createTextNode(t("emailLabel") + " "),
+                el("a", { href: "mailto:" + prospect.email, text: prospect.email })
+              ])
+            : null,
+          prospect.owner ? el("p", { class: "fact-line", text: prospect.owner }) : null,
+          prospect.serviceArea ? el("p", { class: "fact-line", text: prospect.serviceArea }) : null,
+          prospect.hours ? el("p", { class: "fact-line", text: prospect.hours }) : null,
+          prospect.locations.length ? el("p", { class: "fact-line", text: prospect.locations.join(" · ") }) : null,
+          el("p", { class: "disclosure", text: t("disclosure") }),
+          el("div", { class: "cta-row" }, heroCtas)
+        ]),
+        el("div", { class: "day" }, [
+          el("p", { class: "day-title", id: "services-title", text: t("servicesTitle") }),
+          el("ul", { id: "services", "aria-labelledby": "services-title" }, serviceItems)
+        ])
+      ])
+    ])
+  ]);
+
+  var factItems = [];
+  prospect.locations.forEach(function (location) { factItems.push(location); });
+  prospect.details.forEach(function (detail) { factItems.push(detail); });
+  var factsBlock = factItems.length ? el("div", { class: "block", id: "facts" }, [
+    el("div", { class: "section-head" }, [
+      el("span", { class: "eyebrow", text: t("factsEyebrow") }),
+      el("h2", { text: t("factsTitle") }),
+      el("p", { text: t("factsIntro") })
+    ]),
+    el("ul", { class: "fact-list" }, factItems.map(function (item) {
+      return el("li", { text: item });
+    }))
+  ]) : null;
+
+  var gapCard = prospect.liveGap ? el("figure", { class: "quote-card gap-card" }, [
+    el("blockquote", {}, [
+      el("p", { class: "quote", id: "gap-text", text: prospect.liveGap.summary })
+    ]),
+    el("figcaption", {}, [
+      el("p", { class: "source" }, [
+        el("a", {
+          id: "gap-link",
+          href: prospect.liveGap.sourceUrl,
+          target: "_blank",
+          rel: "nofollow noopener noreferrer",
+          text: prospect.liveGap.sourceLabel
+        })
+      ])
+    ])
+  ]) : null;
+
+  var proofBlock = gapCard ? el("div", { class: "block", id: "gap" }, [
+    el("div", { class: "section-head" }, [
+      el("span", { class: "eyebrow", text: t("gapEyebrow") }),
+      el("h2", { text: t("gapTitle") }),
+      el("p", { text: t("gapIntro") })
+    ]),
+    gapCard
+  ]) : null;
+
+  var cards = el("div", { class: "cards cards-4" }, [
+    el("article", { class: "card" }, [
+      icon(["M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z", "M9 11h6M9 14h4"]),
+      el("h3", { text: t("cardChatTitle") }),
+      labeled(t("cardChatDoes"), fill(t("cardChatDoesText"), { services: servicePhrase })),
+      labeled(t("cardChatPain"), t("cardChatPainText"))
+    ]),
+    el("article", { class: "card" }, [
+      icon(["M4 6h16v12H4z", "M8 10h8M8 14h5"]),
+      el("h3", { text: t("cardFormTitle") }),
+      labeled(t("cardFormDoes"), fill(t("cardFormDoesText"), { name: name })),
+      labeled(t("cardFormPain"), t("cardFormPainText"))
+    ]),
+    el("article", { class: "card" }, [
+      icon(["M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3A2 2 0 0 1 18.5 19 15 15 0 0 1 5 5.5a2 2 0 0 1 1.5-2z"]),
+      el("h3", { text: t("cardCallTitle") }),
+      labeled(t("cardCallDoes"), fill(t("cardCallDoesText"), { phone: prospect.phone })),
+      labeled(t("cardCallPain"), t("cardCallPainText"))
+    ]),
+    el("article", { class: "card" }, [
+      icon(["M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.9z"]),
+      el("h3", { text: t("cardReviewsTitle") }),
+      labeled(t("cardReviewsDoes"), t("cardReviewsDoesText")),
+      labeled(t("cardReviewsPain"), t("cardReviewsPainText"))
+    ])
+  ]);
+
+  var demoBlocks = [];
+  if (prospect.faqs.length) {
+    demoBlocks.push(el("div", { class: "block", id: "chat" }, [
+      el("div", { class: "section-head" }, [
+        el("span", { class: "eyebrow", text: t("chatEyebrow") }),
+        el("h2", { text: t("chatTitle") }),
+        el("p", { text: fill(t("chatIntro"), { name: name }) })
+      ]),
+      buildChatDemo(prospect)
+    ]));
+  }
+  if (prospect.intake) {
+    demoBlocks.push(el("div", { class: "block", id: "intake" }, [
+      el("div", { class: "section-head" }, [
+        el("span", { class: "eyebrow", text: t("intakeEyebrow") }),
+        el("h2", { text: prospect.intake.heading }),
+        el("p", { text: prospect.intake.intro })
+      ]),
+      buildIntakeDemo(prospect)
+    ]));
+  }
+
+  var reviewsHeading = (prospect.reviews && prospect.reviews.heading) || t("reviewsTitle");
+  var reviewsBody = (prospect.reviews && prospect.reviews.body) || t("reviewsBody");
+  var reviewsBlock = el("div", { class: "block", id: "reviews" }, [
+    el("div", { class: "section-head" }, [
+      el("span", { class: "eyebrow", text: t("reviewsEyebrow") }),
+      el("h2", { text: reviewsHeading }),
+      el("p", { text: reviewsBody })
+    ]),
+    prospect.googleProfile
+      ? el("p", { class: "reviews-link" }, [
+          el("a", {
+            class: "btn btn-soft",
+            href: prospect.googleProfile,
+            target: "_blank",
+            rel: "nofollow noopener noreferrer",
+            text: t("reviewsLink")
+          })
+        ])
+      : null
+  ]);
+
+  var callBlock = el("div", { class: "block", id: "call" }, [
+    el("div", { class: "section-head" }, [
+      el("span", { class: "eyebrow", text: t("callEyebrow") }),
+      el("h2", { text: fill(t("callTitle"), { name: name }) }),
+      el("p", { text: t("callIntro") })
+    ]),
+    el("div", { class: "cta-row" }, [
+      callHref ? el("a", { class: "btn btn-primary", id: "call-main", href: callHref, text: t("callNow") + " · " + prospect.phone }) : el("p", { text: prospect.phone })
+    ].concat((prospect.extraPhones || []).map(function (phone) {
+      var href = telHref(phone);
+      return href
+        ? el("a", { class: "btn btn-soft", href: href, text: t("callNow") + " · " + phone })
+        : el("span", { text: phone });
+    })))
+  ]);
+
+  var sheetChildren = [factsBlock, proofBlock, el("div", { class: "block", id: "setup" }, [
+    el("div", { class: "section-head" }, [
+      el("span", { class: "eyebrow", text: t("setupEyebrow") }),
+      el("h2", { text: t("setupTitle") }),
+      el("p", { text: t("setupIntro") })
+    ]),
+    el("div", { class: "pain-callout" }, [
+      el("h3", { text: t("painTitle") }),
+      el("p", { class: "pain-note", text: t("painNote") }),
+      el("p", { class: "pain-text", id: "pain-text", text: prospect.pain })
+    ]),
+    cards
+  ])].concat(demoBlocks, [callBlock, reviewsBlock]);
+
+  var sheet = el("div", { class: "sheet" }, [
+    el("div", { class: "wrap" }, sheetChildren)
+  ]);
+
+  var mailto = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(fill(t("mailSubject"), { name: name }));
+  var contact = el("section", { id: "contact" }, [
+    el("div", { class: "wrap" }, [
+      el("div", { class: "cta-box" }, [
+        el("div", {}, [
+          el("h2", { text: t("bookTitle") }),
+          el("p", { class: "big", text: fill(t("bookBody"), { name: name }) })
+        ]),
+        el("div", { class: "contact-card" }, [
+          el("h3", { text: t("bookCardTitle") }),
+          el("p", { text: t("bookCardBody") }),
+          el("a", { class: "btn", id: "book", href: BOOKING_URL, target: "_blank", rel: "noopener", text: t("bookButton") }),
+          el("p", { class: "alt" }, [
+            document.createTextNode(t("bookEmail")),
+            el("a", { href: mailto, text: EMAIL })
+          ])
+        ])
+      ])
+    ])
+  ]);
+
+  var nodes = [];
+  if (prospect.sample) {
+    nodes.push(el("div", { class: "sample-banner", id: "sample-banner" }, [
+      el("div", { class: "wrap" }, [
+        el("p", { text: t("sampleBanner") })
+      ])
+    ]));
+  }
+  nodes.push(hero, sheet, contact);
+  if (callHref) {
+    nodes.push(el("a", { class: "call-bar", href: callHref, text: t("callNow") + " · " + prospect.phone }));
+  }
+  document.body.classList.add("lang-es");
+  document.getElementById("main").replaceChildren.apply(document.getElementById("main"), nodes);
+}
+
 function render(prospect) {
+  currentLang = prospect.lang === "es" ? "es" : "en";
+  applyChrome();
+  if (currentLang === "es") {
+    renderSpanish(prospect);
+    return;
+  }
   var name = prospect.businessName;
   var services = prospect.services;
   var servicePhrase = joinList(services);
@@ -817,13 +1335,15 @@ function render(prospect) {
 }
 
 function init() {
+  if (document.documentElement.lang === "es") currentLang = "es";
+  applyChrome();
   if (window.location.protocol === "file:") {
-    showError(["Open this page from a local web server. From the repo root, run python3 -m http.server 8000 and visit /demo/<slug>/."]);
+    showError([t("fileProtocol")]);
     return;
   }
   fetch(prospectUrl(), { cache: "no-store", headers: { Accept: "application/json" } })
     .then(function (response) {
-      if (!response.ok) throw new Error("Could not load prospect.json (" + response.status + "). Check the file in this folder.");
+      if (!response.ok) throw new Error(fill(t("loadFail"), { status: String(response.status) }));
       return response.text();
     })
     .then(function (raw) {
@@ -831,7 +1351,11 @@ function init() {
       try {
         data = JSON.parse(raw);
       } catch (err) {
-        throw new Error("prospect.json is not valid JSON.");
+        throw new Error(t("badJson"));
+      }
+      if (data && data.lang === "es") {
+        currentLang = "es";
+        applyChrome();
       }
       var result = validateProspect(data);
       if (result.errors.length) {
@@ -841,7 +1365,7 @@ function init() {
       render(result.value);
     })
     .catch(function (err) {
-      showError([err && err.message ? err.message : "Could not load this page."]);
+      showError([err && err.message ? err.message : t("loadGeneric")]);
     });
 }
 
