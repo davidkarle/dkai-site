@@ -12,6 +12,16 @@ var NICHES = {
   plumbers: "Plumbing demo"
 };
 
+var CHAT_TOPICS = {
+  services: "Services",
+  area: "Service area",
+  hours: "Hours",
+  quote: "Get a quote",
+  phone: "Phone number",
+  emergency: "Emergency help",
+  pricing: "Pricing"
+};
+
 function el(tag, attrs, children) {
   var node = document.createElement(tag);
   if (attrs) {
@@ -249,6 +259,32 @@ function validateProspect(data) {
     };
   }
 
+  var siteChat = null;
+  if (data.siteChat === true) {
+    siteChat = {};
+  } else if (data.siteChat && typeof data.siteChat === "object" && !Array.isArray(data.siteChat)) {
+    var sc = data.siteChat;
+    siteChat = {};
+    ["greeting", "emergency", "booking", "pricing", "email", "address", "contactNote"].forEach(function (key) {
+      if (sc[key] == null || sc[key] === "") return;
+      if (typeof sc[key] !== "string") errors.push("siteChat." + key + " must be text.");
+      else siteChat[key] = sc[key].trim();
+    });
+    if (sc.accent != null && sc.accent !== "") {
+      if (typeof sc.accent !== "string" || !/^#[0-9a-fA-F]{6}$/.test(sc.accent.trim())) errors.push("siteChat.accent must be a hex color like #2456e6.");
+      else siteChat.accent = sc.accent.trim();
+    }
+    if (sc.chips != null) {
+      if (!Array.isArray(sc.chips) || sc.chips.some(function (c) { return !Object.prototype.hasOwnProperty.call(CHAT_TOPICS, c); })) {
+        errors.push("siteChat.chips must list topics from: " + Object.keys(CHAT_TOPICS).join(", ") + ".");
+      } else {
+        siteChat.chips = sc.chips.slice();
+      }
+    }
+  } else if (data.siteChat != null && data.siteChat !== false) {
+    errors.push("siteChat must be true, false, or an object.");
+  }
+
   var sample = false;
   if ("sample" in data && data.sample !== undefined) {
     if (typeof data.sample !== "boolean") errors.push("sample must be true or false.");
@@ -297,6 +333,7 @@ function validateProspect(data) {
       faqs: faqs,
       intake: intake,
       missedCall: missedCall,
+      siteChat: siteChat,
       sample: sample,
       videoUrl: videoUrl,
       videoNiche: niche
@@ -515,6 +552,472 @@ function buildIntakeDemo(prospect) {
   return form;
 }
 
+/* Built-in business chat. Opt in with "siteChat" in prospect.json.
+   Runs only in the browser. No requests, no storage, no external AI.
+   Every answer is built from fields in this prospect's own prospect.json. */
+
+var CHAT_KEYWORDS = {
+  callback: [" call me", " call back", " callback", " have someone call", " give me a call", " contact me", " text me", " get back to me", " reach out to me", " leave my number", " leave a message"],
+  emergency: [" emergenc", " urgent", " after hours", " after-hours", " afterhours", " 24/7", " 24 7", " 24 hour", " 24hr", " asap", " right now", " tonight", " overnight", " middle of the night"],
+  quote: [" quote", " estimate", " book", " booking", " schedule", " appointment", " sign up", " get started", " come out", " site visit", " consultation", " request service", " proposal", " bid"],
+  pricing: [" price", " prices", " pricing", " cost", " costs", " how much", " rate ", " rates", " charge", " fee ", " fees", " cheap", " afford", " expensive", " budget", " discount"],
+  hours: [" hours", " open ", " opens", " opening", " close ", " closes", " closed", " closing", " what time", " when are you", " when do you", " weekend", " saturday", " sunday", " monday", " friday", " holiday"],
+  area: [" area", " areas", " where ", " serve", " serving", " located", " location", " neighborhood", " neighbourhood", " town", " island", " oahu", " honolulu", " kailua", " kaneohe", " kapolei", " waipahu", " aiea", " mililani", " pearl city", " ewa", " hawaii kai", " near ", " travel", " address", " office", " drive to", " come to"],
+  phone: [" phone", " number", " call ", " calling", " text ", " email", " e-mail", " contact", " reach", " talk to", " speak to", " website"],
+  services: [" service", " services", " offer", " what do you do", " what can you", " repair", " install", " maintenance", " clean", " tune", " replace", " fix", " commercial", " residential", " specialize"]
+};
+var CHAT_PRIORITY = ["callback", "emergency", "quote", "pricing", "hours", "area", "phone", "services"];
+var CHAT_STOP_WORDS = ["units", "unit", "types", "sizes", "existing", "systems", "homes", "service", "services", "repair", "repairs", "cleaning", "maintenance", "installation", "install", "pool", "pools", "systems", "system", "with", "that", "from", "your", "their", "and", "the", "for"];
+
+function chatName(name) {
+  return /[.!?]$/.test(name) ? name : name + ".";
+}
+
+function chatNormalize(text) {
+  return " " + String(text || "").toLowerCase().replace(/[^a-z0-9'\/\- ]+/g, " ").replace(/\s+/g, " ").trim() + " ";
+}
+
+function chatFaqMatch(faqs, text) {
+  var haystack = String(text || "").toLowerCase();
+  var best = null;
+  var bestScore = 0;
+  faqs.forEach(function (faq) {
+    var score = 0;
+    faq.keywords.forEach(function (word) {
+      if (word && haystack.indexOf(word) !== -1) score += word.length > 4 ? 2 : 1;
+    });
+    if (haystack.indexOf(faq.question.toLowerCase()) !== -1) score += 6;
+    if (score > bestScore) {
+      bestScore = score;
+      best = faq;
+    }
+  });
+  return { faq: best, score: bestScore };
+}
+
+function chatServiceHit(services, t) {
+  var hit = "";
+  services.forEach(function (service) {
+    if (hit) return;
+    var words = service.toLowerCase().replace(/[^a-z0-9 ]+/g, " ").split(" ");
+    words.forEach(function (word) {
+      if (hit || word.length < 4 || CHAT_STOP_WORDS.indexOf(word) !== -1) return;
+      if (t.indexOf(" " + word) !== -1) hit = service;
+    });
+  });
+  return hit;
+}
+
+var CHAT_FILLER = ["what", "which", "does", "have", "your", "with", "that", "this", "there", "about", "from", "they", "them", "will", "would", "could", "should", "please", "help", "need", "want", "like", "know", "tell", "more", "work", "works", "working", "offer", "offers", "anyone", "anything", "something", "also", "much", "many", "here", "when", "where", "into", "just", "only", "other", "some", "list", "kind", "kinds", "type", "types", "do", "you", "can"];
+
+/* True when the question names a thing that appears nowhere in this prospect's own facts. */
+function chatHasUnknownTerm(prospect, t) {
+  var vocab = [];
+  var source = [prospect.businessName, prospect.services.join(" "), prospect.details.join(" "), prospect.serviceArea, prospect.locations.join(" ")].join(" ").toLowerCase();
+  source.replace(/[^a-z0-9 ]+/g, " ").split(" ").forEach(function (word) { if (word.length >= 4) vocab.push(word); });
+  Object.keys(CHAT_KEYWORDS).forEach(function (id) {
+    CHAT_KEYWORDS[id].forEach(function (phrase) {
+      phrase.replace(/[^a-z0-9 ]+/g, " ").split(" ").forEach(function (word) { if (word.length >= 4) vocab.push(word); });
+    });
+  });
+  var unknown = false;
+  t.replace(/[^a-z0-9 ]+/g, " ").split(" ").forEach(function (word) {
+    if (word.length < 4 || CHAT_FILLER.indexOf(word) !== -1) return;
+    var known = vocab.some(function (v) { return v.indexOf(word) === 0 || word.indexOf(v) === 0; });
+    if (!known) unknown = true;
+  });
+  return unknown;
+}
+
+function chatIntent(prospect, text) {
+  var t = chatNormalize(text);
+  var trimmed = t.trim();
+  if (/^(thanks|thank you|thx|mahalo|ty)\b/.test(trimmed) || / (thank you|thanks|mahalo) $/.test(t)) return { id: "thanks" };
+  if (/^(hi|hello|hey|aloha|howzit|yo|good morning|good afternoon|good evening)( there| again)?$/.test(trimmed)) return { id: "greeting" };
+  if (/^(bye|goodbye|see you|see ya|later|a hui hou|that is all|that's all|no thanks)\b/.test(trimmed)) return { id: "bye" };
+
+  var faqResult = chatFaqMatch(prospect.faqs, text);
+  if (faqResult.score >= 4) return { id: "faq", faq: faqResult.faq };
+
+  var best = "";
+  var bestScore = 0;
+  CHAT_PRIORITY.forEach(function (id) {
+    var score = 0;
+    CHAT_KEYWORDS[id].forEach(function (word) {
+      if (t.indexOf(word) !== -1) score += 1;
+    });
+    if (score > bestScore) {
+      bestScore = score;
+      best = id;
+    }
+  });
+  var serviceHit = chatServiceHit(prospect.services, t);
+  if (best === "services" && !serviceHit && chatHasUnknownTerm(prospect, t)) return { id: "unknown" };
+  if (best) return { id: best, serviceHit: serviceHit };
+  if (faqResult.score > 0) return { id: "faq", faq: faqResult.faq };
+  if (serviceHit) return { id: "services", serviceHit: serviceHit };
+  return { id: "unknown" };
+}
+
+function chatInitials(name) {
+  var words = name.replace(/&/g, " ").split(/\s+/).filter(function (w) {
+    return w && ["the", "of", "and", "llc", "inc", "inc."].indexOf(w.toLowerCase()) === -1;
+  });
+  var letters = words.slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join("");
+  return letters || name.charAt(0).toUpperCase();
+}
+
+/* Turns plain text into nodes, making the phone number and email tap-to-use links. */
+function chatRich(text, prospect) {
+  var tokens = [];
+  var phoneHref = telHref(prospect.phone);
+  if (phoneHref) tokens.push({ value: prospect.phone, href: phoneHref });
+  if (prospect.siteChat && prospect.siteChat.email) tokens.push({ value: prospect.siteChat.email, href: "mailto:" + prospect.siteChat.email });
+  var nodes = [text];
+  tokens.forEach(function (token) {
+    var next = [];
+    nodes.forEach(function (part) {
+      if (typeof part !== "string") {
+        next.push(part);
+        return;
+      }
+      var pieces = part.split(token.value);
+      pieces.forEach(function (piece, index) {
+        if (index > 0) next.push(el("a", { href: token.href, text: token.value }));
+        if (piece) next.push(piece);
+      });
+    });
+    nodes = next;
+  });
+  return nodes.map(function (part) { return typeof part === "string" ? document.createTextNode(part) : part; });
+}
+
+function bulletList(items) {
+  return items.map(function (item) { return "\u2022 " + item; }).join("\n");
+}
+
+function chatAnswer(prospect, intent) {
+  var name = prospect.businessName;
+  var phone = prospect.phone;
+  var sc = prospect.siteChat;
+  var confirmByPhone = "Our team can confirm that by phone at " + phone + ".";
+  switch (intent.id) {
+    case "greeting":
+      return { text: "Aloha! How can I help? Tap a question below or type your own." };
+    case "thanks":
+      return { text: "You are welcome. Mahalo for stopping by. Anything else I can help with?" };
+    case "bye":
+      return { text: "A hui hou! If you need our team, call " + phone + " any time." };
+    case "services":
+      if (intent.serviceHit) {
+        return { text: "That looks like this item on our list: " + intent.serviceHit + ".\nThe full list:\n" + bulletList(prospect.services) + "\nFor details on a specific job, " + confirmByPhone.charAt(0).toLowerCase() + confirmByPhone.slice(1) };
+      }
+      return { text: (prospect.website ? "Here is what we offer:\n" : "Here is what we do:\n") + bulletList(prospect.services) };
+    case "area":
+      if (prospect.serviceArea) {
+        return { text: endSentence(prospect.serviceArea) + (sc.address ? " Our address is " + sc.address + "." : "") };
+      }
+      return { text: "We are based " + (prospect.town === prospect.island ? "on " : "in ") + prospect.town + ". I do not have a neighborhood list, but our team can confirm coverage by phone at " + phone + "." };
+    case "hours":
+      if (prospect.hours) return { text: endSentence(prospect.hours) };
+      return { text: "I do not have posted hours to share. " + confirmByPhone };
+    case "emergency":
+      if (sc.emergency) return { text: endSentence(sc.emergency) };
+      return { text: "I do not have after-hours or emergency details to share. " + confirmByPhone };
+    case "pricing":
+      return {
+        text: "Pricing depends on the job. We quote after we learn what you need." + (sc.pricing ? " " + endSentence(sc.pricing) : "") + " Want to leave your name and number?",
+        quick: [{ label: "Leave my number", action: "form" }]
+      };
+    case "quote":
+      return {
+        text: "Happy to help with that. " + (sc.booking ? endSentence(sc.booking) + " " : "") + "Leave your name, number, and what you need, and our team can follow up.",
+        form: true
+      };
+    case "callback":
+      return { text: "Sure. Leave your name, number, and your question below so our team knows how to help.", form: true };
+    case "phone": {
+      var line = "You can call us at " + phone + ".";
+      if (sc.email) line += " Email: " + sc.email + ".";
+      if (sc.contactNote) line += " " + endSentence(sc.contactNote);
+      return { text: line };
+    }
+    case "faq":
+      return { text: intent.faq.answer };
+    default:
+      return {
+        text: "I do not have that detail. " + confirmByPhone + " You can also leave your name and number below with your question.",
+        form: true
+      };
+  }
+}
+
+function initSiteChat(prospect) {
+  if (document.getElementById("sc-root")) return;
+  var name = prospect.businessName;
+  var sc = prospect.siteChat;
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var smallScreen = window.matchMedia ? window.matchMedia("(max-width: 620px)") : { matches: false };
+
+  var chipIds = (sc.chips && sc.chips.length ? sc.chips : ["services", "area", "hours", "quote", "phone"]).slice();
+  var prompts = {
+    services: "What services do you offer?",
+    area: "Where do you work?",
+    hours: "What are your hours?",
+    quote: "I would like a quote",
+    phone: "What is your phone number?",
+    emergency: "Do you handle emergency calls?",
+    pricing: "How much does it cost?"
+  };
+
+  var launcherIcon = icon(["M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"]);
+  launcherIcon.className = "sc-launcher-icon";
+  var launcher = el("button", {
+    class: "sc-launcher",
+    type: "button",
+    "aria-label": "Open chat with " + name,
+    "aria-expanded": "false",
+    "aria-controls": "sc-panel"
+  }, [launcherIcon, el("span", { class: "sc-launcher-text", text: "Chat" })]);
+
+  var closeButton = el("button", { class: "sc-close", type: "button", "aria-label": "Close chat" }, [document.createTextNode("×")]);
+  var title = el("strong", { class: "sc-name", id: "sc-title", tabindex: "-1", text: name });
+  var header = el("div", { class: "sc-head" }, [
+    el("div", { class: "sc-avatar", "aria-hidden": "true", text: chatInitials(name) }),
+    el("div", { class: "sc-who" }, [
+      title,
+      el("span", { class: "sc-role" }, [document.createTextNode("Virtual assistant"), el("span", { class: "sc-demo", text: "Demo" })])
+    ]),
+    closeButton
+  ]);
+
+  var log = el("div", { class: "sc-log", role: "log", "aria-live": "polite", "aria-relevant": "additions", "aria-label": "Chat messages" });
+  var note = el("p", { class: "sc-note", text: "Demo preview. Nothing you type here is sent anywhere." });
+  var input = el("input", {
+    class: "sc-input",
+    id: "sc-input",
+    type: "text",
+    maxlength: "240",
+    autocomplete: "off",
+    enterkeyhint: "send",
+    placeholder: "Type your question"
+  });
+  var sendButton = el("button", { class: "sc-send", type: "submit", text: "Send" });
+  var form = el("form", { class: "sc-compose" }, [
+    el("label", { class: "sr-only", for: "sc-input", text: "Type your question for " + name }),
+    input,
+    sendButton
+  ]);
+  var panel = el("section", { class: "sc-panel", id: "sc-panel", role: "dialog", "aria-labelledby": "sc-title", hidden: true }, [header, log, note, form]);
+  var root = el("div", { class: "sc-root", id: "sc-root" }, [panel, launcher]);
+  if (sc.accent) root.style.setProperty("--sc-accent", sc.accent);
+  document.body.append(root);
+  document.body.classList.add("sc-on");
+
+  var opened = false;
+  var isOpen = false;
+  var typing = null;
+  var pending = 0;
+  var quick = null;
+  var activeForm = null;
+
+  function scrollDown() {
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function bubble(kind, content) {
+    var node = el("div", { class: "sc-msg sc-" + kind });
+    content.forEach(function (part) { node.append(part); });
+    return node;
+  }
+
+  function addUser(text) {
+    log.append(bubble("user", [document.createTextNode(text)]));
+    scrollDown();
+  }
+
+  function removeQuick() {
+    if (quick) {
+      quick.remove();
+      quick = null;
+    }
+  }
+
+  function showQuick(extra) {
+    removeQuick();
+    quick = el("div", { class: "sc-quick" });
+    (extra || []).forEach(function (item) {
+      var button = el("button", { class: "sc-chip sc-chip-main", type: "button", text: item.label });
+      button.addEventListener("click", function () {
+        removeQuick();
+        addUser(item.label);
+        if (item.action === "form") {
+          botSay([document.createTextNode("Sure. Leave your name, number, and what you need below.")], function () { showForm(""); });
+        }
+      });
+      quick.append(button);
+    });
+    chipIds.forEach(function (id) {
+      var button = el("button", { class: "sc-chip", type: "button", text: CHAT_TOPICS[id] });
+      button.addEventListener("click", function () { ask(prompts[id]); });
+      quick.append(button);
+    });
+    log.append(quick);
+    scrollDown();
+  }
+
+  function showTyping() {
+    if (typing) return;
+    typing = el("div", { class: "sc-msg sc-bot sc-typing", "aria-hidden": "true" }, [
+      el("span", { class: "sc-dot" }), el("span", { class: "sc-dot" }), el("span", { class: "sc-dot" })
+    ]);
+    log.append(typing);
+    scrollDown();
+  }
+
+  function botSay(parts, after) {
+    pending += 1;
+    removeQuick();
+    showTyping();
+    window.setTimeout(function () {
+      pending -= 1;
+      if (typing) {
+        typing.remove();
+        typing = null;
+      }
+      log.append(bubble("bot", parts));
+      if (pending > 0) showTyping();
+      if (after) after();
+      scrollDown();
+    }, reduceMotion ? 0 : 450);
+  }
+
+  function field(label, id, control) {
+    return el("label", { class: "sc-field", for: id }, [el("span", { text: label }), control]);
+  }
+
+  function showForm(question) {
+    if (activeForm && activeForm.isConnected) {
+      activeForm.querySelector("input").focus();
+      return;
+    }
+    var nameInput = el("input", { id: "sc-f-name", type: "text", maxlength: "80", autocomplete: "name", required: true });
+    var phoneInput = el("input", { id: "sc-f-phone", type: "tel", inputmode: "tel", maxlength: "30", autocomplete: "tel", required: true });
+    var questionInput = el("textarea", { id: "sc-f-question", rows: "3", maxlength: "400" });
+    questionInput.value = question || "";
+    var error = el("p", { class: "sc-error", role: "alert", hidden: true });
+    var submit = el("button", { class: "sc-submit", type: "submit", text: "Request a callback" });
+    var cancel = el("button", { class: "sc-cancel", type: "button", text: "Not now" });
+    var card = el("form", { class: "sc-card", novalidate: true, "aria-label": "Callback request for " + name }, [
+      field("Name", "sc-f-name", nameInput),
+      field("Phone", "sc-f-phone", phoneInput),
+      field("Your question", "sc-f-question", questionInput),
+      error,
+      el("div", { class: "sc-card-actions" }, [submit, cancel])
+    ]);
+    activeForm = card;
+    card.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var digits = phoneInput.value.replace(/\D/g, "");
+      if (!nameInput.value.trim() || digits.length < 7) {
+        error.hidden = false;
+        error.textContent = "Add your name and a phone number so the team can reach you.";
+        (nameInput.value.trim() ? phoneInput : nameInput).focus();
+        return;
+      }
+      var summary = [nameInput.value.trim(), phoneInput.value.trim()];
+      if (questionInput.value.trim()) summary.push(questionInput.value.trim());
+      var done = el("div", { class: "sc-done" }, [
+        el("strong", { text: "Demo only. Nothing was sent." }),
+        el("p", { text: "In a live setup this request would go to the " + name + " team. Your details stay in this browser tab and are not saved." }),
+        el("p", { class: "sc-summary", text: summary.join(" | ") }),
+        el("a", { class: "sc-call", href: telHref(prospect.phone) || null, text: "Call " + prospect.phone })
+      ]);
+      card.replaceWith(done);
+      activeForm = null;
+      scrollDown();
+      var link = done.querySelector("a");
+      if (link) link.focus();
+      botSay([document.createTextNode("Mahalo. Anything else I can help with?")], function () { showQuick(); });
+    });
+    cancel.addEventListener("click", function () {
+      card.remove();
+      activeForm = null;
+      botSay([document.createTextNode("No problem. Ask me anything else, or call " + prospect.phone + " when you are ready.")], function () { showQuick(); });
+    });
+    log.append(card);
+    scrollDown();
+    nameInput.focus();
+  }
+
+  function ask(text) {
+    var clean = String(text || "").trim();
+    if (!clean) return;
+    addUser(clean);
+    var intent = chatIntent(prospect, clean);
+    var answer = chatAnswer(prospect, intent);
+    var wantsForm = !!answer.form;
+    botSay(chatRich(answer.text, prospect), function () {
+      if (wantsForm) {
+        showForm(intent.id === "unknown" ? clean : "");
+      } else {
+        showQuick(answer.quick);
+      }
+    });
+  }
+
+  function greet() {
+    var greeting = sc.greeting || ("Aloha! I'm the virtual assistant for " + chatName(name) + " I can answer questions about services, the service area, hours, and getting a quote.");
+    botSay([document.createTextNode(greeting)], function () { showQuick(); });
+  }
+
+  function open() {
+    if (isOpen) return;
+    isOpen = true;
+    panel.hidden = false;
+    root.classList.add("sc-open");
+    launcher.setAttribute("aria-expanded", "true");
+    launcher.setAttribute("aria-label", "Close chat with " + name);
+    if (!opened) {
+      opened = true;
+      greet();
+    }
+    window.setTimeout(function () {
+      if (smallScreen.matches) title.focus();
+      else input.focus();
+    }, 0);
+  }
+
+  function close() {
+    if (!isOpen) return;
+    isOpen = false;
+    panel.hidden = true;
+    root.classList.remove("sc-open");
+    launcher.setAttribute("aria-expanded", "false");
+    launcher.setAttribute("aria-label", "Open chat with " + name);
+    launcher.focus();
+  }
+
+  launcher.addEventListener("click", function () { if (isOpen) close(); else open(); });
+  closeButton.addEventListener("click", close);
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && isOpen) {
+      event.preventDefault();
+      close();
+    }
+  });
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var text = input.value.trim();
+    if (!text) return;
+    input.value = "";
+    ask(text);
+    if (!smallScreen.matches) input.focus();
+  });
+  var heroButton = document.getElementById("open-site-chat");
+  if (heroButton) heroButton.addEventListener("click", function () { open(); });
+}
+
 function showError(messages) {
   var main = document.getElementById("main");
   var list = el("ul", { class: "errors" });
@@ -534,7 +1037,7 @@ function render(prospect) {
   var name = prospect.businessName;
   var services = prospect.services;
   var servicePhrase = joinList(services);
-  var place = prospect.town + ", " + prospect.island;
+  var place = prospect.town === prospect.island ? prospect.island : prospect.town + ", " + prospect.island;
   var slug = currentSlug();
   var pageUrl = "https://dkai.io/demo/" + encodeURIComponent(slug) + "/";
   var description = prospect.liveGap
@@ -575,7 +1078,8 @@ function render(prospect) {
           el("p", { class: "disclosure", text: "Prepared by David Karle (DKAI). This is not the business's own website." }),
           el("div", { class: "cta-row" }, [
             el("a", { class: "btn btn-primary", id: "book-hero", href: BOOKING_URL, target: "_blank", rel: "noopener", text: "Book a 15-minute call" }),
-            el("a", { class: "btn btn-soft", href: prospect.quote ? "#review" : "#gap", text: prospect.quote ? "See the review" : "See the website gap" })
+            el("a", { class: "btn btn-soft", href: prospect.quote ? "#review" : "#gap", text: prospect.quote ? "See the review" : "See the website gap" }),
+            prospect.siteChat ? el("button", { class: "btn btn-soft", type: "button", id: "open-site-chat", text: "Try the business chat" }) : null
           ])
         ]),
         el("div", { class: "day" }, [
@@ -730,7 +1234,7 @@ function render(prospect) {
       ]);
 
   var demoBlocks = [];
-  if (prospect.faqs.length) {
+  if (prospect.faqs.length && !prospect.siteChat) {
     demoBlocks.push(el("div", { class: "block", id: "chat" }, [
       el("div", { class: "section-head" }, [
         el("span", { class: "eyebrow", text: "24/7 website chat" }),
@@ -814,6 +1318,7 @@ function render(prospect) {
   }
   nodes.push(hero, sheet, contact);
   document.getElementById("main").replaceChildren.apply(document.getElementById("main"), nodes);
+  if (prospect.siteChat) initSiteChat(prospect);
 }
 
 function init() {

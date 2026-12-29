@@ -1,0 +1,76 @@
+{
+  "_comment": "Real prospect page with a built-in business chat (siteChat). Facts come only from the lead row and the business's own website. No ratings, review counts, testimonials, or prices. sample is false. Leave videoUrl empty.",
+  "businessName": "Anu Air",
+  "town": "Oahu",
+  "island": "Oahu",
+  "phone": "(808) 435-2020",
+  "website": "https://anuairhawaii.com/",
+  "serviceArea": "Serves Oahu, the Big Island, Kauai and Maui.",
+  "hours": "Open daily, 8 am to 7 pm.",
+  "services": [
+    "Mini split and central AC installation",
+    "Commercial AC installation, maintenance and repairs",
+    "Maintenance and deep cleaning",
+    "Repair for most mini split and central AC brands"
+  ],
+  "details": [
+    "Family-owned company founded by two brothers born and raised in Hawaii",
+    "Licensed and insured Hawaii contractor",
+    "Installs Fujitsu, Mitsubishi and Daikin systems",
+    "Written quotes for new installs at no cost"
+  ],
+  "pain": "Estimate requests end in a callback, so a visitor waits for a phone call before getting any answer about their job.",
+  "liveGap": {
+    "summary": "The home page says \"We'll call you back to set up a visit\" for estimates, and lists a phone number and an email address.",
+    "sourceUrl": "https://anuairhawaii.com/",
+    "sourceLabel": "Anu Air website"
+  },
+  "faqs": [
+    {
+      "question": "Do you work on systems you did not install?",
+      "answer": "Yes. Our website says we maintain and repair most mini split and central AC systems.",
+      "keywords": [
+        "didn't install",
+        "did not install",
+        "other company",
+        "another company",
+        "not install"
+      ]
+    },
+    {
+      "question": "Which brands do you install?",
+      "answer": "Our website lists Fujitsu, Mitsubishi and Daikin systems.",
+      "keywords": [
+        "brand",
+        "brands",
+        "fujitsu",
+        "mitsubishi",
+        "daikin"
+      ]
+    }
+  ],
+  "intake": {
+    "heading": "Instant quote intake preview",
+    "intro": "Preview how a service request could be captured on the website. This form stays on this demo page. It does not send a message to Anu Air.",
+    "needLabel": "What do you need?",
+    "needOptions": [
+      "New mini split or central AC",
+      "Commercial AC",
+      "Maintenance or deep cleaning",
+      "AC repair",
+      "Not sure yet"
+    ],
+    "success": "Preview only. In a live setup, this request would reach Anu Air right away, including after hours."
+  },
+  "missedCall": {
+    "textBack": "Sorry we missed your call to Anu Air. Reply with what you need: new mini split or central AC, commercial AC, maintenance or deep cleaning, AC repair, or something else.",
+    "followUp": "Thanks. A live setup would pass this to the Anu Air team. This preview does not send a text or book a job."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "siteChat": {
+    "email": "hello@anuairhawaii.com",
+    "booking": "Our website says estimates for new installs are free and that we call back to set up a visit."
+  },
+  "sample": false
+}

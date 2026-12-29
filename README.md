@@ -20,7 +20,8 @@ This repository is public. A prospect's business name and review quote in `prosp
 6. Optional: add `website`, `owner`, `hours`, `serviceArea`, `locations`, `details`, `faqs`, `intake`, and `missedCall` when the page should show a 24/7 chatbot demo, missed-call text-back preview, and instant quote intake. Keep those fields limited to verified business facts.
 7. Leave `videoUrl` as an empty string to hide the video. To show one, paste a video URL and set `videoNiche` to `cleaners`, `hvac`, or `plumbers`.
 8. Do not add a link to the new page from the homepage, the nav, or a sitemap.
-9. Preview from the repo root with `python3 -m http.server 8000`, then open `http://127.0.0.1:8000/demo/<business-slug>/`.
+9. Optional built-in business chat: set `"siteChat": true` in `prospect.json` to show a floating chat launcher for that business. It answers only from that file (services, serviceArea, hours, phone, faqs, details), never states a price, and runs in the browser with no network calls. Pass an object instead of `true` to add chat-only facts: `greeting`, `emergency`, `booking`, `pricing` (a note with no prices), `email`, `address`, `contactNote`, `accent` (hex color), and `chips` (a list from `services`, `area`, `hours`, `quote`, `phone`, `emergency`, `pricing`). A page with `siteChat` should drop the HighLevel `<script>` tag from its `index.html` so only one chat shows, and the inline "Try the chatbot demo" section is hidden for it.
+10. Preview from the repo root with `python3 -m http.server 8000`, then open `http://127.0.0.1:8000/demo/<business-slug>/`.
 
 The booking button uses the same calendar link as the rest of the site.
 

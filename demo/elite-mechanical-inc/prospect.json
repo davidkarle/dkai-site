@@ -1,0 +1,95 @@
+{
+  "_comment": "Real prospect page with a built-in business chat (siteChat). Facts come only from the lead row and the business's own website. No ratings, review counts, testimonials, or prices. sample is false. Leave videoUrl empty.",
+  "businessName": "Elite Mechanical Inc",
+  "town": "Aiea",
+  "island": "Oahu",
+  "phone": "(808) 831-5050",
+  "website": "http://www.elite-mechanical.com/",
+  "serviceArea": "Serves Hawaii and the Pacific.",
+  "locations": [
+    "Office: 98-055 Kamehameha Hwy, Ste C-6, Aiea, HI 96701"
+  ],
+  "services": [
+    "Commercial HVAC construction and installation",
+    "New construction and renovation of HVAC systems",
+    "Maintenance and repair of existing HVAC systems",
+    "Chillers, cooling towers, package units, air handlers, split ACs, ductwork and exhaust fans",
+    "Fire and smoke damper service by certified technicians",
+    "Indoor air quality with UVC and ionization"
+  ],
+  "details": [
+    "Serving Hawaii since 1995",
+    "Locally owned and operated",
+    "Customers are government, institutional and commercial",
+    "Minority- and women-owned small business certified with the Department of Transportation and the Western Regional Minority Supplier Development Council",
+    "Complimentary evaluation of an existing HVAC system for enclosed office environments"
+  ],
+  "pain": "Facilities managers who need a service call or a bid have a phone number and an email address, with no request form or office hours listed.",
+  "liveGap": {
+    "summary": "The website lists one phone number, an email address, and an emergency extension. The saved copy shows no request form, no chat and no office hours.",
+    "sourceUrl": "http://www.elite-mechanical.com/",
+    "sourceLabel": "Elite Mechanical website"
+  },
+  "faqs": [
+    {
+      "question": "Do you work on fire and smoke dampers?",
+      "answer": "Yes. Our website lists certified fire and smoke damper technicians and says we are the only fire and smoke certified sheet metal contractor in the State of Hawaii.",
+      "keywords": [
+        "damper",
+        "dampers",
+        "fire",
+        "smoke",
+        "sheet metal"
+      ]
+    },
+    {
+      "question": "Who are your customers?",
+      "answer": "Our website says we provide services for government, institutional and commercial customers.",
+      "keywords": [
+        "customers",
+        "clients",
+        "government",
+        "institutional",
+        "homeowner",
+        "homeowners",
+        "home",
+        "house",
+        "residential"
+      ]
+    }
+  ],
+  "intake": {
+    "heading": "Instant quote intake preview",
+    "intro": "Preview how a service request could be captured on the website. This form stays on this demo page. It does not send a message to Elite Mechanical Inc.",
+    "needLabel": "What do you need?",
+    "needOptions": [
+      "Maintenance contract",
+      "Repair or service call",
+      "New construction or renovation",
+      "Fire and smoke dampers",
+      "Indoor air quality evaluation"
+    ],
+    "success": "Preview only. In a live setup, this request would reach Elite Mechanical Inc right away, including after hours."
+  },
+  "missedCall": {
+    "textBack": "Sorry we missed your call to Elite Mechanical Inc. Reply with what you need: maintenance contract, repair or service call, new construction or renovation, fire and smoke dampers, or something else.",
+    "followUp": "Thanks. A live setup would pass this to the Elite Mechanical Inc team. This preview does not send a text or book a job."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "siteChat": {
+    "email": "info@elite-mechanical.com",
+    "address": "98-055 Kamehameha Hwy, Ste C-6, Aiea, HI 96701",
+    "greeting": "Aloha! I'm the virtual assistant for Elite Mechanical Inc. I can answer questions about commercial, institutional and government HVAC work, the service area, and how to reach the team.",
+    "emergency": "Our website lists emergency service on extension 1 of the main line: (808) 831-5050 ext. 1",
+    "booking": "For bids, evaluations and service calls on commercial, institutional and government facilities, our website lists the main phone line and an email address.",
+    "chips": [
+      "services",
+      "area",
+      "emergency",
+      "quote",
+      "phone"
+    ]
+  },
+  "sample": false
+}

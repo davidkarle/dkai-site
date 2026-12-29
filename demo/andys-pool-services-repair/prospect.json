@@ -1,0 +1,58 @@
+{
+  "_comment": "Real prospect page with a built-in business chat (siteChat). Facts come only from the lead row and the business's own website. No ratings, review counts, testimonials, or prices. sample is false. Leave videoUrl empty.",
+  "businessName": "Andy's Pool Service",
+  "town": "Honolulu",
+  "island": "Oahu",
+  "phone": "(808) 551-9555",
+  "website": "https://andyspoolservicehawaii.com/",
+  "serviceArea": "Phone lines are listed for Kailua / Windward, East Oahu, and Kahala / Oahu.",
+  "hours": "Business hours are Monday to Sunday, open 24 hours.",
+  "locations": [
+    "Mailing address: PO Box 10730, Honolulu, HI 96816"
+  ],
+  "services": [
+    "Pool cleaning",
+    "Pool repair",
+    "Pool and spa service",
+    "Chemicals",
+    "Pool installation services",
+    "Free estimate and consultation"
+  ],
+  "details": [
+    "Serving since 1979",
+    "Call or text (808) 551-9555 to schedule a free estimate and consultation"
+  ],
+  "pain": "Four phone numbers are listed for different parts of the island, so a visitor has to pick the right line or leave a message through the form.",
+  "liveGap": {
+    "summary": "The contact page lists four phone numbers (mobile and text, Kailua / Windward, East Oahu, and Kahala / Oahu), a PO box, and a message form. The saved copy shows no chat.",
+    "sourceUrl": "https://andyspoolservicehawaii.com/contact",
+    "sourceLabel": "Andy's Pool Service contact page"
+  },
+  "intake": {
+    "heading": "Instant quote intake preview",
+    "intro": "Preview how a service request could be captured on the website. This form stays on this demo page. It does not send a message to Andy's Pool Service.",
+    "needLabel": "What do you need?",
+    "needOptions": [
+      "Pool cleaning",
+      "Pool or spa repair",
+      "Equipment installation",
+      "Free estimate and consultation",
+      "Not sure yet"
+    ],
+    "success": "Preview only. In a live setup, this request would reach Andy's Pool Service right away, including after hours."
+  },
+  "missedCall": {
+    "textBack": "Sorry we missed your call to Andy's Pool Service. Reply with what you need: pool cleaning, pool or spa repair, equipment installation, free estimate and consultation, or something else.",
+    "followUp": "Thanks. A live setup would pass this to the Andy's Pool Service team. This preview does not send a text or book a job."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "siteChat": {
+    "email": "andyspoolservice@live.com",
+    "address": "PO Box 10730, Honolulu, HI 96816",
+    "contactNote": "We also have area lines: Kailua / Windward (808) 262-0115, East Oahu (808) 394-0404, and Kahala / Oahu (808) 732-0202",
+    "emergency": "We are open 24 hours, Monday to Sunday. Call or text (808) 551-9555",
+    "booking": "Our website says to call or text (808) 551-9555 to schedule a free estimate and consultation."
+  },
+  "sample": false
+}
