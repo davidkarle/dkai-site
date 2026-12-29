@@ -1,0 +1,52 @@
+{
+  "_comment": "Real prospect page with a built-in business chat (siteChat). Facts come only from the lead row and the business's own website. No ratings, review counts, testimonials, or prices. sample is false. Leave videoUrl empty.",
+  "businessName": "Cool Breeze AC",
+  "town": "Ewa Beach",
+  "island": "Oahu",
+  "phone": "(808) 436-4342",
+  "website": "http://www.coolbreezeacservices.com/",
+  "serviceArea": "Based in Ewa Beach. The website does not list other neighborhoods, so call (808) 436-4342 to confirm your address.",
+  "hours": "Monday to Saturday, 8 AM to 6 PM. Sunday is closed for regular service. 24/7 emergency service only.",
+  "services": [
+    "Residential AC installation: split and central systems",
+    "Routine maintenance and tune-ups",
+    "24/7 emergency repairs",
+    "Indoor air quality: filtration upgrades and treatments"
+  ],
+  "details": [
+    "Family-owned, based in Ewa Beach",
+    "Installs Bosch inverter units backed by manufacturer warranty"
+  ],
+  "pain": "After 6 PM and on Sundays, the only option the website lists is emergency service, so a non-urgent question waits for the next open day unless the visitor books online.",
+  "liveGap": {
+    "summary": "The website lists regular hours of Monday to Saturday, 8 AM to 6 PM, with Sunday closed for regular service and 24/7 emergency service only.",
+    "sourceUrl": "http://www.coolbreezeacservices.com/",
+    "sourceLabel": "Cool Breeze AC website"
+  },
+  "intake": {
+    "heading": "Instant quote intake preview",
+    "intro": "Preview how a service request could be captured on the website. This form stays on this demo page. It does not send a message to Cool Breeze AC.",
+    "needLabel": "What do you need?",
+    "needOptions": [
+      "AC installation",
+      "Maintenance or tune-up",
+      "Emergency repair",
+      "Indoor air quality",
+      "Not sure yet"
+    ],
+    "success": "Preview only. In a live setup, this request would reach Cool Breeze AC right away, including after hours."
+  },
+  "missedCall": {
+    "textBack": "Sorry we missed your call to Cool Breeze AC. Reply with what you need: AC installation, maintenance or tune-up, emergency repair, indoor air quality, or something else.",
+    "followUp": "Thanks. A live setup would pass this to the Cool Breeze AC team. This preview does not send a text or book a job."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "siteChat": {
+    "email": "office@coolbreezeacservices.com",
+    "emergency": "The website lists 24/7 emergency service only, including Sundays. Call (808) 436-4342",
+    "booking": "Their website has a Schedule Now button for booking a visit online.",
+    "pricing": "Their website says most estimates are given during business hours"
+  },
+  "sample": false
+}

@@ -1,0 +1,47 @@
+{
+  "_comment": "Real prospect page with a built-in business chat (siteChat). Facts come only from the lead row and the business's own website. No ratings, review counts, testimonials, or prices. sample is false. Leave videoUrl empty.",
+  "businessName": "East Oahu Pools",
+  "town": "Honolulu",
+  "island": "Oahu",
+  "phone": "(808) 699-6792",
+  "website": "https://eastoahupools.com/",
+  "serviceArea": "Covers East Oahu, from Hawaii Kai to Kahala.",
+  "services": [
+    "Weekly pool cleaning: skimming, wall brushing, basket emptying and vacuuming",
+    "Water testing by certified pool operators",
+    "Equipment service, repair and replacement"
+  ],
+  "details": [
+    "Family-owned, providing pool cleaning since 2018",
+    "Licensed and insured"
+  ],
+  "pain": "No hours are listed next to the contact form, so a visitor does not know when the form or the phone gets answered.",
+  "liveGap": {
+    "summary": "The website has a contact form with name, email, subject and message fields, and a phone number. It lists no hours, and the saved copy shows no chat.",
+    "sourceUrl": "https://eastoahupools.com/",
+    "sourceLabel": "East Oahu Pools website"
+  },
+  "intake": {
+    "heading": "Instant quote intake preview",
+    "intro": "Preview how a service request could be captured on the website. This form stays on this demo page. It does not send a message to East Oahu Pools.",
+    "needLabel": "What do you need?",
+    "needOptions": [
+      "Weekly pool cleaning",
+      "Water testing",
+      "Equipment repair or replacement",
+      "Not sure yet"
+    ],
+    "success": "Preview only. In a live setup, this request would reach East Oahu Pools right away, including after hours."
+  },
+  "missedCall": {
+    "textBack": "Sorry we missed your call to East Oahu Pools. Reply with what you need: weekly pool cleaning, water testing, equipment repair or replacement, or something else.",
+    "followUp": "Thanks. A live setup would pass this to the East Oahu Pools team. This preview does not send a text or book a job."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "siteChat": {
+    "email": "erikrutka@gmail.com",
+    "booking": "Their website has a contact form and a phone number."
+  },
+  "sample": false
+}

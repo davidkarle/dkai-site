@@ -1,0 +1,54 @@
+{
+  "_comment": "Real prospect page with a built-in business chat (siteChat). Facts come only from the lead row and the business's own website. No ratings, review counts, testimonials, or prices. sample is false. Leave videoUrl empty.",
+  "businessName": "Your Pool Hawaii",
+  "town": "Kailua",
+  "island": "Oahu",
+  "phone": "(808) 462-3535",
+  "website": "https://yourpoolhawaii.com/",
+  "serviceArea": "Serves Kailua, Kaneohe, Diamond Head, Kahala, Hawaii Kai, Honolulu, Pearl City and Aiea.",
+  "hours": "Monday to Saturday, 9am to 5pm. Closed Sunday.",
+  "services": [
+    "Repairs and installation",
+    "Professional weekly maintenance service",
+    "Commercial and residential pool service",
+    "Equipment and automation upgrades",
+    "Salt system conversion",
+    "Pentair warranty services",
+    "Free estimates"
+  ],
+  "details": [
+    "Locally owned and operated",
+    "Call or text (808) 462-3535",
+    "Certified Pool Operator and Certified Pool Inspector credentials are listed on the website"
+  ],
+  "pain": "Posted hours end at 5pm and Sunday is closed, so a visitor with an after-hours question waits for the next open day or fills out the estimate form.",
+  "liveGap": {
+    "summary": "The website lists Monday to Saturday, 9am to 5pm, with Sunday closed. The estimate form says it gets a same day response.",
+    "sourceUrl": "https://yourpoolhawaii.com/",
+    "sourceLabel": "Your Pool Hawaii website"
+  },
+  "intake": {
+    "heading": "Instant quote intake preview",
+    "intro": "Preview how a service request could be captured on the website. This form stays on this demo page. It does not send a message to Your Pool Hawaii.",
+    "needLabel": "What do you need?",
+    "needOptions": [
+      "Weekly maintenance",
+      "One-time maintenance",
+      "Repairs or installation",
+      "Equipment or automation upgrade",
+      "Salt system conversion"
+    ],
+    "success": "Preview only. In a live setup, this request would reach Your Pool Hawaii right away, including after hours."
+  },
+  "missedCall": {
+    "textBack": "Sorry we missed your call to Your Pool Hawaii. Reply with what you need: weekly maintenance, one-time maintenance, repairs or installation, equipment or automation upgrade, or something else.",
+    "followUp": "Thanks. A live setup would pass this to the Your Pool Hawaii team. This preview does not send a text or book a job."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "siteChat": {
+    "email": "service@yourpoolhawaii.com",
+    "booking": "Their website has a Get a Free Estimate form and says the team responds the same day."
+  },
+  "sample": false
+}

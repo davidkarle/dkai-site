@@ -1,0 +1,72 @@
+{
+  "_comment": "Real prospect page with a built-in business chat (siteChat). Facts come only from the lead row and the business's own website. No ratings, review counts, testimonials, or prices. sample is false. Leave videoUrl empty.",
+  "businessName": "Natural Salt Pools LLC",
+  "town": "Kailua",
+  "island": "Oahu",
+  "phone": "(808) 255-7665",
+  "website": "https://naturalsaltpools.com/",
+  "serviceArea": "Serves Oahu, including Aiea, Ewa Beach, Fort Shafter, Haleiwa, Hauula, Honolulu, Kaaawa, Kahuku and Kailua. The website's list continues under More Areas.",
+  "locations": [
+    "Kailua, HI 96734"
+  ],
+  "services": [
+    "Residential pool services",
+    "Commercial pool services",
+    "Weekly pool service",
+    "Salt systems",
+    "Pool automation systems",
+    "Solar heating for your pool",
+    "Pool tile and services",
+    "Equipment sales and repair",
+    "Pool repair and restoration",
+    "Pool resurfacing"
+  ],
+  "details": [
+    "Licensed and insured swimming pool contractor",
+    "Does not upsell, and fixes before recommending a replacement when possible"
+  ],
+  "pain": "The booking page offers four service choices and none of them is weekly pool service or a general question.",
+  "liveGap": {
+    "summary": "The booking page lets a visitor pick a time slot and one of four services: resurfacing, pool tiles, equipment sales and repair, or pool repair and restoration. It lists no choice for weekly pool service or a general question.",
+    "sourceUrl": "https://naturalsaltpools.com/booking/",
+    "sourceLabel": "Natural Salt Pools booking page"
+  },
+  "faqs": [
+    {
+      "question": "What does weekly pool service include?",
+      "answer": "The website describes weekly service as six major steps, with 4 to 5 stops a month, and says the team emails you pictures and statistics of your pool.",
+      "keywords": [
+        "weekly",
+        "weekly service",
+        "what is included",
+        "included",
+        "include"
+      ]
+    }
+  ],
+  "intake": {
+    "heading": "Instant quote intake preview",
+    "intro": "Preview how a service request could be captured on the website. This form stays on this demo page. It does not send a message to Natural Salt Pools LLC.",
+    "needLabel": "What do you need?",
+    "needOptions": [
+      "Weekly pool service",
+      "Pool repair and restoration",
+      "Resurfacing",
+      "Pool tile",
+      "Equipment sales or repair"
+    ],
+    "success": "Preview only. In a live setup, this request would reach Natural Salt Pools LLC right away, including after hours."
+  },
+  "missedCall": {
+    "textBack": "Sorry we missed your call to Natural Salt Pools LLC. Reply with what you need: weekly pool service, pool repair and restoration, resurfacing, pool tile, or something else.",
+    "followUp": "Thanks. A live setup would pass this to the Natural Salt Pools LLC team. This preview does not send a text or book a job."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "siteChat": {
+    "email": "nspcurtis@gmail.com",
+    "booking": "Their website has a Book An Appointment page where you pick a service and a time slot.",
+    "pricing": "Their website describes weekly pool service plans, and the team can go over the plan that fits your pool"
+  },
+  "sample": false
+}
