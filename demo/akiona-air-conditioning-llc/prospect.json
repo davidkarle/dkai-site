@@ -31,7 +31,7 @@
   "faqs": [
     {
       "question": "What payment options do you accept?",
-      "answer": "The website says Akiona accepts all major credit cards, debit cards, checks and cash, plus select financing for qualifying customers.",
+      "answer": "Our website says we accept all major credit cards, debit cards, checks and cash, plus select financing for qualifying customers.",
       "keywords": [
         "payment",
         "pay",
@@ -45,7 +45,7 @@
     },
     {
       "question": "How often should I service my AC unit?",
-      "answer": "The website says residential systems should be serviced by a professional once or twice a year, and commercial systems quarterly or semi-annually depending on the equipment and use. The team gives a tailored plan after an initial inspection.",
+      "answer": "Our website says residential systems should be serviced by a professional once or twice a year, and commercial systems quarterly or semi-annually depending on the equipment and use. We give a tailored plan after an initial inspection.",
       "keywords": [
         "how often",
         "often",
@@ -76,7 +76,7 @@
   "siteChat": {
     "email": "service@akionaac.com",
     "address": "47-493 Waipua Place, Kaneohe, HI 96744",
-    "booking": "Their website has a Request a Service form, and estimates are free for new installations and replacement systems."
+    "booking": "Our website has a Request a Service form, and estimates are free for new installations and replacement systems."
   },
   "sample": false
 }

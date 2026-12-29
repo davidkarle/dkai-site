@@ -28,7 +28,7 @@
   "faqs": [
     {
       "question": "Do you work on systems you did not install?",
-      "answer": "Yes. The website says Anu Air maintains and repairs most mini split and central AC systems.",
+      "answer": "Yes. Our website says we maintain and repair most mini split and central AC systems.",
       "keywords": [
         "didn't install",
         "did not install",
@@ -39,7 +39,7 @@
     },
     {
       "question": "Which brands do you install?",
-      "answer": "The website lists Fujitsu, Mitsubishi and Daikin systems.",
+      "answer": "Our website lists Fujitsu, Mitsubishi and Daikin systems.",
       "keywords": [
         "brand",
         "brands",
@@ -70,7 +70,7 @@
   "videoNiche": "",
   "siteChat": {
     "email": "hello@anuairhawaii.com",
-    "booking": "Their website says estimates for new installs are free and that the team calls back to set up a visit."
+    "booking": "Our website says estimates for new installs are free and that we call back to set up a visit."
   },
   "sample": false
 }

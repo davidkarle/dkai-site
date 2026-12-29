@@ -6,7 +6,7 @@
   "phone": "(808) 276-0860",
   "website": "https://www.hawaiiairexperts.com/",
   "serviceArea": "Serves Honolulu, Pearl City, Aiea, Kailua, Kaneohe, Mililani, Waipahu, Ewa Beach, Kapolei, Hawaii Kai, Manoa, Waikiki, and surrounding neighborhoods.",
-  "hours": "Monday to Saturday, 7am to 7pm. The website also lists an emergency line that is open 24/7.",
+  "hours": "Monday to Saturday, 7am to 7pm. An emergency line is open 24/7.",
   "services": [
     "Air conditioning installation",
     "Air conditioning repair",
@@ -28,7 +28,7 @@
   "faqs": [
     {
       "question": "What brands do you work on?",
-      "answer": "The website says Hawaii Air Experts works on every major brand.",
+      "answer": "Our website says we work on every major brand.",
       "keywords": [
         "brand",
         "brands",
@@ -58,9 +58,9 @@
   "siteChat": {
     "email": "Will@hawaiiairexperts.com",
     "address": "Honolulu, HI 96818",
-    "emergency": "The website lists a 24/7 emergency line. Call (808) 276-0860",
-    "booking": "Their website has a service request form that it says is answered within 2 business hours.",
-    "pricing": "Their website says you get a plain-language estimate in writing before work starts"
+    "emergency": "Our website lists a 24/7 emergency line. Call (808) 276-0860",
+    "booking": "Our website has a service request form that it says is answered within 2 business hours.",
+    "pricing": "Our website says you get a plain-language estimate in writing before work starts"
   },
   "sample": false
 }

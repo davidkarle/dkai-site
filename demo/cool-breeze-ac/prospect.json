@@ -5,7 +5,7 @@
   "island": "Oahu",
   "phone": "(808) 436-4342",
   "website": "http://www.coolbreezeacservices.com/",
-  "serviceArea": "Based in Ewa Beach. The website does not list other neighborhoods, so call (808) 436-4342 to confirm your address.",
+  "serviceArea": "Based in Ewa Beach. Other neighborhoods are not listed, so call (808) 436-4342 to confirm your address.",
   "hours": "Monday to Saturday, 8 AM to 6 PM. Sunday is closed for regular service. 24/7 emergency service only.",
   "services": [
     "Residential AC installation: split and central systems",
@@ -44,9 +44,9 @@
   "videoNiche": "",
   "siteChat": {
     "email": "office@coolbreezeacservices.com",
-    "emergency": "The website lists 24/7 emergency service only, including Sundays. Call (808) 436-4342",
-    "booking": "Their website has a Schedule Now button for booking a visit online.",
-    "pricing": "Their website says most estimates are given during business hours"
+    "emergency": "Our website lists 24/7 emergency service only, including Sundays. Call (808) 436-4342",
+    "booking": "Our website has a Schedule Now button for booking a visit online.",
+    "pricing": "Our website says most estimates are given during business hours"
   },
   "sample": false
 }

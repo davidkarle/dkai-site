@@ -33,7 +33,7 @@
   "faqs": [
     {
       "question": "What payment methods do you accept?",
-      "answer": "The website says M & M accepts major credit cards and checks.",
+      "answer": "Our website says we accept major credit cards and checks.",
       "keywords": [
         "payment",
         "pay",
@@ -66,7 +66,7 @@
   "siteChat": {
     "email": "mnmpoolservices@gmail.com",
     "address": "4348 Waialae Ave #914, Honolulu, HI 96816",
-    "booking": "Their website has a contact form, a phone number and an email address."
+    "booking": "Our website has a contact form, a phone number and an email address."
   },
   "sample": false
 }

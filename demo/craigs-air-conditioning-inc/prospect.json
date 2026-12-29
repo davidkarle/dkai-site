@@ -31,7 +31,7 @@
   "faqs": [
     {
       "question": "Do you service window units?",
-      "answer": "No. The website says Craig's does not service or repair window units.",
+      "answer": "No. Our website says we do not service or repair window units.",
       "keywords": [
         "window unit",
         "window units",
@@ -41,7 +41,7 @@
     },
     {
       "question": "What systems do you service?",
-      "answer": "Craig's services zoned units like mini and multi-splits, and central systems of any brand or size. The website notes that some brands may not qualify because of certification restrictions.",
+      "answer": "We service zoned units like mini and multi-splits, and central systems of any brand or size. Our website notes that some brands may not qualify because of certification restrictions.",
       "keywords": [
         "what systems",
         "which systems",
@@ -55,7 +55,7 @@
     },
     {
       "question": "Do you offer rebates?",
-      "answer": "Craig's is a Hawaii Energy Clean Energy Ally contractor, and the website says many systems it installs qualify for rebates, as do maintenance and repair services. The website has a Hawaii Energy Rebates page.",
+      "answer": "We are a Hawaii Energy Clean Energy Ally contractor, and our website says many systems we install qualify for rebates, as do maintenance and repair services. Our website has a Hawaii Energy Rebates page.",
       "keywords": [
         "rebate",
         "rebates",
@@ -65,7 +65,7 @@
     },
     {
       "question": "What maintenance plans do you offer?",
-      "answer": "The website describes customizable year-round plans. A popular choice is a semi-annual to quarterly plan that includes one chemical cleaning and routine maintenance checks.",
+      "answer": "Our website describes customizable year-round plans. A popular choice is a semi-annual to quarterly plan that includes one chemical cleaning and routine maintenance checks.",
       "keywords": [
         "maintenance plan",
         "maintenance plans",
@@ -98,7 +98,7 @@
   "siteChat": {
     "email": "service@craigsair.com",
     "address": "2110 Lauwiliwili St. Unit 103H, Kapolei, HI 96707",
-    "booking": "Their website lists free estimates on new installations."
+    "booking": "Our website lists free estimates on new installations."
   },
   "sample": false
 }

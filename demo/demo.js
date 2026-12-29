@@ -700,44 +700,44 @@ function chatAnswer(prospect, intent) {
   var name = prospect.businessName;
   var phone = prospect.phone;
   var sc = prospect.siteChat;
-  var confirmByPhone = "The team can confirm that by phone at " + phone + ".";
+  var confirmByPhone = "Our team can confirm that by phone at " + phone + ".";
   switch (intent.id) {
     case "greeting":
       return { text: "Aloha! How can I help? Tap a question below or type your own." };
     case "thanks":
       return { text: "You are welcome. Mahalo for stopping by. Anything else I can help with?" };
     case "bye":
-      return { text: "A hui hou! If you need the team, call " + phone + " any time." };
+      return { text: "A hui hou! If you need our team, call " + phone + " any time." };
     case "services":
       if (intent.serviceHit) {
-        return { text: "That looks like this item on their list: " + intent.serviceHit + ".\nThe full list:\n" + bulletList(prospect.services) + "\nFor details on a specific job, " + confirmByPhone.charAt(0).toLowerCase() + confirmByPhone.slice(1) };
+        return { text: "That looks like this item on our list: " + intent.serviceHit + ".\nThe full list:\n" + bulletList(prospect.services) + "\nFor details on a specific job, " + confirmByPhone.charAt(0).toLowerCase() + confirmByPhone.slice(1) };
       }
-      return { text: "Here is what " + name + " lists on its website:\n" + bulletList(prospect.services) };
+      return { text: (prospect.website ? "Here is what we offer:\n" : "Here is what we do:\n") + bulletList(prospect.services) };
     case "area":
       if (prospect.serviceArea) {
-        return { text: endSentence(prospect.serviceArea) + (sc.address ? " The address on their website is " + sc.address + "." : "") };
+        return { text: endSentence(prospect.serviceArea) + (sc.address ? " Our address is " + sc.address + "." : "") };
       }
-      return { text: name + " is based in " + prospect.town + ". I do not have a neighborhood list, but the team can confirm coverage by phone at " + phone + "." };
+      return { text: "We are based " + (prospect.town === prospect.island ? "on " : "in ") + prospect.town + ". I do not have a neighborhood list, but our team can confirm coverage by phone at " + phone + "." };
     case "hours":
       if (prospect.hours) return { text: endSentence(prospect.hours) };
-      return { text: "I do not have posted hours for " + chatName(name) + " " + confirmByPhone };
+      return { text: "I do not have posted hours to share. " + confirmByPhone };
     case "emergency":
       if (sc.emergency) return { text: endSentence(sc.emergency) };
-      return { text: "I do not have after-hours or emergency details for " + chatName(name) + " " + confirmByPhone };
+      return { text: "I do not have after-hours or emergency details to share. " + confirmByPhone };
     case "pricing":
       return {
-        text: "Pricing depends on the job. The team quotes after they learn what you need." + (sc.pricing ? " " + endSentence(sc.pricing) : "") + " Want to leave your name and number?",
+        text: "Pricing depends on the job. We quote after we learn what you need." + (sc.pricing ? " " + endSentence(sc.pricing) : "") + " Want to leave your name and number?",
         quick: [{ label: "Leave my number", action: "form" }]
       };
     case "quote":
       return {
-        text: "Happy to help with that. " + (sc.booking ? endSentence(sc.booking) + " " : "") + "Leave your name, number, and what you need, and the team can follow up.",
+        text: "Happy to help with that. " + (sc.booking ? endSentence(sc.booking) + " " : "") + "Leave your name, number, and what you need, and our team can follow up.",
         form: true
       };
     case "callback":
-      return { text: "Sure. Leave your name, number, and your question below so the team knows how to help.", form: true };
+      return { text: "Sure. Leave your name, number, and your question below so our team knows how to help.", form: true };
     case "phone": {
-      var line = "You can call " + name + " at " + phone + ".";
+      var line = "You can call us at " + phone + ".";
       if (sc.email) line += " Email: " + sc.email + ".";
       if (sc.contactNote) line += " " + endSentence(sc.contactNote);
       return { text: line };
@@ -1037,7 +1037,7 @@ function render(prospect) {
   var name = prospect.businessName;
   var services = prospect.services;
   var servicePhrase = joinList(services);
-  var place = prospect.town + ", " + prospect.island;
+  var place = prospect.town === prospect.island ? prospect.island : prospect.town + ", " + prospect.island;
   var slug = currentSlug();
   var pageUrl = "https://dkai.io/demo/" + encodeURIComponent(slug) + "/";
   var description = prospect.liveGap

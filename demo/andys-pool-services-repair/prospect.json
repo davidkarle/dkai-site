@@ -5,8 +5,8 @@
   "island": "Oahu",
   "phone": "(808) 551-9555",
   "website": "https://andyspoolservicehawaii.com/",
-  "serviceArea": "The website lists phone lines for Kailua / Windward, East Oahu, and Kahala / Oahu.",
-  "hours": "The website lists business hours as Monday to Sunday, open 24 hours.",
+  "serviceArea": "Phone lines are listed for Kailua / Windward, East Oahu, and Kahala / Oahu.",
+  "hours": "Business hours are Monday to Sunday, open 24 hours.",
   "locations": [
     "Mailing address: PO Box 10730, Honolulu, HI 96816"
   ],
@@ -50,9 +50,9 @@
   "siteChat": {
     "email": "andyspoolservice@live.com",
     "address": "PO Box 10730, Honolulu, HI 96816",
-    "contactNote": "The website also lists area lines: Kailua / Windward (808) 262-0115, East Oahu (808) 394-0404, and Kahala / Oahu (808) 732-0202",
-    "emergency": "The website lists business hours as open 24 hours, Monday to Sunday. Call or text (808) 551-9555",
-    "booking": "Their website says to call or text (808) 551-9555 to schedule a free estimate and consultation."
+    "contactNote": "We also have area lines: Kailua / Windward (808) 262-0115, East Oahu (808) 394-0404, and Kahala / Oahu (808) 732-0202",
+    "emergency": "We are open 24 hours, Monday to Sunday. Call or text (808) 551-9555",
+    "booking": "Our website says to call or text (808) 551-9555 to schedule a free estimate and consultation."
   },
   "sample": false
 }

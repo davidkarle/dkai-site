@@ -21,9 +21,9 @@
     "15 years of experience in Hawaii",
     "Serves homes and businesses"
   ],
-  "pain": "The website points visitors to a phone call or an email, and the only office hours listed are weekdays until 4:30pm.",
+  "pain": "The contact form, phone line and email are the only ways in, office hours end at 4:30pm on weekdays, and there is no chat, so an after-hours question gets no instant answer.",
   "liveGap": {
-    "summary": "The contact page lists a phone number, an email address, and office hours of Monday to Friday, 8:30am to 4:30pm. The saved copy shows no chat and no quote form.",
+    "summary": "The contact page has a contact form (name, email, project type, project budget and message), a phone number and an email address. Office hours are Monday to Friday, 8:30am to 4:30pm. The page has no chat.",
     "sourceUrl": "https://pristineairconditioning.com/contact/",
     "sourceLabel": "Pristine AC contact page"
   },
@@ -49,7 +49,7 @@
   "siteChat": {
     "email": "pristineairhawaii@gmail.com",
     "address": "2045 Lauwiliwili St., Ste. 1102, Kapolei, HI 96707",
-    "booking": "Their website lists a phone number and an email address for new installs and service."
+    "booking": "Our website has a contact form for new installs and service, and you can also call or email us."
   },
   "sample": false
 }

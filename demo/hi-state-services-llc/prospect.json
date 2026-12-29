@@ -5,7 +5,7 @@
   "island": "Oahu",
   "phone": "(808) 741-8252",
   "website": "http://www.histateservices.com/",
-  "hours": "The website lists every day of the week as open and does not post times.",
+  "hours": "Every day of the week is listed as open, with no times posted.",
   "locations": [
     "Office: 94-356 Uke'e Street Suite C, Waipahu, HI 96797"
   ],
@@ -50,7 +50,7 @@
   "siteChat": {
     "email": "histateservices@gmail.com",
     "address": "94-356 Uke'e Street Suite C, Waipahu, HI 96797",
-    "booking": "Their website lists free estimates for new equipment and replacements, and asks you to call for a custom service quote."
+    "booking": "Our website lists free estimates for new equipment and replacements, and asks you to call for a custom service quote."
   },
   "sample": false
 }
