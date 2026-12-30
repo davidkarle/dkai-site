@@ -1,0 +1,179 @@
+{
+  "_comment": "Real prospect page with a built-in business chat (siteChat). Facts come only from the lead row and the business's own website. No ratings, review counts, testimonials, or prices. sample is false. Leave videoUrl empty.",
+  "businessName": "Advanced Electrical Solutions",
+  "town": "Kapaa",
+  "island": "Kauai",
+  "phone": "(808) 652-6106",
+  "website": "https://advancedelectricalkauai.com/",
+  "owner": "Owner: John Dreisch",
+  "serviceArea": "Serves commercial, residential and industrial customers on Kauai.",
+  "hours": "Monday to Friday, 7 am to 4 pm.",
+  "services": [
+    "Commercial and industrial electrical work",
+    "Residential electrical work",
+    "Generators, including the G2 generator maintenance package",
+    "Green energy conservation work",
+    "Electrical inspections for homes and businesses",
+    "Emergency electrical service"
+  ],
+  "details": [
+    "Office phone is (808) 823-9699 and cell is (808) 652-6106",
+    "Mailing address is P.O. Box 250, Kapaa, HI 96746",
+    "Fully licensed and insured, with Electrical Contractor, Master Electrician and RME licenses held in the owner's name",
+    "Our website says we have over 30 years of experience on Kauai and a lifetime warranty",
+    "The G2 generator maintenance package has been a popular Kauai choice since 2008",
+    "We buy supplies and materials on-island from local supply houses",
+    "Inspections cover every switch, plug, fan, a/c unit, pump, transformer and panel"
+  ],
+  "pain": "A visitor who wants electrical work on Kauai has to call or email, because the site has no chat or online quote form.",
+  "liveGap": {
+    "summary": "The contact page lists phone numbers and email addresses only. It has no contact form, online quote form, or chat widget.",
+    "sourceUrl": "https://advancedelectricalkauai.com/contact-us/",
+    "sourceLabel": "Advanced Electrical Solutions contact page"
+  },
+  "faqs": [
+    {
+      "question": "Are you licensed and insured?",
+      "answer": "Yes. Our website says we are fully licensed and insured under Hawaii and Kauai requirements. We hold Electrical Contractor, Master Electrician and RME licenses, and we carry workers' compensation, general liability, umbrella liability and automobile insurance.",
+      "keywords": [
+        "licensed",
+        "license",
+        "licence",
+        "insured",
+        "insurance",
+        "master electrician",
+        "rme",
+        "qualified",
+        "credentials"
+      ]
+    },
+    {
+      "question": "Do you do commercial and industrial work?",
+      "answer": "Yes. Our website says we serve the commercial, residential and industrial electrical markets on Kauai, and that our electricians have extensive commercial and industrial experience.",
+      "keywords": [
+        "commercial",
+        "industrial",
+        "business",
+        "residential",
+        "home",
+        "house",
+        "building"
+      ]
+    },
+    {
+      "question": "Do you service generators?",
+      "answer": "Yes. Our website says our G2 generator maintenance package has been one of Kauai's most popular choices since 2008.",
+      "keywords": [
+        "generator",
+        "generators",
+        "g2",
+        "standby",
+        "backup",
+        "maintenance package"
+      ]
+    },
+    {
+      "question": "Do you offer electrical inspections?",
+      "answer": "Yes, for homes and places of business. Our website says an inspection means pulling every switch and plug out of the wall and visually inspecting the wiring and terminations. Fans, a/c units, pumps, transformers, panels and other electrical equipment are tested and inspected.",
+      "keywords": [
+        "inspection",
+        "inspections",
+        "inspect",
+        "safety",
+        "wiring",
+        "panel",
+        "test"
+      ]
+    },
+    {
+      "question": "Is there a warranty on your work?",
+      "answer": "Our website says our work is backed by a lifetime warranty. Please call to confirm what it covers for your job.",
+      "keywords": [
+        "warranty",
+        "guarantee",
+        "guaranteed",
+        "lifetime",
+        "covered"
+      ]
+    },
+    {
+      "question": "Who owns the company and how long have you been working?",
+      "answer": "Our website says the owner, John Dreisch, ran a successful electrical contractor company in the Baltimore and Washington area before moving to Kauai and starting this one. The site cites 34 years in electrical contracting and over 30 years of experience on Kauai.",
+      "keywords": [
+        "owner",
+        "john",
+        "dreisch",
+        "who owns",
+        "history",
+        "years",
+        "experience",
+        "how long",
+        "about"
+      ]
+    },
+    {
+      "question": "Where do you buy your materials?",
+      "answer": "Our website says we keep supply and material purchases on-island by using local supply houses.",
+      "keywords": [
+        "supplies",
+        "supplier",
+        "suppliers",
+        "materials",
+        "local",
+        "on-island",
+        "parts"
+      ]
+    },
+    {
+      "question": "What is your mailing address?",
+      "answer": "P.O. Box 250, Kapaa, HI 96746. Our office phone is (808) 823-9699 and our cell is (808) 652-6106.",
+      "keywords": [
+        "address",
+        "mailing",
+        "po box",
+        "p.o. box",
+        "mail",
+        "office",
+        "where are you",
+        "located",
+        "location"
+      ]
+    }
+  ],
+  "intake": {
+    "heading": "Instant quote intake preview",
+    "intro": "Preview how a service request could be captured on the website. This form stays on this demo page. It does not send a message to Advanced Electrical Solutions.",
+    "needLabel": "What do you need?",
+    "needOptions": [
+      "Commercial or industrial electrical work",
+      "Residential electrical work",
+      "Generator service",
+      "Electrical inspection",
+      "Emergency service",
+      "Not sure yet"
+    ],
+    "success": "Preview only. In a live setup, this request would reach Advanced Electrical Solutions right away, including after hours."
+  },
+  "missedCall": {
+    "textBack": "Sorry we missed your call to Advanced Electrical Solutions. Reply with what you need: commercial or industrial work, residential work, a generator, an inspection, or something else.",
+    "followUp": "Thanks. A live setup would pass this to the Advanced Electrical Solutions team. This preview does not send a text or book a job."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "siteChat": {
+    "email": "john@aeskauai.com",
+    "address": "P.O. Box 250, Kapaa, HI 96746",
+    "emergency": "Our website says we deliver emergency service of all kinds, any time of day. Please call (808) 652-6106.",
+    "booking": "Our website lists phone numbers and email for contact. Leave your name and number here and the team can follow up.",
+    "contactNote": "Our office phone is (808) 823-9699.",
+    "chips": [
+      "services",
+      "area",
+      "hours",
+      "emergency",
+      "quote",
+      "phone"
+    ]
+  },
+  "sample": false
+}

@@ -1,0 +1,206 @@
+{
+  "_comment": "Real prospect page with a built-in business chat (siteChat). Facts come only from the lead row and the business's own website. No ratings, review counts, testimonials, or prices. sample is false. Leave videoUrl empty.",
+  "businessName": "KFG Properties",
+  "town": "Pearl City",
+  "island": "Oahu",
+  "phone": "(808) 456-8188",
+  "website": "https://www.kfgpropertiesinc.com/",
+  "owner": "President: Buddy Gendrano",
+  "serviceArea": "Serves Honolulu, Hawaii Kai, Makiki, Ewa Beach, Kaneohe, Mililani, Waianae, Aiea, Kalihi, Moilili, Kailua, Kapolei, Wahiawa and Waipahu.",
+  "locations": [
+    "909 Lehua Ave, 2nd Flr, Pearl City, HI 96782"
+  ],
+  "services": [
+    "Property management",
+    "Residential and commercial sales",
+    "Investment property",
+    "1031 exchanges",
+    "Leasing",
+    "Tenant screening and rent collection for managed properties",
+    "Maintenance coordination and 24-hour emergency service"
+  ],
+  "details": [
+    "Full service, family-run, boutique real estate brokerage",
+    "Our website says the company started in 1975 and became KFG Properties, Inc. in 2003",
+    "Phone (808) 456-8188, fax (808) 454-2422, email rent@kfgpropertiesinc.com",
+    "Owner statements are available online through an owner portal",
+    "Uses AppFolio Property Manager for online listings, applications, rent payments and work orders",
+    "Rent is collected into a client trust account that is subject to periodic auditing",
+    "An interior survey of each managed property is done every six months, with a copy going to the owner"
+  ],
+  "pain": "A property owner who wants to talk about management is asked to call, and the website has no inquiry form or chat on the owners page.",
+  "liveGap": {
+    "summary": "The owners page invites prospective property owners to call (808) 456-8188 to discuss management services. The owners page has no inquiry form, and the home, owners and contact pages have no chat widget. A general contact form is on the separate contact page.",
+    "sourceUrl": "https://www.kfgpropertiesinc.com/owners",
+    "sourceLabel": "KFG Properties owners page"
+  },
+  "faqs": [
+    {
+      "question": "What does property management include?",
+      "answer": "Our website lists rental applications and landlord/tenant paperwork, handling tenant problems, full accounting of deposits, bids before excessive expenses, timely maintenance, tenant screening, detailed monthly statements and 24-hour emergency service.",
+      "keywords": [
+        "property management",
+        "manage",
+        "management",
+        "managed",
+        "landlord",
+        "what do you do",
+        "include",
+        "included"
+      ]
+    },
+    {
+      "question": "Can owners see their statements online?",
+      "answer": "Yes. Our website says owner statements are available through an online owner portal, any time and from anywhere with an internet connection. You enter your email address and we send a single-use link to view your statements.",
+      "keywords": [
+        "statement",
+        "statements",
+        "owner portal",
+        "portal",
+        "login",
+        "log in",
+        "online",
+        "report",
+        "reports"
+      ]
+    },
+    {
+      "question": "How is tenant rent handled?",
+      "answer": "Our website says all collected rent and deposits are kept in a client's trust account that is subject to periodic auditing. Residents can pay online by cash, e-check or credit card.",
+      "keywords": [
+        "rent",
+        "deposit",
+        "deposits",
+        "trust account",
+        "pay",
+        "payment",
+        "paid",
+        "disburse",
+        "disbursement"
+      ]
+    },
+    {
+      "question": "How do you screen tenants?",
+      "answer": "Our website says screening includes standard background and credit checks along with past rent payment history, and can be completed in minutes. Applicants can apply from their smartphones.",
+      "keywords": [
+        "screen",
+        "screening",
+        "tenant",
+        "tenants",
+        "applicant",
+        "application",
+        "apply",
+        "background",
+        "credit check"
+      ]
+    },
+    {
+      "question": "How do I report a maintenance problem?",
+      "answer": "Our website has a maintenance request button on the home page. It also says we respond to maintenance emergencies any time day or night and provide 24-hour emergency service.",
+      "keywords": [
+        "maintenance",
+        "repair",
+        "fix",
+        "broken",
+        "leak",
+        "work order",
+        "request",
+        "emergency"
+      ]
+    },
+    {
+      "question": "Can residents pay rent online?",
+      "answer": "Yes. Our website has a Pay Rent Online button on the home page, and says residents can pay by cash, e-check or credit card.",
+      "keywords": [
+        "pay rent",
+        "rent online",
+        "online payment",
+        "e-check",
+        "echeck",
+        "credit card"
+      ]
+    },
+    {
+      "question": "Do you also sell homes?",
+      "answer": "Yes. Our website says we are a full service brokerage for residential and commercial sales, property management, investment property and 1031 exchanges.",
+      "keywords": [
+        "sell homes",
+        "sell a house",
+        "sell my house",
+        "sell my home",
+        "buy a home",
+        "buy a house",
+        "real estate",
+        "realtor",
+        "brokerage",
+        "1031"
+      ]
+    },
+    {
+      "question": "How long has KFG been in business?",
+      "answer": "Our website says the company began in 1975 when Buddy Gendrano started Buddy Gendrano, Inc. It became KFG Properties, Inc. in 2003, and it is family-run.",
+      "keywords": [
+        "history",
+        "how long",
+        "since",
+        "years",
+        "1975",
+        "2003",
+        "family",
+        "about",
+        "founded",
+        "started"
+      ]
+    },
+    {
+      "question": "Where is your office?",
+      "answer": "909 Lehua Ave, 2nd Floor, Pearl City, HI 96782. Phone (808) 456-8188, fax (808) 454-2422.",
+      "keywords": [
+        "office",
+        "address",
+        "where",
+        "located",
+        "location",
+        "pearl city",
+        "lehua",
+        "fax"
+      ]
+    }
+  ],
+  "intake": {
+    "heading": "Instant inquiry intake preview",
+    "intro": "Preview how an owner or tenant request could be captured on the website. This form stays on this demo page. It does not send a message to KFG Properties.",
+    "needLabel": "What do you need?",
+    "needOptions": [
+      "Property management for my rental",
+      "Buying or selling a home",
+      "Investment property or 1031 exchange",
+      "Maintenance request",
+      "Not sure yet"
+    ],
+    "success": "Preview only. In a live setup, this request would reach KFG Properties right away, including after hours."
+  },
+  "missedCall": {
+    "textBack": "Sorry we missed your call to KFG Properties. Reply with what you need: property management, buying or selling, a maintenance request, or something else.",
+    "followUp": "Thanks. A live setup would pass this to the KFG Properties team. This preview does not send a text or book a meeting."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "siteChat": {
+    "email": "rent@kfgpropertiesinc.com",
+    "address": "909 Lehua Ave, 2nd Flr, Pearl City, HI 96782",
+    "emergency": "Our website says we respond to maintenance emergencies any time day or night and provide 24-hour emergency service. Please call (808) 456-8188.",
+    "booking": "Our website invites owners to call (808) 456-8188 to discuss management services. Leave your name and number here and the team can follow up.",
+    "pricing": "Our website does not list management fees. The team can go over them when you call.",
+    "contactNote": "Our fax is (808) 454-2422.",
+    "chips": [
+      "services",
+      "area",
+      "emergency",
+      "pricing",
+      "quote",
+      "phone"
+    ]
+  },
+  "sample": false
+}
