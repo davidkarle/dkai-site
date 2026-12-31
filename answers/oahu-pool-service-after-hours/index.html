@@ -43,7 +43,7 @@
       "name": "Do I need new software to answer customers after hours?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Often not. Check what your phone and scheduling tools can already do before buying anything."
+        "text": "Sometimes not. Check what your phone and scheduling tools can already do before buying anything."
       }
     },
     {
@@ -51,7 +51,7 @@
       "name": "Will customers know they are talking to a bot?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Write the messages in your own voice and keep them short. Anything that needs you comes to you."
+        "text": "Some customers may notice. Keep your messages short and say when you'll reply personally."
       }
     },
     {
@@ -59,7 +59,7 @@
       "name": "How do I find out what I need?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Book a free call with DKAI and describe your week. You get an honest answer about whether any of this is worth setting up, even if the answer is that you do not need it yet."
+        "text": "Book a free call and describe your week. I'll tell you if it's worth setting up. I can also look at other daily work, such as quotes, scheduling and invoicing."
       }
     }
   ]
@@ -82,7 +82,7 @@ p { margin: 0; }
 :focus-visible { outline: 3px solid #2456e6; outline-offset: 3px; border-radius: 8px; }
 .btn { display: inline-block; font-weight: 700; font-size: 1.02rem; text-decoration: none; padding: 15px 30px; border-radius: 999px; border: 2px solid transparent; transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease; }
 .btn:hover { transform: translateY(-2px); }
-.btn-primary { background: #2456e6; color: #fff; box-shadow: 0 8px 20px rgba(36, 86, 230, .28); }
+.btn-primary { background: #2456e6; color: #fff;  }
 .btn-primary:hover { background: #1a44c2; }
 .btn-small { padding: 10px 22px; font-size: .95rem; box-shadow: none; }
 .eyebrow { display: inline-block; font-weight: 700; font-size: .9rem; color: #14213d; background: #e2e8f6; padding: 6px 16px; border-radius: 999px; margin-bottom: 20px; }
@@ -104,12 +104,6 @@ header.site { position: sticky; top: 0; z-index: 50; background: rgba(248, 250, 
 .crumb { font-size: .95rem; margin-bottom: 14px !important; }
 .answer { background: #fff3cf; border-radius: 24px; padding: 24px 28px 8px; font-size: 1.12rem; }
 .byline { margin-top: 18px !important; color: #56617a; font-size: .95rem; }
-.next { margin-top: 44px; background: #14213d; color: #fff; border-radius: 24px; padding: 32px 32px 18px; }
-.next h2 { margin-top: 0; color: #fff; }
-.next p { color: #c9d1de; }
-.legal .next a:not(.btn) { color: #fff; }
-.next .btn { background: #ffc93c; color: #14213d; box-shadow: none; }
-.next .btn:hover { background: #ffd767; }
 .list { list-style: none; margin: 28px 0 0; padding: 0; }
 .list li { background: #fff; border: 1px solid #dbe3f3; border-radius: 20px; padding: 18px 22px; margin-bottom: 12px; }
 .list a { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-weight: 600; font-size: 1.2rem; display: block; }
@@ -119,9 +113,24 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: #56617a; border-top: 1p
 .foot-links { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; }
 .foot-links a, .foot-contact a { display: inline-block; padding: 8px 0; }
 .foot-contact { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; font-size: .86rem; line-height: 1.45; }
-@media (max-width: 960px) { .legal { padding: 40px 0 72px; } .nav-links a:not(.btn) { display: none; } }
+@media (max-width: 960px) { .legal { padding: 40px 0 72px; } }
 @media (max-width: 620px) { body { font-size: 17px; } .next { padding: 26px 22px 12px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } .btn:hover { transform: none; } }
+.nav { height: auto; min-height: 72px; flex-wrap: wrap; gap: 0 24px; }
+.nav-links { margin-left: auto; gap: 28px; }
+.nav-links a { padding: 12px 0; }
+.foot-contact { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0 22px; }
+.foot-contact li, .foot-contact a { display: block; padding: 6px 0; }
+@media (max-width: 620px) { .nav { padding-top: 8px; } .nav-links { order: 3; flex: 1 0 100%; gap: 22px; margin-left: 0; } .foot-contact { flex-direction: column; } .foot-contact li, .foot-contact a { padding: 8px 0; } }
+.next { margin-top: 32px; background: #fff; color: #14213d; border: 2px solid #2456e6; border-radius: 24px; padding: 28px 28px 14px; }
+.next h2 { margin-top: 0; color: #14213d; }
+.next p { color: #56617a; }
+.legal .next a:not(.btn) { color: #14213d; font-weight: 700; }
+.legal .next .btn-primary, .legal .next .btn-primary:hover { color: #fff; }
+.workflows { margin-top: 32px; background: #e2e8f6; border-radius: 20px; padding: 18px 22px 2px; }
+.workflows a { font-weight: 700; }
+.sample { margin: 0 0 16px; background: #fff; border: 1px solid #dbe3f3; border-left: 4px solid #2456e6; border-radius: 12px; padding: 14px 18px; font-size: 1.02rem; }
+.see-example { margin-top: 28px !important; }
 </style>
 </head>
 <body>
@@ -131,11 +140,11 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: #56617a; border-top: 1p
   <div class="wrap nav">
     <a class="logo" href="/" aria-label="DKAI home">dk<span>ai</span></a>
     <nav class="nav-links" aria-label="Main">
-      <a href="/#services">What I set up</a>
+      <a href="/#services">Services</a>
       <a href="/#how">How it works</a>
       <a href="/answers/">Answers</a>
-      <a class="btn btn-primary btn-small" href="https://calendar.app.google/oLzxdZLnhbWLQSXK8" target="_blank" rel="noopener">Book a free chat</a>
     </nav>
+    <a class="btn btn-primary btn-small" href="https://calendar.app.google/oLzxdZLnhbWLQSXK8" target="_blank" rel="noopener">Book a free call</a>
   </div>
 </header>
 
@@ -143,22 +152,21 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: #56617a; border-top: 1p
   <article class="legal">
     <div class="wrap">
       <div class="legal-inner">
-        <p class="crumb"><a href="/answers/">Answers</a></p>
-        <span class="eyebrow">Oahu pool service</span>
+        <p class="crumb"><a href="/answers/">Answers</a> / Oahu pool service</p>
         <h1>What's the cheapest way for a small Oahu pool service to answer customers after hours?</h1>
         <div class="answer">
-          <p>Start with the tools you already pay for. Most business phone and messaging software can send an automatic text to missed calls and after-hours messages, and turning that on usually costs nothing extra.</p>
-          <p>If it cannot, add a simple website chatbot or missed-call text-back, and look at a phone receptionist only if the first step is not enough.</p>
+          <p>Start with the tools you already pay for. Some phone and messaging software can send an automatic text to missed calls. Check your plan for it first.</p>
+          <p>If yours cannot, add a simple website chatbot or missed-call text-back, and look at a phone receptionist only if those are not enough.</p>
         </div>
         <p class="byline">By David Karle, DKAI. Updated December 31, 2026.</p>
         <section>
           <h2>Turn on what your current tools already do</h2>
-          <p>Before paying for anything, check your phone plan, your scheduling software and your Google Business Profile messaging. Many of them can send an automatic reply when you cannot answer.</p>
-          <p>The feature is often there and just needs to be set up properly.</p>
+          <p>Before paying for anything, check your phone plan, your scheduling software and your Google Business Profile messaging. Some of them can send an automatic reply when you cannot answer.</p>
+          <p>If the feature is there, it may only need to be set up.</p>
         </section>
         <section>
           <h2>Use missed-call text-back for the evening calls</h2>
-          <p>A pool owner who calls at 7pm about a green pool is not expecting you to pick up. A text within a minute that says you got the call and will respond in the morning keeps them from calling the next company.</p>
+          <p>A customer who calls at 7pm about a green pool may not expect you to pick up. A text within a minute that says you got the call and will respond in the morning can keep them from calling the next company.</p>
           <p>Add a link to request a visit, so the details are waiting for you the next day.</p>
         </section>
         <section>
@@ -168,29 +176,30 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: #56617a; border-top: 1p
         </section>
         <section>
           <h2>When a phone receptionist makes sense</h2>
-          <p>An AI phone receptionist picks up when you cannot, takes the details and passes the message on or books the visit. It costs more than text-back and chat, so it earns its place when you still lose calls after the cheaper steps are in.</p>
+          <p>An AI phone receptionist picks up when you cannot, takes the details and passes the message on or books the visit. It costs more than text-back and chat. Add it if you still miss calls after setting those up.</p>
           <p>Ask for a clear price before you agree to it.</p>
         </section>
         <section>
           <h2>Set limits so it does not promise too much</h2>
           <p>After-hours replies should not quote prices or promise a time. They should say you got the message and when you usually respond.</p>
-          <p>Approve every message before it goes live.</p>
+          <p>You approve the message wording before anything goes live.</p>
         </section>
         <section>
           <h2>Common questions</h2>
           <h3>Do I need new software to answer customers after hours?</h3>
-          <p>Often not. Check what your phone and scheduling tools can already do before buying anything.</p>
+          <p>Sometimes not. Check what your phone and scheduling tools can already do before buying anything.</p>
           <h3>Will customers know they are talking to a bot?</h3>
-          <p>Write the messages in your own voice and keep them short. Anything that needs you comes to you.</p>
+          <p>Some customers may notice. Keep your messages short and say when you'll reply personally.</p>
           <h3>How do I find out what I need?</h3>
-          <p>Book a free call with DKAI and describe your week. You get an honest answer about whether any of this is worth setting up, even if the answer is that you do not need it yet.</p>
+          <p>Book a free call and describe your week. I'll tell you if it's worth setting up. I can also look at other daily work, such as quotes, scheduling and invoicing.</p>
         </section>
       <p class="see-example">See how this works in practice: <a href="/demonstration/missed-call-text-back/">a missed call turned into a booked job, step by step</a>.</p>
+      <p class="workflows">After-hours replies are one workflow. I also set up quotes, scheduling, invoicing and reporting. <a href="/#services">See the full list of workflows</a>.</p>
       <aside class="next">
-        <h2>Next step: a free discovery call</h2>
-        <p>Tell David Karle where your week goes. You get an honest view of whether AI tools can help your business, and a clear price before any work starts.</p>
-        <p><a class="btn btn-primary" href="https://calendar.app.google/oLzxdZLnhbWLQSXK8" target="_blank" rel="noopener">Book a free discovery call</a></p>
-        <p class="alt">Prefer to write? Email <a href="mailto:david@dkai.io">david@dkai.io</a> or call or text <a href="tel:+18088078838">(808) 807-8838</a>. More at <a href="https://dkai.io/">dkai.io</a>.</p>
+        <h2>Next step: a free call</h2>
+        <p>Tell me about your daily work. I'll tell you which workflows AI could help with and give you a price before any work starts.</p>
+        <p><a class="btn btn-primary" href="https://calendar.app.google/oLzxdZLnhbWLQSXK8" target="_blank" rel="noopener">Book a free call</a></p>
+        <p class="alt">Prefer to write? Email <a href="mailto:david@dkai.io">david@dkai.io</a> or call or text <a href="tel:+18088078838">(808) 807-8838</a>. <a href="/">See what DKAI sets up</a>.</p>
       </aside>
       </div>
     </div>
@@ -199,13 +208,14 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: #56617a; border-top: 1p
 
 <footer>
   <div class="wrap foot">
-    <p class="foot-contact">
-      <span>David Karle d/b/a DKAI</span>
-      <a href="mailto:david@dkai.io">david@dkai.io</a>
-      <a href="tel:+18088078838">(808) 807-8838</a>
-      <span>Working with small businesses across the US by phone and video</span>
-    </p>
-    <span>&copy; 2026 DKAI. AI tools set up and looked after for small businesses.</span>
+    <ul class="foot-contact">
+      <li>David Karle d/b/a DKAI</li>
+      <li><a href="mailto:david@dkai.io">david@dkai.io</a></li>
+      <li><a href="tel:+18088078838">(808) 807-8838</a></li>
+      <li>I work with small businesses anywhere by phone and video.</li>
+    
+    </ul>
+    <span>&copy; 2026 DKAI</span>
     <nav class="foot-links" aria-label="Footer">
       <a href="/answers/">Answers</a>
       <a href="https://dkai.io/privacy-policy/">Privacy Policy</a>
@@ -215,5 +225,26 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: #56617a; border-top: 1p
   </div>
 </footer>
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b1b0a4edf2733e3146b9232"></script>
+<script>
+/* Hide the chat greeting popup on phones so it does not cover content. The round chat button stays and opens the chat. */
+(function () {
+  var css = "@media (max-width:768px){.lc_text-widget--prompt{display:none!important}}";
+  function patch() {
+    var w = document.querySelector("chat-widget");
+    if (!w || !w.shadowRoot) return false;
+    if (!w.shadowRoot.querySelector("style[data-dkai]")) {
+      var s = document.createElement("style");
+      s.setAttribute("data-dkai", "");
+      s.textContent = css;
+      w.shadowRoot.appendChild(s);
+    }
+    return true;
+  }
+  if (patch()) return;
+  var mo = new MutationObserver(function () { if (patch()) mo.disconnect(); });
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(function () { mo.disconnect(); }, 20000);
+})();
+</script>
 </body>
 </html>
