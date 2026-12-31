@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstration: Missed-Call Text-Back for an HVAC Company</title>
+<meta name="description" content="A step by step demonstration of DKAI's missed-call text-back workflow, using a fictional Oahu HVAC company. Not a client result. The owner approves every booking.">
+<link rel="canonical" href="https://dkai.io/demonstration/missed-call-text-back/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="DKAI">
+<meta property="og:url" content="https://dkai.io/demonstration/missed-call-text-back/">
+<meta property="og:title" content="Demonstration: Missed-Call Text-Back for an HVAC Company">
+<meta property="og:description" content="A step by step demonstration of DKAI's missed-call text-back workflow, using a fictional Oahu HVAC company. Not a client result. The owner approves every booking.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f8faff">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Demonstration: Missed-Call Text-Back for an HVAC Company",
+  "description": "A step by step demonstration of DKAI's missed-call text-back workflow, using a fictional Oahu HVAC company. Not a client result. The owner approves every booking.",
+  "url": "https://dkai.io/demonstration/missed-call-text-back/",
+  "dateModified": "2026-12-31",
+  "author": {
+    "@type": "Person",
+    "name": "David Karle"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "DKAI",
+    "url": "https://dkai.io/"
+  }
+}
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "DM Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 18px; line-height: 1.65; color: #14213d; background: #f8faff; }
+a { color: inherit; }
+h1, h2, h3 { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-weight: 600; line-height: 1.12; letter-spacing: -0.015em; margin: 0; }
+p { margin: 0; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: -9999px; top: 0; background: #14213d; color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 600; z-index: 100; }
+.skip:focus { left: 12px; top: 12px; }
+:focus-visible { outline: 3px solid #2456e6; outline-offset: 3px; border-radius: 8px; }
+.btn { display: inline-block; font-weight: 700; font-size: 1.02rem; text-decoration: none; padding: 15px 30px; border-radius: 999px; border: 2px solid transparent; transition: transform .15s ease, background-color .15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: #2456e6; color: #fff; box-shadow: 0 8px 20px rgba(36, 86, 230, .28); }
+.btn-primary:hover { background: #1a44c2; }
+.btn-small { padding: 10px 22px; font-size: .95rem; box-shadow: none; }
+header.site { position: sticky; top: 0; z-index: 50; background: rgba(248, 250, 255, .92); backdrop-filter: blur(10px); border-bottom: 1px solid #dbe3f3; }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.logo { font-family: "Fraunces", Georgia, "Times New Roman", serif; font-weight: 700; font-size: 1.6rem; color: #14213d; text-decoration: none; letter-spacing: -0.02em; }
+.logo span { color: #2456e6; }
+.nav-links { display: flex; align-items: center; gap: 30px; }
+.nav-links a:not(.btn) { color: #56617a; text-decoration: none; font-size: 1rem; font-weight: 500; }
+.nav-links a:not(.btn):hover { color: #14213d; }
+.legal { padding: 40px 0 96px; }
+.legal-inner { max-width: 740px; }
+.legal h1 { font-size: clamp(2rem, 4.6vw, 3rem); margin-bottom: 20px; }
+.legal h2 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); margin: 44px 0 12px; }
+.legal h3 { font-size: 1.2rem; margin: 22px 0 6px; }
+.legal p { margin: 0 0 16px; overflow-wrap: break-word; }
+.legal a { color: #1a44c2; text-underline-offset: 3px; }
+.legal a:hover { color: #2456e6; }
+.notice { background: #fff3cf; border: 2px solid #14213d; border-radius: 20px; padding: 18px 24px 4px; margin-bottom: 28px; font-size: 1.05rem; }
+.project { background: #fff; border: 1px solid #dbe3f3; border-radius: 24px; padding: 22px 26px 6px; font-size: 1.15rem; }
+.steps { list-style: none; margin: 24px 0 0; padding: 0; counter-reset: step; }
+.steps > li { counter-increment: step; position: relative; background: #fff; border: 1px solid #dbe3f3; border-radius: 20px; padding: 18px 22px 4px 70px; margin-bottom: 12px; }
+.steps > li::before { content: counter(step); position: absolute; left: 20px; top: 16px; width: 36px; height: 36px; border-radius: 50%; background: #2456e6; color: #fff; font-weight: 700; text-align: center; line-height: 36px; }
+.steps h3 { margin: 0 0 6px; }
+.steps ul { margin: 0 0 16px; padding-left: 20px; }
+.steps li li { margin-bottom: 4px; overflow-wrap: break-word; }
+.thread { background: #fff; border: 1px solid #dbe3f3; border-radius: 24px; padding: 20px 20px 8px; margin: 16px 0 24px; }
+.thread h3 { margin: 0 0 4px; }
+.thread .sub { color: #56617a; font-size: .95rem; margin-bottom: 16px; }
+.msg { max-width: 88%; margin: 0 0 14px; }
+.msg .who { display: block; font-size: .85rem; color: #56617a; margin-bottom: 2px; }
+.legal .msg p { margin: 0; padding: 10px 16px; border-radius: 18px; font-size: 1rem; line-height: 1.5; background: #e9edf5; }
+.msg.sys, .msg.owner { margin-left: auto; }
+.msg.sys .who, .msg.owner .who { text-align: right; }
+.legal .msg.sys p { background: #2456e6; color: #fff; }
+.legal .msg.owner p { background: #fff3cf; border: 1px solid #ecd9a0; }
+.legal .note { border-top: 1px solid #dbe3f3; margin: 4px 0 14px; padding-top: 14px; font-size: .95rem; color: #56617a; }
+.next { margin-top: 48px; background: #14213d; color: #fff; border-radius: 24px; padding: 32px 32px 18px; }
+.next h2 { margin-top: 0; color: #fff; }
+.next p { color: #c9d1de; }
+.legal .next a:not(.btn) { color: #fff; }
+.next .btn { background: #ffc93c; color: #14213d; box-shadow: none; }
+.next .btn:hover { background: #ffd767; }
+footer { padding: 36px 0 44px; font-size: .95rem; color: #56617a; border-top: 1px solid #dbe3f3; }
+.foot { display: flex; flex-wrap: wrap; gap: 12px 30px; justify-content: space-between; align-items: center; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: center; }
+.foot-links a, .foot-contact a { display: inline-block; padding: 8px 0; }
+.foot-contact { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 0; font-size: .86rem; line-height: 1.45; }
+@keyframes arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.thread .msg { animation: arrive .45s ease-out backwards; }
+.thread .msg:nth-of-type(2) { animation-delay: .25s; }
+.thread .msg:nth-of-type(3) { animation-delay: .5s; }
+.thread .msg:nth-of-type(4) { animation-delay: .75s; }
+.thread .msg:nth-of-type(5) { animation-delay: 1s; }
+.thread .msg:nth-of-type(6) { animation-delay: 1.25s; }
+.thread .msg:nth-of-type(7) { animation-delay: 1.5s; }
+@media (max-width: 960px) { .legal { padding: 28px 0 72px; } .nav-links a:not(.btn) { display: none; } }
+@media (max-width: 620px) { body { font-size: 17px; } .next { padding: 26px 22px 12px; } .steps > li { padding: 16px 18px 2px 18px; } .steps > li::before { position: static; display: block; margin-bottom: 8px; } .msg { max-width: 94%; } .thread { padding: 16px 14px 4px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } .btn:hover { transform: none; } .thread .msg { animation: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site" id="top">
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="DKAI home">dk<span>ai</span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/#services">What I set up</a>
+      <a href="/#how">How it works</a>
+      <a href="/answers/">Answers</a>
+      <a class="btn btn-primary btn-small" href="https://calendar.app.google/oLzxdZLnhbWLQSXK8" target="_blank" rel="noopener">Book a free chat</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <article class="legal">
+    <div class="wrap">
+      <div class="legal-inner">
+        <div class="notice" role="note">
+          <p><strong>This is a demonstration.</strong> The company below, Pretend Palm Air &amp; Cooling, is fictional. The phone number and messages are made up. Nothing here is a client result, because DKAI has no closed clients yet.</p>
+        </div>
+
+        <h1>Missed-call text-back, shown step by step for a fictional HVAC company</h1>
+        <div class="project">
+          <p>When a call is missed, the system texts back, collects the job details, and books a slot the owner approves.</p>
+        </div>
+
+        <section id="steps">
+          <h2>The workflow</h2>
+          <p>Here is one after-hours call from start to finish, using Pretend Palm Air &amp; Cooling, a made-up Oahu HVAC company with one owner and two technicians.</p>
+          <ol class="steps">
+            <li>
+              <h3>Trigger: a missed call after hours</h3>
+              <p>At 6:42 PM the crew has gone home and the office line goes to voicemail. The phone system logs a missed call and starts the workflow within a minute.</p>
+            </li>
+            <li>
+              <h3>Input: the caller's number and their reply texts</h3>
+              <p>The system works from two things. One is the number the call came from. The other is whatever the caller texts back. It looks up nothing else about the caller.</p>
+            </li>
+            <li>
+              <h3>What the system does</h3>
+              <ul>
+                <li>Sends a text-back that names the company and says the office is closed.</li>
+                <li>Asks three job questions: what the unit is doing, the address, and whether it is a central, ductless or window unit.</li>
+                <li>Offers up to three time slots taken from the owner's open calendar times.</li>
+                <li>Never quotes a price and never promises an arrival time.</li>
+              </ul>
+            </li>
+            <li>
+              <h3>The owner's approval step</h3>
+              <p>Before anything is booked, the owner gets a short summary and the slot the caller chose. The owner replies YES to book it, or sends a different time. Until the owner replies, the caller only knows the request was received.</p>
+            </li>
+            <li>
+              <h3>Output: a booked job and a summary</h3>
+              <p>After approval, the slot goes on the calendar and the caller gets a confirmation text. The owner has a one-screen summary: name, number, address, unit type, the problem in the caller's words, and the time.</p>
+            </li>
+            <li>
+              <h3>Exceptions</h3>
+              <ul>
+                <li><strong>Emergencies.</strong> If a reply mentions smoke, a burning smell, sparks or water near electrical equipment, the system tells the caller to call 911 and alerts the owner right away. It does not try to book.</li>
+                <li><strong>Unclear replies.</strong> If an answer still makes no sense after one follow-up question, the system stops asking and flags the thread for the owner.</li>
+                <li><strong>Handing off to a human.</strong> If the caller asks for a person, asks about price, or sends anything the system was not set up for, the owner gets the whole thread and takes over.</li>
+              </ul>
+            </li>
+          </ol>
+        </section>
+
+        <section id="sample">
+          <h2>Sample text thread</h2>
+          <div class="thread">
+            <h3>Sample: caller and system</h3>
+            <p class="sub">Fictional. Tuesday evening, caller number (808) 555-0142.</p>
+            <div class="msg sys"><span class="who">Pretend Palm Air &amp; Cooling, 6:43 PM</span><p>Hi, this is Pretend Palm Air &amp; Cooling. Sorry we missed your call, our office is closed for the evening. What is the air conditioner doing?</p></div>
+            <div class="msg"><span class="who">Caller, 6:46 PM</span><p>Its running but the house wont cool down at all</p></div>
+            <div class="msg sys"><span class="who">Pretend Palm Air &amp; Cooling, 6:46 PM</span><p>Thanks. What is the address, and is it a central system, a ductless unit, or a window unit?</p></div>
+            <div class="msg"><span class="who">Caller, 6:49 PM</span><p>Unit 4B, 100 Example Street. Ductless, the wall kind</p></div>
+            <div class="msg sys"><span class="who">Pretend Palm Air &amp; Cooling, 6:49 PM</span><p>Got it. We could visit Thursday 9 to 11 AM, Thursday 1 to 3 PM, or Friday 9 to 11 AM. Which works? The owner confirms every visit, so I will text you once it is approved.</p></div>
+            <div class="msg"><span class="who">Caller, 6:52 PM</span><p>Thursday morning</p></div>
+            <div class="msg sys"><span class="who">Pretend Palm Air &amp; Cooling, 6:52 PM</span><p>Thank you. I have passed your request to the owner. You will get a confirmation text once the time is approved.</p></div>
+            <p class="note">Nothing is booked at this point.</p>
+          </div>
+
+          <div class="thread">
+            <h3>Sample: owner's phone</h3>
+            <p class="sub">Fictional. The owner sees this the next morning, or sooner if they are free.</p>
+            <div class="msg"><span class="who">System summary to owner, 6:53 PM</span><p>New request. (808) 555-0142. Unit 4B, 100 Example Street. Ductless wall unit, running but not cooling. Caller chose Thursday 9 to 11 AM. Reply YES to book, or send another time.</p></div>
+            <div class="msg owner"><span class="who">Owner, 7:30 AM</span><p>YES</p></div>
+            <div class="msg sys"><span class="who">Pretend Palm Air &amp; Cooling to caller, 7:30 AM</span><p>You are booked for Thursday between 9 and 11 AM. If anything changes, reply here.</p></div>
+            <p class="note">The booking happens only after the owner's YES.</p>
+          </div>
+        </section>
+
+        <section id="measure">
+          <h2>How we'd measure it for your business</h2>
+          <p>This page has no results because there is nothing to report yet. For a real business, DKAI would measure in this order.</p>
+          <h3>First, the baseline</h3>
+          <p>Before turning anything on, count how many calls you miss and how long it takes to reply to each one. Your phone records usually have this. If they do not, a simple tally on paper works.</p>
+          <h3>Then, a pilot</h3>
+          <p>Run the text-back for a period we agree on in advance and count the same things again. Add how many of those callers ended up booked and how often you changed or rejected a booking.</p>
+          <h3>Reporting</h3>
+          <p>You see the before and after side by side, with only numbers counted from your own phone and calendar. If the numbers are small or unclear, the report says so.</p>
+        </section>
+
+        <section id="questions">
+          <h2>What we'd ask you first</h2>
+          <h3>What starts this task?</h3>
+          <p>For this workflow it is a missed call. For other jobs it could be a form, an email or a date.</p>
+          <h3>Where do the inputs live?</h3>
+          <p>In your phone system, your calendar and the texts themselves. We list every tool you already pay for before suggesting anything new.</p>
+          <h3>How do you know the result is correct?</h3>
+          <p>You read the owner summary and approve the booking. During the pilot you also read the full threads.</p>
+          <h3>What happens when it's unusual?</h3>
+          <p>The system stops and hands the thread to you. We write down the unusual cases together before launch.</p>
+          <h3>Who owns the final decision?</h3>
+          <p>You do. Nothing is booked and nothing new is said to a customer until you approve it.</p>
+        </section>
+
+        <aside class="next">
+          <h2>Next step: a free discovery call</h2>
+          <p>Tell David Karle how your week goes and which calls you miss. You get an honest view of whether this fits your business, and a clear price before any work starts.</p>
+          <p><a class="btn btn-primary" href="https://calendar.app.google/oLzxdZLnhbWLQSXK8" target="_blank" rel="noopener">Book a free discovery call</a></p>
+        </aside>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p class="foot-contact">
+      <span>David Karle d/b/a DKAI</span>
+      <a href="mailto:david@dkai.io">david@dkai.io</a>
+      <a href="tel:+18088078838">(808) 807-8838</a>
+      <span>Working with small businesses across the US by phone and video</span>
+    </p>
+    <span>&copy; 2026 DKAI. AI tools set up and looked after for small businesses.</span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="/answers/">Answers</a>
+      <a href="https://dkai.io/privacy-policy/">Privacy Policy</a>
+      <a href="https://dkai.io/sms-terms/">SMS Terms</a>
+      <a href="#top">Back to top</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
