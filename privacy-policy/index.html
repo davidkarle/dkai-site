@@ -72,7 +72,7 @@ p { margin: 0; }
   transition: transform .15s ease, background-color .15s ease, box-shadow .15s ease;
 }
 .btn:hover { transform: translateY(-2px); }
-.btn-primary { background: var(--clay); color: #fff; box-shadow: 0 8px 20px rgba(36, 86, 230, .28); }
+.btn-primary { background: var(--clay); color: #fff;  }
 .btn-primary:hover { background: var(--clay-dark); }
 .btn-small { padding: 10px 22px; font-size: .95rem; box-shadow: none; }
 
@@ -130,7 +130,6 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: var(--muted); border-to
 
 @media (max-width: 960px) {
   .legal { padding: 48px 0 72px; }
-  .nav-links a:not(.btn) { display: none; }
 }
 @media (max-width: 620px) {
   body { font-size: 17px; }
@@ -140,6 +139,12 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: var(--muted); border-to
   .btn { transition: none; }
   .btn:hover { transform: none; }
 }
+.nav { height: auto; min-height: 72px; flex-wrap: wrap; gap: 0 24px; }
+.nav-links { margin-left: auto; gap: 28px; }
+.nav-links a { padding: 12px 0; }
+.foot-contact { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0 22px; }
+.foot-contact li, .foot-contact a { display: block; padding: 6px 0; }
+@media (max-width: 620px) { .nav { padding-top: 8px; } .nav-links { order: 3; flex: 1 0 100%; gap: 22px; margin-left: 0; } .foot-contact { flex-direction: column; } .foot-contact li, .foot-contact a { padding: 8px 0; } }
 </style>
 </head>
 <body>
@@ -149,11 +154,11 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: var(--muted); border-to
   <div class="wrap nav">
     <a class="logo" href="/" aria-label="DKAI home">dk<span>ai</span></a>
     <nav class="nav-links" aria-label="Main">
-      <a href="/#services">What I set up</a>
+      <a href="/#services">Services</a>
       <a href="/#how">How it works</a>
-      <a href="/#faq">Questions</a>
-      <a class="btn btn-primary btn-small" href="https://calendar.app.google/oLzxdZLnhbWLQSXK8" target="_blank" rel="noopener">Book a free chat</a>
+      <a href="/answers/">Answers</a>
     </nav>
+    <a class="btn btn-primary btn-small" href="https://calendar.app.google/oLzxdZLnhbWLQSXK8" target="_blank" rel="noopener">Book a free call</a>
   </div>
 </header>
 
@@ -204,13 +209,15 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: var(--muted); border-to
 
 <footer>
   <div class="wrap foot">
-    <p class="foot-contact">
-      <span>David Karle d/b/a DKAI</span>
-      <a href="mailto:david@dkai.io">david@dkai.io</a>
-      <a href="tel:+18088078838">(808) 807-8838</a>
-      <span>1604 E 33rd St, Vancouver, WA 98663</span>
-    </p>
-    <span>&copy; 2026 DKAI. AI tools set up and looked after for small local businesses.</span>
+    <ul class="foot-contact">
+      <li>David Karle d/b/a DKAI</li>
+      <li><a href="mailto:david@dkai.io">david@dkai.io</a></li>
+      <li><a href="tel:+18088078838">(808) 807-8838</a></li>
+      <li>1604 E 33rd St, Vancouver, WA 98663</li>
+      <li>I work with small businesses anywhere by phone and video.</li>
+    
+    </ul>
+    <span>&copy; 2026 DKAI</span>
     <nav class="foot-links" aria-label="Footer">
       <a href="https://dkai.io/privacy-policy/" aria-current="page">Privacy Policy</a>
       <a href="https://dkai.io/sms-terms/">Terms of Service</a>
@@ -219,5 +226,26 @@ footer { padding: 36px 0 44px; font-size: .95rem; color: var(--muted); border-to
   </div>
 </footer>
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b1b0a4edf2733e3146b9232"></script>
+<script>
+/* Hide the chat greeting popup on phones so it does not cover content. The round chat button stays and opens the chat. */
+(function () {
+  var css = "@media (max-width:768px){.lc_text-widget--prompt{display:none!important}}";
+  function patch() {
+    var w = document.querySelector("chat-widget");
+    if (!w || !w.shadowRoot) return false;
+    if (!w.shadowRoot.querySelector("style[data-dkai]")) {
+      var s = document.createElement("style");
+      s.setAttribute("data-dkai", "");
+      s.textContent = css;
+      w.shadowRoot.appendChild(s);
+    }
+    return true;
+  }
+  if (patch()) return;
+  var mo = new MutationObserver(function () { if (patch()) mo.disconnect(); });
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(function () { mo.disconnect(); }, 20000);
+})();
+</script>
 </body>
 </html>
