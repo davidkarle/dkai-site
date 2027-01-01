@@ -1,0 +1,115 @@
+{
+  "_comment": "Real prospect page with a built-in business chat (siteChat). Facts come only from the lead row and the business's own website. No ratings, review counts, testimonials, prices, or years in business. sample is false. Leave videoUrl empty.",
+  "businessName": "S & S Delivery Inc",
+  "town": "Honolulu",
+  "island": "Oahu",
+  "phone": "(808) 833-1857",
+  "website": "https://www.honolulumovingservice.com/",
+  "serviceArea": "Based in Honolulu and serves all of the island of Oahu.",
+  "hours": "Monday to Friday, 7:30 am to 4:00 pm. Saturday, 7:30 am to 12:00 pm. Closed Sunday.",
+  "services": [
+    "Piano moving, including up and down stairs",
+    "Short term and long term piano storage",
+    "Piano preparation for off island shipping",
+    "Haul away and disposal of old pianos",
+    "Household moving",
+    "Island-wide residential and office moving",
+    "Furniture and appliance moving",
+    "Pickup and delivery of large items bought from a retail store",
+    "Delivery of household donations to Goodwill, the Salvation Army or a thrift store",
+    "Delivery and return of furniture that needs to be fumigated"
+  ],
+  "details": [
+    "Small, locally owned and operated business based in Honolulu",
+    "Not a full-service mover: does not supply moving boxes or do the packing",
+    "Wraps items for protection when required",
+    "Can move one heavy item or everything in a house",
+    "Licensed as a moving business with the Public Utilities Commission, PUC 124-C",
+    "Member of the Better Business Bureau of Hawaii",
+    "Works with retail stores, schools, music organizations and churches",
+    "Accepts cash, MasterCard and Visa"
+  ],
+  "pain": "A visitor who wants a moving estimate has to call or use a general message form that does not ask about the pickup, destination or move date.",
+  "liveGap": {
+    "summary": "The contact page says to call for a free moving estimate and offers a general message form with Name, Email, Phone and Message. No chat widget was found, and the form has no fields for pickup, destination or move date.",
+    "sourceUrl": "https://www.honolulumovingservice.com/contact",
+    "sourceLabel": "S & S Delivery contact page"
+  },
+  "faqs": [
+    {
+      "question": "Do you move pianos?",
+      "answer": "Yes. Pianos are one of our specialties, including up and down stairs. Our website says we also offer short term and long term piano storage, can prepare a piano for off island shipping, and can haul away and dispose of an old piano.",
+      "keywords": ["piano", "pianos", "upright", "grand piano", "baby grand", "keyboard", "stairs", "piano storage", "off island", "haul away", "dispose"]
+    },
+    {
+      "question": "Do you supply boxes or pack for me?",
+      "answer": "No. Our website says we are not a full-service mover, so we do not supply moving boxes or do the packing. Once your boxes are packed, we move them where they need to go. We do wrap items for protection when required.",
+      "keywords": ["box", "boxes", "pack", "packing", "unpack", "supplies", "full service", "full-service", "wrap", "materials"]
+    },
+    {
+      "question": "Can you move just one heavy item?",
+      "answer": "Yes. Our website says we can move just that one heavy item or everything in your house. We also move furniture and appliances, including large items bought from a retail store.",
+      "keywords": ["one item", "single item", "heavy", "just one", "furniture", "appliance", "refrigerator", "fridge", "washer", "dryer", "couch", "bought"]
+    },
+    {
+      "question": "Do you do office moves?",
+      "answer": "Yes. Our website says we do island-wide residential and office moving, and that we work with retail stores, schools, music organizations and churches.",
+      "keywords": ["office", "office move", "office moves", "commercial", "business", "school", "church", "retail", "music", "organization"]
+    },
+    {
+      "question": "Do you move to other islands or do long distance moves?",
+      "answer": "Our website says we serve the island of Oahu, and that we can prepare a piano for off island shipping. For anything beyond Oahu, our team can confirm by phone at (808) 833-1857.",
+      "keywords": ["maui", "kauai", "big island", "neighbor island", "other island", "another island", "long distance", "mainland", "interstate", "ship", "shipping"]
+    },
+    {
+      "question": "Are you licensed?",
+      "answer": "Our website says we are licensed as a moving business with the Public Utilities Commission, PUC 124-C, and that we are a member of the Better Business Bureau of Hawaii.",
+      "keywords": ["licensed", "license", "puc", "public utilities", "bbb", "better business", "credential", "permit"]
+    },
+    {
+      "question": "Can you deliver donations or furniture that needs fumigating?",
+      "answer": "Yes. Our website says we deliver household donations to Goodwill, the Salvation Army or any thrift store. We can also deliver and return furniture that needs to be fumigated. Just tell us where it is going.",
+      "keywords": ["donation", "donations", "donate", "charity", "goodwill", "salvation army", "thrift", "fumigate", "fumigated", "fumigation"]
+    },
+    {
+      "question": "What if I am not sure what the move involves?",
+      "answer": "Our website says you can tell us a bit about what you need to move and where and get a free estimate. If you are not sure what is needed, you can schedule a visual estimate and evaluation of your move.",
+      "keywords": ["not sure", "visual estimate", "walk through", "walkthrough", "evaluation", "look at", "come see", "inspect", "unsure"]
+    },
+    {
+      "question": "How can I pay?",
+      "answer": "Our website says we accept cash, MasterCard and Visa.",
+      "keywords": ["pay", "payment", "cash", "visa", "mastercard", "credit card", "card", "venmo", "zelle"]
+    }
+  ],
+  "intake": {
+    "heading": "Instant quote intake preview",
+    "intro": "Preview how a moving estimate request could be captured on the website. In Details, add your pickup area, destination and move date. This form stays on this demo page. It does not send a message to S & S Delivery Inc.",
+    "needLabel": "Size of move",
+    "needOptions": [
+      "Piano",
+      "One or a few heavy items",
+      "Furniture and appliances",
+      "Whole household",
+      "Office",
+      "Not sure yet, I would like a visual estimate"
+    ],
+    "success": "Preview only. In a live setup, this request would reach S & S Delivery right away, including after hours."
+  },
+  "missedCall": {
+    "textBack": "Sorry we missed your call to S & S Delivery. Reply with your pickup area, destination, move date and what needs to be moved, and we will follow up.",
+    "followUp": "Thanks. A live setup would pass this to the S & S Delivery team. This preview does not send a text or book a job."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "siteChat": {
+    "email": "sspianomovers@aol.com",
+    "address": "2856 Ualena St Bay D, Honolulu, HI 96819",
+    "booking": "Our website says to tell us a bit about what you need to move and where for a free estimate, or to schedule a visual estimate if you are not sure what is needed.",
+    "pricing": "Our website says to call for a free moving estimate, and that a visual estimate can be scheduled.",
+    "emergency": "Our posted hours are Monday to Friday 7:30 am to 4:00 pm, Saturday 7:30 am to 12:00 pm, and closed Sunday. I do not have after-hours details.",
+    "contactNote": "Call for a free moving estimate.",
+    "chips": ["services", "area", "hours", "quote", "phone"]
+  },
+  "sample": false
+}

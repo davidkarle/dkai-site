@@ -1,0 +1,112 @@
+{
+  "_comment": "Real prospect page with a built-in business chat (siteChat). Facts come only from the lead row and the business's own website. No ratings, review counts, testimonials, or prices. sample is false. Leave videoUrl empty.",
+  "businessName": "TheMovers Hawaii",
+  "town": "Kailua",
+  "island": "Oahu",
+  "phone": "(808) 628-0905",
+  "website": "https://www.themovershawaii.com/",
+  "owner": "Evan",
+  "serviceArea": "Serves all of Oahu, including Honolulu, Kailua, Kaneohe, Pearl City, Aiea, Kapolei, Ewa Beach, Hawaii Kai and Mililani.",
+  "services": [
+    "Local moves for homes, condos and offices",
+    "Packing and unpacking",
+    "Furniture disassembly and reassembly",
+    "Loading and unloading",
+    "Specialty moves, such as safes, pool tables, Ski Ball machines, statues and large appliances",
+    "Labor-only help loading or unloading your own truck, U-Haul, POD or storage unit",
+    "Container and storage unit unloading",
+    "Bulky item pickup and delivery"
+  ],
+  "details": [
+    "Locally owned and operated by Evan, born and raised on Oahu",
+    "Based in Kailua, with no physical storefront",
+    "Insured, and a certificate of insurance for a condo or HOA is available on request when you book",
+    "Mattress covers are included in all moves",
+    "Items can be blanket wrapped on request",
+    "Crew calls 15 minutes before arriving at the pickup location",
+    "A standard moving agreement is emailed after scheduling",
+    "Accepts Venmo, Zelle, cash, check, and credit or debit tap to pay, with payment collected after the move"
+  ],
+  "pain": "A visitor who wants a moving estimate is sent to a contact page that asks them to email or call, with no online form to capture the move details.",
+  "liveGap": {
+    "summary": "The home page 'Get a Free Quote' button links to the contact page, which asks visitors to email TheMoversHawaii@gmail.com or call (808) 628-0905 to request an estimate. No online quote form was found on the home page or the contact page.",
+    "sourceUrl": "https://www.themovershawaii.com/contact",
+    "sourceLabel": "TheMovers Hawaii contact page"
+  },
+  "faqs": [
+    {
+      "question": "Do you serve all of Oahu?",
+      "answer": "Yes. Our website says we serve the entire island, including Honolulu, Kailua, Kaneohe, Pearl City, Aiea, Kapolei, Ewa Beach, Hawaii Kai and Mililani. Local moves anywhere on the island are our specialty.",
+      "keywords": ["all of oahu", "whole island", "entire island", "east side", "leeward", "central oahu", "north shore", "waianae", "waialua", "anywhere"]
+    },
+    {
+      "question": "Do you offer labor-only help without a truck?",
+      "answer": "Yes. If you have your own truck, U-Haul, POD or storage unit, we can load or unload it for you.",
+      "keywords": ["labor only", "labor-only", "no truck", "without a truck", "own truck", "u-haul", "uhaul", "pod", "pods", "storage unit", "unload"]
+    },
+    {
+      "question": "Are you insured?",
+      "answer": "Yes. Our website says TheMovers is insured and locally owned. If your condo or HOA needs a certificate of insurance, ask when you book and we will take care of it.",
+      "keywords": ["insured", "insurance", "certificate", "hoa", "coi", "liability"]
+    },
+    {
+      "question": "Can you move heavy or specialty items?",
+      "answer": "Yes. Our website lists safes, pool tables, Ski Ball machines, statues, refrigerators and other large appliances. We can also box up TVs and large mirrors or pictures on request, so mention it when you call or text.",
+      "keywords": ["safe", "pool table", "heavy", "appliance", "refrigerator", "fridge", "statue", "specialty", "mirror", "bulky", "ski ball"]
+    },
+    {
+      "question": "Do you pack and take furniture apart?",
+      "answer": "Yes. Our website lists packing and unpacking, plus furniture disassembly and reassembly for beds, desks and shelving. Mattress covers are included in all moves, and you can ask for specific items to be blanket wrapped.",
+      "keywords": ["pack", "packing", "unpack", "disassemble", "disassembly", "reassemble", "assembly", "bed", "desk", "shelving", "mattress", "blanket", "wrap"]
+    },
+    {
+      "question": "What happens on moving day?",
+      "answer": "Our website says the crew calls 15 minutes before arriving at the pickup location, does a walkthrough with you, then loads, stacks and transports. At the new place there is another quick walkthrough so the crew knows where each room is. After scheduling, a standard moving agreement is emailed to you, and the invoice is reviewed with you when the move is done.",
+      "keywords": ["moving day", "what to expect", "walk through", "walkthrough", "courtesy call", "agreement", "contract", "invoice", "process", "crew arrive"]
+    },
+    {
+      "question": "How do I pay?",
+      "answer": "Our website says we accept Venmo, Zelle, cash, check, and credit or debit tap to pay. Payment is collected after the move is complete.",
+      "keywords": ["pay", "payment", "venmo", "zelle", "cash", "check", "credit card", "debit", "tap to pay", "tipping", "gratuity"]
+    },
+    {
+      "question": "Do you help military families?",
+      "answer": "Our website says we move local families, renters, condo owners, military personnel and businesses across Oahu, including moves to off-base housing near Schofield Barracks or Pearl Harbor.",
+      "keywords": ["military", "pcs", "schofield", "pearl harbor", "off base", "off-base", "navy", "army", "service member"]
+    },
+    {
+      "question": "How far ahead should I book?",
+      "answer": "Our website recommends reaching out as early as possible, especially in busy seasons. Last-minute moves are accommodated when availability allows. Call or text (808) 628-0905 to check availability.",
+      "keywords": ["in advance", "ahead", "far ahead", "how far ahead", "last minute", "last-minute", "availability", "available", "how soon", "how early", "busy season", "book early"]
+    }
+  ],
+  "intake": {
+    "heading": "Instant quote intake preview",
+    "intro": "Preview how a moving estimate request could be captured on the website. In Details, add your pickup area, destination and move date. This form stays on this demo page. It does not send a message to TheMovers Hawaii.",
+    "needLabel": "Size of move",
+    "needOptions": [
+      "Studio or 1 to 2 bedrooms",
+      "3 to 4 bedrooms",
+      "4 or more bedrooms",
+      "Condo or office",
+      "Labor only, loading or unloading",
+      "Bulky item pickup or delivery",
+      "Not sure yet"
+    ],
+    "success": "Preview only. In a live setup, this request would reach TheMovers Hawaii right away, including after hours."
+  },
+  "missedCall": {
+    "textBack": "Sorry we missed your call to TheMovers Hawaii. Reply with your pickup area, destination, move date and the size of your move, and we will follow up.",
+    "followUp": "Thanks. A live setup would pass this to the TheMovers Hawaii team. This preview does not send a text or book a job."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "siteChat": {
+    "email": "TheMoversHawaii@gmail.com",
+    "booking": "Our website says we give a free estimate by phone, text or email, based on your move size, location and needs, with no obligation.",
+    "pricing": "Our website says everything is explained upfront before your move day, and free estimates are based on your move size, location and needs.",
+    "contactNote": "Call, text or email for a free estimate.",
+    "chips": ["services", "area", "quote", "phone", "pricing"]
+  },
+  "sample": false
+}
