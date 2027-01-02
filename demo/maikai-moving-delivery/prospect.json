@@ -1,0 +1,94 @@
+{
+  "_comment": "Real prospect page with a built-in business chat (siteChat). Facts come only from the lead row and the business's own website. No ratings, review counts, testimonials, or prices. sample is false. Leave videoUrl empty.",
+  "businessName": "Maika'i Moving & Delivery Services LLC",
+  "town": "Kaneohe",
+  "island": "Oahu",
+  "phone": "(808) 900-8811",
+  "website": "https://www.maikaimovers.com",
+  "serviceArea": "Serves the island of Oahu.",
+  "services": [
+    "Residential moves",
+    "Commercial and office moves",
+    "Packing and unpacking help",
+    "Delivery of furniture, appliances and large items",
+    "Heavy pickups from big box stores",
+    "Storage unit moves and debris removal",
+    "Single-location moves, such as rearranging furniture or moving items between floors",
+    "Loading and unloading of PODs, U-Haul boxes and similar containers"
+  ],
+  "details": [
+    "Locally owned and operated small business",
+    "Based in Kaneohe, serving the island of Oahu",
+    "Specializes in small to medium moving needs",
+    "Brings moving blankets, plastic wrap, boxes and the tools for the job",
+    "Free quotes by call or text"
+  ],
+  "pain": "A visitor who wants a moving quote has to call, text or email and wait for an answer, because no online quote form turned up.",
+  "liveGap": {
+    "summary": "The contact page asks visitors to call or text (808) 900-8811 for a free quote, or to email. No online quote form was found on the home page or the contact page.",
+    "sourceUrl": "https://www.maikaimovers.com/contact",
+    "sourceLabel": "Maika'i Moving contact page"
+  },
+  "faqs": [
+    {
+      "question": "Do you move just a few items or one heavy piece?",
+      "answer": "Yes. Our website says we help with a few items, furniture moved within your home, and heavy pickups from a big box store. We also do single-location moves, like moving items from one story to another.",
+      "keywords": ["few items", "one item", "single item", "heavy", "big box", "costco", "marketplace", "couch", "big screen", "small move", "rearrange", "upstairs", "one story"]
+    },
+    {
+      "question": "Do you deliver large items I bought?",
+      "answer": "Yes. Our website says we deliver furniture, appliances and other items across Oahu, including a large item from Costco or something found on Facebook Marketplace.",
+      "keywords": ["deliver", "delivery", "pick up", "pickup", "furniture", "appliance", "purchase", "bought"]
+    },
+    {
+      "question": "Can you help with packing and unpacking?",
+      "answer": "Yes. Our website lists packing services, and our team brings the packing material, equipment and boxes needed for the job. We can also help unpack PODs or storage units.",
+      "keywords": ["pack", "packing", "unpack", "boxes", "supplies", "blankets", "wrap", "materials"]
+    },
+    {
+      "question": "Do you load and unload PODs or storage units?",
+      "answer": "Yes. Our website says we load and unload containers such as PODs and U-Haul boxes, and that we can help if you arrived on Oahu and need a container unloaded. We also move items from one storage unit to another and can remove debris to restore a unit.",
+      "keywords": ["pod", "pods", "container", "u-haul", "uhaul", "storage", "unload", "load up", "loadup", "debris", "arrived"]
+    },
+    {
+      "question": "Do you do office or commercial moves?",
+      "answer": "Yes. Our website lists commercial moves and office relocations, and says the team brings a truck suited to business equipment and machinery.",
+      "keywords": ["office", "office move", "office moves", "commercial", "business", "industrial", "equipment", "machinery", "company move"]
+    },
+    {
+      "question": "Should I be home during the move?",
+      "answer": "Our website suggests customers be present throughout the move in case of questions. It also suggests labeling boxes by room, disassembling large furniture if you can, and telling the crew where furniture should go at the new place.",
+      "keywords": ["be there", "be home", "present", "label", "disassemble", "tips", "prepare", "placement"]
+    }
+  ],
+  "intake": {
+    "heading": "Instant quote intake preview",
+    "intro": "Preview how a moving quote request could be captured on the website. In Details, add your pickup area, destination and move date. This form stays on this demo page. It does not send a message to Maika'i Moving & Delivery Services LLC.",
+    "needLabel": "Size of move",
+    "needOptions": [
+      "A few items or one heavy item",
+      "Rearranging within one home",
+      "Small home or apartment",
+      "Larger home",
+      "Office or commercial",
+      "Container or storage unit load or unload",
+      "Not sure yet"
+    ],
+    "success": "Preview only. In a live setup, this request would reach Maika'i Moving right away, including after hours."
+  },
+  "missedCall": {
+    "textBack": "Sorry we missed your call to Maika'i Moving. Reply with your pickup area, destination, move date and how much needs to move, and we will follow up.",
+    "followUp": "Thanks. A live setup would pass this to the Maika'i Moving team. This preview does not send a text or book a job."
+  },
+  "videoUrl": "",
+  "videoNiche": "",
+  "siteChat": {
+    "email": "maikaimovingsales@gmail.com",
+    "address": "46-367 Holopu Place, Kaneohe, HI 96744",
+    "booking": "Our website says to call or text for a free quote.",
+    "pricing": "Our website says to call or text for a free quote.",
+    "contactNote": "Call or text the number above for a free quote.",
+    "chips": ["services", "area", "quote", "phone"]
+  },
+  "sample": false
+}
